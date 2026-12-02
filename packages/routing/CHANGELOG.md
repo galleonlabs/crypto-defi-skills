@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 - 2026-12-02
+
+- Add an optional 0x partner-fee comparison for exact-input swaps on Ethereum and Base. The default quote has no Galleon fee. The attributed workflow verifies the fee, its recipient and the user’s net output before an unsigned handoff.
+
 ## 0.5.1 - 2026-11-27
 
 - Correct the LCX Liberty DEX router method reference and document current deployments. Same-chain handoff checks decode `swapSplit` and `makerSwap` and stop on other selectors.

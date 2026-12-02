@@ -114,7 +114,7 @@
     },
     "packages/routing": {
       "name": "galleon-defi-routing-skills",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "bin": {
         "defi-routing-skills": "dist/cli.js",
       },

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol API through existing configured tools. Needs LCX_API_KEY in the environment. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # LCX Liberty DEX swap
