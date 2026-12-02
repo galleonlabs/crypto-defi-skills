@@ -1,6 +1,6 @@
 # Your first DeFi workflow
 
-Install the procedure for your task, give your agent concrete inputs, and ask for a result you can verify. You can use one skill in an existing agent or let [Boomkin](https://github.com/galleonlabs/boomkin) set up a complete Hermes profile.
+Install the procedure for your task, give your agent concrete inputs, and ask for a result you can verify. You can install one skill in your existing agent or use the Boomkin plugin in Claude Code, Codex or Grok Build. [Get started with Boomkin](https://github.com/galleonlabs/boomkin#get-started)
 
 [Skill routing](AGENT-INDEX.md#skill-routing) · [Current packs and releases](../README.md#independent-packs) · [Contributor setup](../CONTRIBUTING.md#work-locally)
 

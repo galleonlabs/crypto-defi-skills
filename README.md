@@ -16,9 +16,9 @@ Install one workflow into your existing agent:
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position
 ```
 
-[Find your task](#choose-a-protocol-task) · [Install and run your first prompt](docs/GETTING-STARTED.md) · [Agent index](docs/AGENT-INDEX.md)
+[Product homepage](https://andrewwilkinson.io/tools/crypto-defi-skills/) · [Find your task](#choose-a-protocol-task) · [Install and run your first prompt](docs/GETTING-STARTED.md) · [Agent index](docs/AGENT-INDEX.md)
 
-Prefer a ready-made research desk to wiring skills into an agent? [Boomkin](https://github.com/galleonlabs/boomkin) is a local browser desk and installer built on these packs.
+Use these workflows through the Boomkin plugin in Claude Code, Codex or Grok Build. [Get started with Boomkin](https://github.com/galleonlabs/boomkin#get-started)
 
 ## Choose a protocol task
 
