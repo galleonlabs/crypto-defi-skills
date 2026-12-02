@@ -1,13 +1,15 @@
-# Read recipes and sources
+# Read a Velocity position
 
-Reviewed 2026-10-25. These recipes establish documented interfaces, not a live account or executed outcome.
+## Identify the deployment and quote unit
 
-Official SDK README documents `VelocityClient`, `BulkAccountLoader`, `User`, `PerpMarkets`, `PRICE_PRECISION`, `BASE_PRECISION` and `QUOTE_PRECISION`. Reuse an existing read-only client or decode current program accounts with matching verified IDL; do not generate a live signer for a diagnostic.
+The public migration guide covers SDK 0.20.0. The published `@velocity-exchange/sdk@0.27.0` package also contains the following deployment configuration and read methods, checked 2026-12-02. Record the version used for the actual read. [Migration guide](https://docs.velocity.exchange/developers/migrate-from-drift) · [SDK setup](https://docs.velocity.exchange/developers/velocity-sdk/setup)
 
-Check `await client.subscribe()` is true. `getPerpMarketAccountOrThrow(marketIndex)` reads the market; `getMMOracleDataForPerpMarket(marketIndex, slot)` supplies the matching oracle data. Use official `User` risk methods with current types. The SDK is CommonJS/interoperability-oriented; follow its actual build contract. Always unsubscribe after a bounded inspection.
+1. Record the RPC cluster and the owner program of the observed position account. Compare that owner with the Velocity program in the SDK configuration for the cluster. Derive the expected user PDA from the public authority and subaccount on that deployment.
+2. Select the SDK configuration for the same cluster. Read its `QUOTE_MINT_ADDRESS` and compare it with the mint on the observed spot market 0 account. Velocity mainnet-beta uses USDT and devnet uses dUSDT. Legacy Drift mainnet used USDC. Six decimals or a familiar symbol cannot identify a mint.
+3. If either program or mint differs, return the expected and observed identities and stop before reporting quote-denominated collateral, margin or settlement. If the current accounts are unavailable, state which read is missing.
 
-## Primary sources
+## Read at a known slot
 
-- [Velocity SDK and read methods](https://github.com/velocity-exchange/velocity-v1/tree/master/packages/sdk)
-- [Drift-to-Velocity migration](https://github.com/velocity-exchange/velocity-v1/blob/master/docs/DRIFT-TO-VELOCITY.md)
-- [Velocity docs](https://docs.velocity.exchange/protocol)
+Use an existing read-only client or decode account data with the deployed program’s matching IDL. Capture the slot and check that `await client.subscribe()` returns true before using cached state. Read the target market with `getPerpMarketAccountOrThrow(marketIndex)` and its oracle with `getMMOracleDataForPerpMarket(marketIndex, slot)`. Use the matching SDK’s `User` risk methods and BN precision constants. Close the subscription when the read finishes. [Velocity SDK](https://docs.velocity.exchange/developers/velocity-sdk)
+
+Velocity documents its program source repository as private. If raw layout evidence required for a particular decode is unavailable, report the missing evidence. The migration guide and the published SDK are public. [Developer guide](https://docs.velocity.exchange/developers)

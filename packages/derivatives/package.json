@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-derivatives-skills",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Plan derivatives positions and reconcile venue execution.",
   "type": "module",
   "license": "MIT",

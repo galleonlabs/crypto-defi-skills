@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.2.3"
+  version: "0.2.4"
 ---
 
 # Velocity position
@@ -15,6 +15,8 @@ Return a deployment-specific Velocity position assessment. Official migration gu
 ## Verify program and source generation
 
 Collect cluster, RPC, public owner/subaccount and market. Resolve the current Velocity program ID and SDK version from official deployment/source records, then verify the onchain account owner. Use `@velocity-exchange/sdk` with its matching account layout. Do not decode a Velocity account with archived Drift types because a discriminator happens to match.
+
+Verify the mint on spot market 0 against the chosen cluster’s SDK configuration before labeling quote amounts. Velocity mainnet uses USDT, devnet uses dUSDT and legacy Drift mainnet used USDC. A mismatch or missing mint leaves collateral and settlement units unresolved.
 
 If the user supplied a Drift account, identify its original program and observed legacy state first. Report migration as unresolved unless actual new-program account evidence exists. Do not describe a program rename as automatic asset migration or create new funded accounts as setup.
 
@@ -36,4 +38,4 @@ Synthetic legacy Drift account shows 5 SOL exposure; the same owner has no disco
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
+Primary documentation and source reviewed 2026-12-02; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
