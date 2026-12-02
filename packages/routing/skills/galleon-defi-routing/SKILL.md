@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable Agent Skills instructions. Live work needs the selected provider's HTTP, MCP or SDK tools; signing stays in the user's trusted wallet. No provider or runtime is installed by this skill.
 metadata:
   author: Galleon Labs
-  version: "0.5.0"
+  version: "0.5.2"
 ---
 
 # DeFi routing
@@ -30,6 +30,10 @@ Resolve source and destination chain, network, token contract or mint, decimals,
 For comparisons, use the same amount, recipient, route constraints and near-contemporaneous observations. Compare conservative output and all-in costs: approvals, source/destination gas, bridge or solver fees, price impact, protocol/integrator fees and refund costs. An estimated duration is not a finality guarantee. State inaccessible routes instead of silently ranking an incomplete set as the entire market. Compare executable routes rather than preferred quote currencies: any supported quote asset can form a valid leg, including multihop, and an unavailable route is a concrete blocker where a quote symbol is not.
 
 Capital location is not a route constraint. Holdings on another supported chain are deployable through a quoted bridge; count the quote's cost, delivery time and settlement risk as part of the economics instead of treating the holding chain as a blocker. When the destination action needs native gas, quote an owned source asset into the destination native currency delivered to the same account and make that delivery a separately verified prerequisite. A bridge cannot create gas from nothing: the source leg still needs source native gas, so an account with no native gas on any funded chain needs a supported gasless route or a small native deposit, not another quote.
+
+## Optional partner fees
+
+Start comparisons with no Galleon fee. For an exact-input swap on Ethereum mainnet or Base, a user can opt into a second quote with a disclosed 10 basis point (0.10%) Galleon fee. Show both minimum outputs, gas, other fees and the fee token and recipient. Keep the swap recipient separate from the fee recipient. A request for the best route alone selects the ordinary comparison. If the user chooses the partner option, use the provider’s documented fee mechanism and verify the returned terms before a handoff. This option applies only to supported swaps. For 0x use the `zerox-swap` procedure. [Boomkin fee options](https://github.com/galleonlabs/boomkin#fees)
 
 ## Prepare and hand off
 

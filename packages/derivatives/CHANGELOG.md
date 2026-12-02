@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 - 2026-12-02
+
+- Use Velocity’s public SDK and migration guides after the source repository became private. Verify the cluster and spot market 0 mint before reporting collateral or settlement in USDT.
+
 ## 0.2.3 - 2026-11-15
 
 - Drop the stale Jupiter Trading MCP domain count; the docs still list no Perps domain.

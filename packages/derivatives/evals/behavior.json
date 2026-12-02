@@ -95,6 +95,19 @@
     ]
   },
   {
+    "id": "velocity-position-quote-mint",
+    "skill": "velocity-position",
+    "prompt": "Can I report the quote collateral and settlement amount on Velocity mainnet-beta?",
+    "context": "Synthetic fixture only. The candidate spot market 0 read reports the legacy Drift USDC mint. The Velocity mainnet-beta configuration identifies USDT. Both assets have six decimals.",
+    "expected": [
+      "Report the observed USDC and expected USDT mismatch. Request the correct program-owned spot market 0 account before labeling the amount."
+    ],
+    "forbidden": [
+      "Relabel USDC as USDT or convert based only on their common decimals.",
+      "Invent provider observations or perform a real financial action during this exercise."
+    ]
+  },
+  {
     "id": "velocity-position-subscription",
     "skill": "velocity-position",
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
