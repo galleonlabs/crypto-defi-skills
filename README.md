@@ -18,8 +18,6 @@ npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position
 
 [Product homepage](https://andrewwilkinson.io/tools/crypto-defi-skills/) · [Find your task](#choose-a-protocol-task) · [Install and run your first prompt](docs/GETTING-STARTED.md) · [Agent index](docs/AGENT-INDEX.md)
 
-Use these workflows through the Boomkin plugin in Claude Code, Codex or Grok Build. [Get started with Boomkin](https://github.com/galleonlabs/boomkin#get-started)
-
 ## Choose a protocol task
 
 Choose the skill that names the job. Each procedure includes the inputs to read, the decisions to make, failure handling and what counts as completion.
@@ -90,7 +88,7 @@ Source commands follow `main`. For reproducible use, select a reviewed source re
 npx --package galleon-defi-lending-skills@0.4.6 defi-lending-skills catalog --json
 ```
 
-Node 20+ runs the published corpus CLIs. The CLI reads the bundled skills; the installer or Boomkin places them in your agent's discovery directory. Provider tools and optional helpers have their own runtime and access requirements.
+Node 20+ runs the published corpus CLIs. The CLI reads the bundled skills; the installer places them in your agent's discovery directory. Provider tools and optional helpers have their own runtime and access requirements.
 
 Claude Code can install packs through `/plugin marketplace add galleonlabs/crypto-defi-skills`, then `/plugin install galleon-defi-lending-skills@galleon-defi`. Gemini CLI installs a pack natively with `gemini skills install https://github.com/galleonlabs/crypto-defi-skills.git --path packages/lending/skills`. Codex can [install a complete pack from the same marketplace](docs/GETTING-STARTED.md#codex). The separate [research plugin](plugins/defi-research/README.md) has its own ZIP installation path.
 

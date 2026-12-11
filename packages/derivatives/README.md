@@ -15,7 +15,7 @@ Review margin, collateral, funding and venue constraints across perpetuals and o
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-derivatives
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
 
 ## Try a first task
 

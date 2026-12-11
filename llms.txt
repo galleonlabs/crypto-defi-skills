@@ -9,7 +9,6 @@
 - [Protocol task table](https://github.com/galleonlabs/crypto-defi-skills#choose-a-protocol-task): Direct SKILL.md links by protocol
 - [Getting started](https://github.com/galleonlabs/crypto-defi-skills/blob/main/docs/GETTING-STARTED.md): One-skill install, first prompt and independent client options
 - [Independent packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs): Exact npm releases and pack coverage
-- [Boomkin](https://github.com/galleonlabs/boomkin#get-started): Use the plugin in Claude Code, Codex or Grok Build
 
 For a full pack in Codex, run `codex plugin marketplace add galleonlabs/crypto-defi-skills`, then `codex plugin add <pack-npm-name>@galleon-defi`.
 

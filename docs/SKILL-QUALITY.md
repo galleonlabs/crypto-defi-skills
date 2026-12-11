@@ -23,7 +23,6 @@ Prefer a focused protocol procedure for a named venue. Broad skills serve compar
 | `bun run smoke:registry <pack>` | Public exact-version identity/integrity and every installed skill resource compared with source |
 | `packages/<pack>/evals/routing.json` | At least five routing prompts per active skill, including a named neighboring skill that must not load |
 | `packages/<pack>/evals/behavior.json` | At least two synthetic useful-completion and changed/missing-evidence cases per active skill |
-| Boomkin native compatibility smoke | Actual native skill/reference loading, isolated profile, configuration, project preview and tool filters |
 
 Fixture validation checks coverage and shape. It does not run a model, produce a quality score or prove a financial outcome. Local arithmetic and simulation likewise need their own stated assumptions and coverage.
 
