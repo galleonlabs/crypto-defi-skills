@@ -15,7 +15,7 @@ Resolve token identity, compare timestamped market observations and screen yield
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defillama-yield-screen
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
 
 ## Try a first task
 
@@ -57,7 +57,7 @@ Node 20+; one keyless public GET per invocation, no environment credentials, no 
 
 `defi-data-skills` supports `--version`, `catalog --json`, `show galleon-defi-data`, `validate [path] --json`, `price-check`, `snapshot` and `history`. The ESM export supplies `SKILL_CATALOG`; `galleon-defi-data-skills/skills/galleon-defi-data` resolves the skill document. The npm package, Claude plugin and Codex plugin contain the same standalone corpus.
 
-[Sources and verification limits](SOURCES.md) distinguish documented integrations from live checks. Maintainers run `bun run check` and the root pack/install smoke before release.
+[Boomkin](https://github.com/galleonlabs/boomkin) consumes this pack as part of its Hermes DeFi onboarding. [Sources and verification limits](SOURCES.md) distinguish documented integrations from live checks. Maintainers run `bun run check` and the root pack/install smoke before release.
 
 ## Contributing
 

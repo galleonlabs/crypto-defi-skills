@@ -15,7 +15,7 @@ Reviewed 2026-09-05. Guidance is independently authored; provider runtimes and s
 - [Coinbase CLI and remote MCP](https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp): remote harness allowlist, portfolio/key onboarding and supported operations.
 - [Wallet MCP installation](https://docs.cdp.coinbase.com/coinbase-for-agents/wallet-mcp/references/install.md): hosted endpoint, client setup and OAuth connection (checked 2026-11-13).
 - [Wallet MCP approval mode](https://docs.cdp.coinbase.com/coinbase-for-agents/wallet-mcp/references/approval-mode.md): per-write approval and status readback (checked 2026-11-13).
-- [Hermes upstream](https://github.com/NousResearch/hermes-agent/tree/2e24e06e): native home/skills and MCP configuration. The consuming project owns runtime installation and integration validation; this package does not fork Hermes.
+- [Hermes upstream](https://github.com/NousResearch/hermes-agent/tree/2e24e06e): native home/skills and MCP configuration. The consuming Boomkin project owns runtime installation and integration validation; this package does not fork Hermes.
 
 ## Reviewed public distributions
 

@@ -33,7 +33,7 @@ Capital location is not a route constraint. Holdings on another supported chain 
 
 ## Optional partner fees
 
-Start comparisons with no Galleon fee. For an exact-input swap on Ethereum mainnet or Base, a user can opt into a second quote with a disclosed 10 basis point (0.10%) Galleon fee. Show both minimum outputs, gas, other fees and the fee token and recipient. Keep the swap recipient separate from the fee recipient. A request for the best route alone selects the ordinary comparison. If the user chooses the partner option, use the provider’s documented fee mechanism and verify the returned terms before a handoff. This option applies only to supported swaps. For 0x use the `zerox-swap` procedure.
+Start comparisons with no Galleon fee. For an exact-input swap on Ethereum mainnet or Base, a user can opt into a second quote with a disclosed 10 basis point (0.10%) Galleon fee. Show both minimum outputs, gas, other fees and the fee token and recipient. Keep the swap recipient separate from the fee recipient. A request for the best route alone selects the ordinary comparison. If the user chooses the partner option, use the provider’s documented fee mechanism and verify the returned terms before a handoff. This option applies only to supported swaps. For 0x use the `zerox-swap` procedure. [Boomkin fee options](https://github.com/galleonlabs/boomkin#fees)
 
 ## Prepare and hand off
 

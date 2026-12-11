@@ -15,7 +15,7 @@ Build an unsigned action plan with official tools, then inspect the exact payloa
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-agent-plan
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
 
 ## Try a first task
 
@@ -41,7 +41,7 @@ Infrastructure onboarding and security review are optional next steps when insta
 
 The simulation skill carries an optional offline evidence-record helper and synthetic examples. Its checks establish record consistency only. They cannot authenticate provider results, discover unknown authority changes, grade a model or establish settlement.
 
-[Sources](SOURCES.md) document provenance. Follow the repository [contributor guide](https://github.com/galleonlabs/crypto-defi-skills/blob/main/CONTRIBUTING.md) and run package checks before publication.
+[Sources](SOURCES.md) document provenance. [Boomkin](https://github.com/galleonlabs/boomkin) supplies optional Hermes pack selection. Follow the repository [contributor guide](https://github.com/galleonlabs/crypto-defi-skills/blob/main/CONTRIBUTING.md) and run package checks before publication.
 
 ## License and credit
 

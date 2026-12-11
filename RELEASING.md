@@ -30,6 +30,10 @@
 
 Registry publication and visibility can finish at different times. If a publish response is uncertain, inspect the exact version before attempting another publish. Never overwrite or reuse a published version. Discovery releases are immutable per source commit and separate from npm releases.
 
+## Pending pack edits
+
+Boomkin was retired on 11 December 2026, so its links in the released packs point to an archived repository. Package READMEs and skill references are published files, and changing them on `main` before a release fails the `release-drift` check. The removal therefore waits on the `pending/remove-boomkin-from-packs` branch (commit `ccc7a2e`, `packages/` only). When a pack is next released, carry that pack's part of the commit into the release, then delete the branch once every pack has shipped it.
+
 ## Research plugin release and installation
 
 The public plugin [`galleon-defi-research@0.2.2`](https://github.com/galleonlabs/crypto-defi-skills/releases/tag/galleon-defi-research%400.2.2) is distinct from the independently released npm packs listed in [README.md](README.md#independent-packs). The source template is `plugins/defi-research`; it bundles data pack 0.6.2 from `27b7cc4478f68dc988bb129a66f8a8f884b76aca`, as recorded by the build's `integrity.json`. Resource pins change only with an explicitly reviewed plugin release.

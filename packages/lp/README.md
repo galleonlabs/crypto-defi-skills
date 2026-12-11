@@ -15,7 +15,7 @@ Inspect Uniswap, Aerodrome, Curve and Balancer liquidity, plus Revert and VFAT p
 npx skills add galleonlabs/crypto-defi-skills --skill uniswap-v3-liquidity
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
 
 ## Try a first task
 

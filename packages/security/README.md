@@ -15,7 +15,7 @@ Investigate token controls and exit depth, decode transaction intent and compare
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-security-token-diligence
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
 
 ## Try a first task
 
@@ -46,7 +46,7 @@ Ask about an exact chain/address, a specific economic claim, or changes since a 
 
 `defi-security-skills` provides `catalog --json`, `show <skill-name>`, `validate [path] --json`, and `--version`. It reads the packaged corpus and performs no network or wallet operations. The ESM export supplies `SKILL_CATALOG` and skill documents are available through `galleon-defi-security-skills/skills/<skill-name>`.
 
-[Sources](SOURCES.md) record provider provenance and verification limits.
+[Boomkin](https://github.com/galleonlabs/boomkin) provides Hermes onboarding and optional pack selection. [Sources](SOURCES.md) record provider provenance and verification limits.
 
 ## Contribute
 
