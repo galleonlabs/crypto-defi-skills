@@ -15,7 +15,7 @@ Run daily spot simulations with explicit costs, next-observation execution, cash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-strategy-backtest
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
 
 ## Try a first task
 
@@ -27,7 +27,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-strategy-backtest
-npx --package galleon-defi-strategy-skills@0.2.2 defi-strategy-skills catalog --json
+npx --package galleon-defi-strategy-skills@0.2.3 defi-strategy-skills catalog --json
 ```
 
 The [skill](skills/galleon-defi-strategy-backtest/SKILL.md) turns an idea into a supported strategy specification, validates evidence and reports the limitations of the result. It includes a deterministic executable and a clearly labeled synthetic example.
@@ -76,7 +76,7 @@ const spec = createStrategySpec('weekly-dca', {
 const report = runStrategyValidation(dataset, spec, { splitIndex: 90 });
 ```
 
-The independently installed skill exposes the same exports from `scripts/engine.mjs`, with no host, wallet or network dependencies. Boomkin can run this exact pinned algorithm in its research lab; historical simulation remains separate from live observations and account state.
+The independently installed skill exposes the same exports from `scripts/engine.mjs`, with no host, wallet or network dependencies. Historical simulation remains separate from live observations and account state.
 
 [Input and accounting contract](skills/galleon-defi-strategy-backtest/references/model.md) documents contributions, price semantics and timing. [Research workflow](skills/galleon-defi-strategy-backtest/references/research.md) covers data provenance, unseen periods and cost sensitivity.
 

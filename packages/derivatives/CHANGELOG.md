@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5 - 2026-12-13
+
+- Track GMX v2 orders with `fetchOrderStatus` and treat `prepared` and `relay_pending` as intermediate statuses. Note that the `@gmx-io/sdk` package version (3.x) is separate from the SDK v1 and v2 client generations.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.2.4 - 2026-12-02
 
 - Use Velocity’s public SDK and migration guides after the source repository became private. Verify the cluster and spot market 0 mint before reporting collateral or settlement in USDT.

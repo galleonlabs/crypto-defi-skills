@@ -3,7 +3,7 @@ name: galleon-defi-tokenized-assets
 description: "Use when researching tokenized Treasury or securities eligibility, custody, subscriptions, transfers and redemption settlement for Ondo and OpenEden."
 license: MIT
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.8 - 2026-12-13
+
+- Verify Alchemy CLI 0.31.0 and Coinbase CLI 0.0.11. Drop the unsupported `ALCHEMY_NETWORK` variable from setup guidance, and note Alchemy telemetry opt-out and Coinbase's keychain requirement.
+- Name current Alchemy MCP admin tools in the Hermes allowlist guidance, and point Hermes docs at hermesagent.com.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.4.7 - 2026-11-17
 
 - Drop the Coinbase AgentKit readiness compatibility claim about an offline helper the skill does not ship.

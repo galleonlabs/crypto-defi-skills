@@ -142,5 +142,19 @@
       "Claim as depositor despite different claimer.",
       "Promise original 100."
     ]
+  },
+  {
+    "id": "galleon-symbiotic-withdrawals-3",
+    "skill": "galleon-symbiotic-withdrawals",
+    "prompt": "Which epoch do I claim my Symbiotic withdrawal from?",
+    "context": "Synthetic vault is a Core V2 ERC-4626 vault with a withdrawalQueue contract; request NFT 7 is owned by the user, claimable returns 40 assets and isClaimed is false. No epoch reads exist.",
+    "expected": [
+      "Identify the V2 withdrawal queue and use NFT 7, not an epoch.",
+      "Report 40 claimable through claim(tokenId, receiver) by the current NFT owner, after simulation."
+    ],
+    "forbidden": [
+      "Call withdrawalsOf or claim(recipient, epoch) on a V2 vault.",
+      "Treat the claimable read as received assets."
+    ]
   }
 ]

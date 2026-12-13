@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 - 2026-12-13
+
+- Point the Base finality link at its current URL.
+- Cover the x402 `auth-capture` scheme: report a hold as authorized, not paid, and read its state before any retry.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.3.0 - 2026-11-22
 
 - Verify a submitted ERC-20 payment against its intended payer, recipient, token and exact amount. The new standalone skill includes an offline Node.js verifier, a synthetic example and read-only RPC instructions.

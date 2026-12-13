@@ -10,7 +10,7 @@ cast call "$MORPHO" 'market(bytes32)(uint128,uint128,uint128,uint128,uint128,uin
 cast call "$MORPHO" 'position(bytes32,address)(uint256,uint128,uint128)' "$MARKET_ID" "$ACCOUNT" --rpc-url "$RPC_URL" --block "$BLOCK"
 ```
 
-The position result is supplyShares, borrowShares, collateral. Market totals include lastUpdate and fee. Use maintained Morpho SDK math for accrued conversion; record SDK version. Use indexed APIs for discovery and retain response timestamps; verify the selected position onchain before a write.
+The position result is supplyShares, borrowShares, collateral. Market totals include lastUpdate and fee. Use maintained Morpho SDK math for accrued conversion; record SDK version. Use the Morpho REST read API for indexed discovery (the GraphQL API shuts down on January 31, 2027) and retain response timestamps; verify the selected position onchain before a write.
 
 For legacy MetaMorpho V1 only, inspect `withdrawQueueLength()` and `withdrawQueue(i)`, then evaluate each returned market. Missing V2 adapter documentation blocks V2 exit preparation, not a read-only summary.
 
@@ -24,8 +24,9 @@ Decision record: `M | chain | five parameters | block | oracle composition | deb
 
 - [Core contracts and deployments](https://docs.morpho.org/developers/contracts/)
 - [Core source and accounting](https://github.com/morpho-org/morpho-blue)
-- [Liquidation](https://docs.morpho.org/learn/concepts/liquidation/)
+- [Liquidation](https://docs.morpho.org/learn/concepts/blue/liquidation/)
 - [Legacy vault queues](https://docs.morpho.org/curate/tutorials-v1/manage-markets/)
 - [MetaMorpho source](https://github.com/morpho-org/metamorpho)
-- [Maintained API coverage](https://docs.morpho.org/api)
+- [Maintained API coverage](https://docs.morpho.org/api/)
+- [GraphQL to REST migration](https://docs.morpho.org/developers/api/migrate-from-graphql/): GraphQL shutdown date, checked 2026-12-13
 

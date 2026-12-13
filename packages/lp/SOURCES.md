@@ -6,7 +6,7 @@ This corpus was written from primary protocol documentation, public skill reposi
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [agentskill.sh](https://agentskill.sh/)
-- [Cursor Agent Skills](https://cursor.com/docs/skills)
+- [Cursor Agent Skills](https://docs.grok.com/build/agents-window/skills); the former `cursor.com/docs/skills` URL redirects there.
 - [Vercel Labs Agent Skills](https://github.com/vercel-labs/agent-skills), MIT. The deterministic discovery publisher follows its public release pattern.
 
 ## Protocols
@@ -75,3 +75,15 @@ Standalone protocol procedures now bundle their exact read recipes and dated pri
 - [Balancer liquidity](skills/balancer-liquidity/references/reads.md)
 - [Revert position](skills/revert-position/references/reads.md)
 - [VFAT Sickle](skills/vfat-sickle/references/reads.md)
+
+## Upstream recheck, 2026-12-13
+
+Dated checks of package registries, official repositories, documentation and keyless public MCP handshakes. No key, wallet, quote request with an account, or transaction was used.
+
+- [Aero launch hub](https://aero.xyz/aero-upgrade/) and [Aero docs](https://app.aero.xyz/docs/): Aero launched at 2026-10-22 00:00 UTC; legacy Aerodrome and Velodrome gauges are deactivated and emit nothing. Aero Slipstream is a separate deployment ([source](https://github.com/Dromos-Labs/metadex-slipstream-public); new protocol files use the Dromos Restricted Use License; nothing was copied).
+- [Sugar SDK v0.4.2](https://github.com/velodrome-finance/sugar-sdk/tree/v0.4.2), latest tag, unchanged since 2026-05-28. `sugar pools --help` and a three-pool Base read matched the documented flags and exited cleanly. It predates Aero.
+- [Revert agent interface](https://mcp.revert.finance/skill), served skill 1.13, MCP server 1.10.0. The tools named by these skills are still advertised; `aero` is website-only and distinct from legacy `aerodrome` protocols.
+- [VFAT MCP](https://docs.vfat.io/mcp/) at `https://mcp.vfat.io/mcp`, server 0.2.0, keyless. Initialize, tools list, `get_vfat_service_status` and `list_supported_chains` responded. [vfat-docs](https://github.com/vfat-io/vfat-docs) moved to 12 commits past the reviewed revision, updating fees, APRs, Sickle strategies and adding Auto-Exit and Gas Account pages. `@vfat-io/sickle-wrapper-sdk` still returns 404 on npm; `@vfat-io/sickle-sdk` is still 0.1.0.
+- [`@balancer/sdk`](https://github.com/balancer/b-sdk): npm-deprecated at 6.2.1 and repository archived 2026-10-28; Balancer's tutorials still use it and name no successor.
+- [`@curvefi/api`](https://github.com/curvefi/curve-js) 2.72.14: the factory discovery and expected-amount methods used here are still documented.
+- [Uniswap AI](https://github.com/Uniswap/uniswap-ai): nine commits past the reviewed revision; none changes `lp-integration` or `liquidity-planner`. The [LP API guide](https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide) still lists the host, `x-api-key` header and `/lp/*` routes used here; migration is an approval-check action, not a separate route.

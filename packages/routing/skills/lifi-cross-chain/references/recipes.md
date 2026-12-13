@@ -1,6 +1,6 @@
 # LI.FI API recipes
 
-Checked 2026-09-27. Base URL `https://li.quest/v1`. A public quote can be requested without a wallet signature. API-key requirements and rate limits depend on the integration; use an existing `x-lifi-api-key` secret if required without exposing it.
+Checked 2026-09-27; rate limits rechecked 2026-12-13. Base URL `https://li.quest/v1`. A public quote can be requested without a wallet signature or key. Keyless quote endpoints are tightly limited on a two-hour rolling window (75 `/quote` requests on 2026-12-13); a key raises limits that apply per key across the API, hosted MCP and CLI. Read the `ratelimit-*` response headers and use an existing `x-lifi-api-key` secret if required without exposing it.
 
 ## Read-only quote
 
@@ -27,6 +27,7 @@ Store source receipt block/hash and status timestamp alongside `sending`, `recei
 - [Quote endpoint](https://docs.li.fi/api-reference/get-a-quote-for-a-token-transfer)
 - [Status lifecycle and reconciliation](https://docs.li.fi/introduction/user-flows-and-examples/status-tracking)
 - [Quote versus route and step construction](https://docs.li.fi/introduction/user-flows-and-examples/difference-between-quote-and-route)
+- [Rate limits](https://docs.li.fi/api-reference/rate-limits)
 - [API documentation index](https://docs.li.fi/llms.txt)
 - [Official SDK](https://github.com/lifinance/sdk)
 - [Contract deployments](https://docs.li.fi/introduction/lifi-architecture/smart-contract-addresses)

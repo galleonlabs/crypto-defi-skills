@@ -10,6 +10,8 @@ const providerRoutes = [
   "mcp.revert.finance",
   "api.revert.finance",
   "liquidity.api.uniswap.org",
+  "mcp.vfat.io",
+  "api.vfat.io",
 ];
 
 async function scan(directory: string, findings: string[]): Promise<void> {

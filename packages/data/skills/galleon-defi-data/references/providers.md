@@ -49,7 +49,7 @@ For narrative and project research, follow [AIXBT access and research](aixbt.md)
 
 ## Hermes configuration
 
-Use the active Boomkin/Hermes profile. Merge into its existing `config.yaml`; preserve other providers. These examples use Hermes native `mcp_servers`, not another client's `mcpServers` shape:
+Use the active Hermes profile. Merge into its existing `config.yaml`; preserve other providers. These examples use Hermes native `mcp_servers`, not another client's `mcpServers` shape:
 
 ```yaml
 mcp_servers:

@@ -4,7 +4,7 @@
 - Keep API-wallet keys in a dedicated secret boundary with least scope and rotation.
 - Never print environment dumps, signatures, signed payloads with replay value, or key-derived secrets.
 - Bind approval to full account, network, DEX, action digest, client IDs, price, size, trigger, leverage, expiry, and fee-bearing builder fields.
-- Allowlist supported action types. Reject transfer, withdrawal, bridge, staking, vault, subaccount, deployer, account-mode, API-wallet, and builder-fee actions unless a separately designed product explicitly supports them.
+- Allowlist supported action types. Reject transfer, withdrawal, bridge, staking, vault, subaccount, deployer, account-mode, API-wallet, and builder-fee actions unless a separately designed product explicitly supports them. An API wallet is not a trading-only key: the [exchange endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint), checked 2026-12-13, lets agents sign `agentSendAsset`, `cDeposit2` and `agentSetAbstraction`.
 - Serialize writes per signer. Persist intent before send. Never use automatic transport retries.
 - Validate response schemas and every batch leg. Unknown fields fail closed on a write path.
 - Reconcile from authoritative exchange state before releasing the next dependent action.

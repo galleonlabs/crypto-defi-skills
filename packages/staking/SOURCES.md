@@ -17,3 +17,12 @@ Docs were researched; no real lending, redemption or staking transactions were e
 - [Symbiotic vault withdrawals](skills/galleon-symbiotic-withdrawals/references/sources.md): official interface sources and verification limits.
 
 Every linked directory contains an operational SKILL.md, not only source links. Documentation and synthetic decisions were checked; no wallet action or live simulation was performed.
+
+## Upstream refresh, checked 2026-12-13
+
+- [Symbiotic core v2.0.0](https://github.com/symbioticfi/core/releases/tag/v2.0.0): Core V2 ERC-4626 vaults use a withdrawal-queue contract with NFT requests instead of epochs; the V1 epoch interface remains for V1 vaults.
+- [EigenLayer core contracts](https://github.com/Layr-Labs/eigenlayer-contracts): mainnet listed on v1.13.1, including `DurationVaultStrategy` from v1.12.0. Withdrawal and share-conversion functions cited by the skill were rechecked on `main`.
+- [Rocket Pool v1.4 Saturn](https://github.com/rocket-pool/rocketpool/releases/tag/v1.4) (2026-02-11): the rETH conversion, collateral and `burn` functions cited by the skill are unchanged on `master`.
+- [Lido WithdrawalQueueERC721](https://docs.lido.fi/contracts/withdrawal-queue-erc721/): status tuple, hint and claim signatures unchanged; npm `@lidofinance/lido-ethereum-sdk` 4.11.0.
+
+Registry, repository and documentation checks only; no wallet, key or transaction was used.

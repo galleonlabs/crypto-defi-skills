@@ -43,7 +43,7 @@ Expected: `lp-monitor` independently verifies current ownership/staking/inventor
 
 ## VFAT discovery to position management
 
-- Public setup: with no wallet or credentials, inspect the populated yield table and record filters; return public-read evidence only. Missing SDK/MCP/API access remains unavailable.
+- Public setup: with no wallet or credentials, inspect the populated yield table and record filters; return public-read evidence only. VFAT's keyless MCP is optional; the wrapper SDK remains unavailable.
 - Analysis: a high Avg APR, low rewarded TVL and narrow average range do not establish a personal net return. Require reward eligibility, denominator/window definitions, dilution and route costs.
 - Planning: a single-token deposit plus auto-compound must expose Sickle ownership, approvals, automation settings, reward-fee basis and withdrawal route. Quote gaps keep it non-executable.
 - Monitoring: after a rebalance creates a new NFT, track settings and dust without counting both position IDs. Crossing a rebalance stop-loss does not prove exit.

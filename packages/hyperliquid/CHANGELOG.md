@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.8 - 2026-12-13
+
+- Add outcome asset IDs from `outcomeMeta`, the separate `trailingStop` action (no client order ID or limit price), and perp price precision for HIP-3 asset IDs.
+- Note that API wallets can sign non-trading actions such as `agentSendAsset`, `cDeposit2` and `agentSetAbstraction`, and that idle WebSocket connections close after 60 seconds.
+- Pin the Python SDK source to 0.24.1.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.4.7 - 2026-11-17
 
 - Say that a TWAP action carries no client order ID or limit price and is reconciled by its `twapId`.

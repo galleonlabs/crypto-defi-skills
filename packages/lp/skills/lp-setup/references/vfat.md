@@ -11,10 +11,11 @@ Use public address/ENS viewing only for an account the user selected. The [portf
 ## Choose a supported access path
 
 - Public browser: inspect yield candidates and source links, then verify identity and economics with chain reads or a suitable existing protocol tool.
+- Official MCP: the [VFAT MCP](https://docs.vfat.io/mcp/) at `https://mcp.vfat.io/mcp` needs no key (an optional `x-api-key` exists for VFAT API holders). On 2026-12-13 it exposed yield, portfolio, PnL and activity reads plus unsigned `quote_*`/`prepare_*` builders. Register it only if the user selects it; indexed reads still need chain verification.
 - Sickle contract reads: use current official ABIs with an existing RPC/ABI tool. Resolve the factory, Sickle, registry and deployed implementation for the intended chain; source constants are not a deployment registry.
 - Integration source: [sickle-public](https://github.com/vfat-io/sickle-public) and [sickle-wrapper](https://github.com/vfat-io/sickle-wrapper) are official sources. The latter documents a wrapper SDK, but its reviewed manifest depends on a sibling local SDK. On 2026-10-19 only `@vfat-io/sickle-sdk` 0.1.0 was published, with no repository field; the wrapper SDK still returned 404. Treat ready-to-install SDK access as unavailable until upstream publishes or supplies a verified distribution.
 
-No supported public VFAT MCP or general quoting API contract was verified. Do not invent a server, authentication token, CLI command or endpoint from browser network traffic. Use a documented upstream interface when one becomes available; record the version and access terms before integration. For Aerodrome capabilities already served by the maintained Sugar SDK, retain that path rather than adopting VFAT's fork by default.
+Use only the documented MCP and the operations it advertises. Do not invent a server, authentication token, CLI command or endpoint from browser network traffic; record the server version, tool list and access terms before integration. For Aerodrome capabilities already served by the maintained Sugar SDK, retain that path rather than adopting VFAT's fork by default.
 
 ## Readiness result
 

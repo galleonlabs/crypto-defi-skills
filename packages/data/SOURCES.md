@@ -81,3 +81,11 @@ Remove generic task scaffolding and unrelated research cadence; bundle the maint
 ## Coinbase Exchange venue comparison
 
 Verified 2026-11-22. The public product ticker supplies the last USD trade price, ID and UTC trade time. The helper reads one exact product without an account. [Coinbase Exchange product ticker](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker)
+
+## Upstream refresh, 2026-12-13
+
+- Unauthenticated CoinGecko MCP initialize returned server `coingecko_coingecko_typescript_api` v8.3.1, still advertising only `execute` and `search_docs`. The [MCP page](https://docs.coingecko.com/ai-integration/mcp-server) still lists the keyless and API-key hosts, `/mcp` and `/sse`, and the local package environment names. npm `@coingecko/coingecko-mcp` and `@coingecko/coingecko-typescript` are at 9.1.0; this pack pins neither.
+- Keyless CoinGecko simple and token price, 180-day market chart, DefiLlama current price, the yields snapshot and the Coinbase Exchange BTC-USD ticker each returned HTTP 200 with the fields the helpers parse. The [changelog](https://docs.coingecko.com/changelog) through 2026-12-07 shows only additive changes to those routes, such as new fiat currencies.
+- DefiLlama MCP still returns 401 without OAuth. The official setup skill at `11d6839d3601` changed only its tool count (23 to 28); `resolve_entity`, `get_protocol_metrics`, `get_yield_pools` and `get_token_prices` remain documented.
+- AIXBT v3 OpenAPI (`3.0.0-draft.1`) still uses `x-api-key`, `{data, meta}` envelopes, `meta.nextCursor` and deprecated `occurredAt`; MCP initialize still works without signing in.
+- Yearn and GoldRush docs links now carry the trailing slash their servers redirect to.

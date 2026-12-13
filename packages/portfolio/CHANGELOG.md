@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 - 2026-12-13
+
+- Point Hermes docs links at hermesagent.com.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.2.3 - 2026-11-11
 
 - Drop the trailing slash from Hermes docs links that redirect to the same pages.

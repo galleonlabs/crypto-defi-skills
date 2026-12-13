@@ -15,7 +15,7 @@ Research tokenized assets with issuer evidence, investor eligibility, transfer r
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-tokenized-assets
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
 
 ## Try a first task
 
@@ -27,7 +27,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-tokenized-assets
-npx --package galleon-defi-tokenized-assets-skills@0.2.1 defi-tokenized-assets-skills catalog
+npx --package galleon-defi-tokenized-assets-skills@0.2.2 defi-tokenized-assets-skills catalog
 ```
 
 Start with [the workflow](skills/galleon-defi-tokenized-assets/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
@@ -36,7 +36,7 @@ Start with [the workflow](skills/galleon-defi-tokenized-assets/SKILL.md), then l
 
 `defi-tokenized-assets-skills` provides `catalog --json`, `show galleon-defi-tokenized-assets`, `validate [path] --json`, and `--version`. It reads the packaged corpus and performs no network or wallet operations. The ESM export supplies `SKILL_CATALOG` and the skill document is available through `galleon-defi-tokenized-assets-skills/skills/galleon-defi-tokenized-assets`.
 
-[Boomkin](https://github.com/galleonlabs/boomkin) provides Hermes onboarding and optional pack selection. [Sources](SOURCES.md) record provider provenance and verification limits.
+[Sources](SOURCES.md) record provider provenance and verification limits.
 
 ## Contribute
 

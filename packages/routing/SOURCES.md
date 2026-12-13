@@ -31,3 +31,13 @@ Contributed by LCX. Documentation was checked against the live API without a key
 
 - [LCX Liberty DEX swap](skills/lcx-liberty-swap/references/reads.md)
 - [LCX Liberty DEX handoff check](skills/lcx-liberty-swap/references/handoff.md)
+
+## Upstream currency review, 2026-12-13
+
+Checked official docs, npm registry versions, GitHub releases and unauthenticated read-only probes. No key, signing or financial action was used.
+
+- [Relay quote v3 migration](https://docs.relay.link/references/api/api_guides/migrating-to-quote-v3): `/quote/v3` requires `x-api-key` and returns flat steps; `/quote` and `/quote/v2` retire on 2027-02-23.
+- [Across API](https://docs.across.to/llms.txt): keys come through a reviewed request form; the old `docs.across.to/ai-agents` pages redirect to the introduction. [`maxFee`](https://docs.across.to/api-reference/v1/quotes/post) falls back to 5000 bps when unset.
+- [1inch x402](https://business.1inch.com/portal/documentation/payment-methods/x402): keyless API requests receive an HTTP 402 pay-per-call offer.
+- [CCTP V1 (Legacy) deprecation](https://developers.circle.com/cctp/migration-from-v1-to-v2): V1 `depositForBurn` disabled outside Noble from 2026-12-01.
+- [LI.FI rate limits](https://docs.li.fi/api-reference/rate-limits), [Uniswap quote schema](https://developers.uniswap.org/docs/api-reference/aggregator_quote) and [CoW SDK v10](https://github.com/cowprotocol/cow-sdk/releases/tag/cow-sdk-v10.0.0).

@@ -15,7 +15,7 @@ Reconcile wallet positions, liabilities, cash flows and performance while keepin
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-portfolio
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
 
 ## Try a first task
 
@@ -27,7 +27,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-portfolio
-npx --package galleon-defi-portfolio-skills@0.2.3 defi-portfolio-skills catalog
+npx --package galleon-defi-portfolio-skills@0.2.4 defi-portfolio-skills catalog
 ```
 
 Start with [the workflow](skills/galleon-defi-portfolio/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
@@ -40,7 +40,7 @@ Portfolio reads go directly from your agent to the services you choose: the Zeri
 
 `defi-portfolio-skills` provides `catalog --json`, `show galleon-defi-portfolio`, `validate [path] --json`, and `--version`. It reads the packaged corpus and performs no network or wallet operations. The ESM export supplies `SKILL_CATALOG` and the skill document is available through `galleon-defi-portfolio-skills/skills/galleon-defi-portfolio`.
 
-[Boomkin](https://github.com/galleonlabs/boomkin) provides Hermes onboarding and optional pack selection. [Sources](SOURCES.md) record provider provenance and verification limits.
+[Sources](SOURCES.md) record provider provenance and verification limits.
 
 ## Contribute
 

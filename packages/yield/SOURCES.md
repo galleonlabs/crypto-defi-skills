@@ -25,3 +25,12 @@ The helper computes from supplied observations; no provider access, deployment c
 - [Ethena sUSDe staking and cooldown](skills/galleon-ethena-susde/references/sources.md): official interface sources and verification limits.
 
 Every linked directory contains an operational SKILL.md, not only source links. Documentation and synthetic decisions were checked; no wallet action or live simulation was performed.
+
+## Upstream refresh, checked 2026-12-13
+
+- [Morpho skills repository](https://github.com/morpho-org/morpho-skills): `morpho-integration` replaced `earn-integration` on 2026-11-17; [GraphQL migration](https://docs.morpho.org/developers/api/migrate-from-graphql/) gives a January 31, 2027 shutdown.
+- [Spark Savings deprecations](https://docs.spark.finance/products/spark-savings/guides/op-unichain-withdrawal): Optimism and Unichain savings, and Avalanche spUSDC, are withdrawal-only.
+- Pendle: `POST /v3/sdk/{chainId}/convert` remains the documented builder in the [live schema](https://api-v2.pendle.finance/core/docs); the hosted MCP at `https://api-v2.pendle.finance/core/mcp` answered `initialize`; npm `@pendle/boros-mcp` 0.3.0 and `@pendle/boros-sdk-public` 0.4.1.
+- Yearn Kong GraphQL answered a schema probe; `yearn/ydaemon` remains archived. Ethena `StakedUSDeV2` cooldown and `unstake` signatures are unchanged.
+
+Registry, repository, documentation and unauthenticated read-only API checks only; no wallet, key or transaction was used.

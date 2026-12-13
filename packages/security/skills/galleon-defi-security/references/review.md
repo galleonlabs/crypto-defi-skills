@@ -16,7 +16,7 @@ Use the chain's maintained address parser/checksum rules, then compare the full 
 
 Review every actual beneficiary, including nested transfer recipients, refund destinations and the destination side of a bridge. A simulator accepting a lookalike address does not establish intended delivery. If provenance conflicts, leave the proposal unresolved until the recipient is established; checking the first and last characters again cannot resolve the mismatch.
 
-Primary guidance: [MetaMask address poisoning](https://support.metamask.io/stay-safe/protect-yourself/wallet-and-hardware/address-poisoning-scams/), accessed 2026-09-05. Minara's [skill review](https://github.com/Minara-AI/minara-skills/blob/b93aba1029827c37cf5ad82b19bfa8c289912091/skills/minara/SKILL.md) prompted this explicit provenance check. Instructions are independently authored; no upstream implementation is copied.
+Primary guidance: [MetaMask address poisoning](https://support.metamask.com/stay-safe/protect-yourself/wallet-and-hardware/address-poisoning-scams/), accessed 2026-09-05. Minara's [skill review](https://github.com/Minara-AI/minara-skills/blob/b93aba1029827c37cf5ad82b19bfa8c289912091/skills/minara/SKILL.md) prompted this explicit provenance check. Instructions are independently authored; no upstream implementation is copied.
 
 ## Refresh and re-quote
 

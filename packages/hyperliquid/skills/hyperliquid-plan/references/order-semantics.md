@@ -6,7 +6,8 @@ Verify every field against current official docs and SDK types.
 
 - Default perps use their index in `meta.universe`.
 - Spot uses `10000 + spotInfo["index"]` from `spotMeta`. That field is not the array position and is not the token index. Size precision comes from the base token.
-- HIP-3 uses its DEX index and that DEX's metadata. Use the official asset-ID formula and verify the resulting coin mapping.
+- HIP-3 uses its DEX index and that DEX's metadata. Use the official asset-ID formula and verify the resulting coin mapping. Prices use perp decimal limits.
+- Outcomes use `100000000 + 10 * outcome + side` from `outcomeMeta`; the coin is `#` plus that encoding.
 - Mainnet and testnet identities differ.
 - Price obeys the current significant-figure and decimal rules. Size rounds down to `szDecimals`.
 
@@ -20,6 +21,7 @@ Keep wire values as decimal strings. Reject scientific notation, negative zero, 
 - A market-style order is an `Ioc` with a user-approved worst price.
 - A trigger separates `triggerPx` from execution price `p`. Mark price triggers it.
 - Exit and protection orders are reduce-only.
+- A trailing stop is a separate `trailingStop` action with a retracement and optional activation price. It carries no client order ID or limit price; reconcile it by the returned order ID.
 
 ## Grouping
 

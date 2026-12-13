@@ -1,6 +1,6 @@
 # Read recipes and sources
 
-Reviewed 2026-10-25. These recipes establish documented interfaces, not a live account or executed outcome.
+Reviewed 2026-10-25; order status rechecked 2026-12-13 against `@gmx-io/sdk` 3.3.0. These recipes establish documented interfaces, not a live account or executed outcome.
 
 Official package `@gmx-io/sdk`, v2 import `@gmx-io/sdk/v2`:
 
@@ -9,7 +9,7 @@ const sdk = new GmxApiSdk({ chainId });
 const markets = await sdk.fetchMarkets();
 ```
 
-Use current typed read methods `fetchMarketsInfo`, `fetchPositionsInfo`, `fetchOrders`, `fetchRates` and `getTradingCapacity` with their version-matched argument objects. Inspect installed types for request status lookup rather than guessing an endpoint. The official order examples show prepare/sign/submit and status via `requestId`; signing/submission are excluded from readiness checks. SDK v1 needs separately checked receipt waiting and duplicate protection.
+Use current typed read methods `fetchMarketsInfo`, `fetchPositionsInfo`, `fetchOrders`, `fetchRates` and `getTradingCapacity` with their version-matched argument objects. Look up a submitted order with `fetchOrderStatus({ requestId })`. Terminal statuses are `executed`, `cancelled`, `relay_failed` and `relay_reverted`; `prepared`, `relay_accepted`, `relay_pending`, `relay_submitted` and `created` are intermediate. Confirm the values in the installed types. The official order examples show prepare/sign/submit and status via `requestId`; signing/submission are excluded from readiness checks. SDK v1 needs separately checked receipt waiting and duplicate protection.
 
 ## Primary sources
 

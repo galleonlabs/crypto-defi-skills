@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.7 - 2026-12-13
+
+- Refresh the `@aave/client` channel snapshot: V3 0.x now ships under `v3-latest` (0.16.0); `latest` is still 7.1.0.
+- Point Morpho integration at the merged `morpho-integration` skill, REST and Actions APIs, and note the January 31, 2027 GraphQL shutdown; record that the live MCP showed no prepare tools.
+- State that SparkLend on Gnosis is deprecated and withdraw-only, and note Euler's added `euler-sdk` skill.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.4.6 - 2026-11-17
 
 - Say which protocols the provider reference covers and that Kamino and Save use their focused skills.

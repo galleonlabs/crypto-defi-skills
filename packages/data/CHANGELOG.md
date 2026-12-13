@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1 - 2026-12-13
+
+- Point Yearn and GoldRush links at their canonical URLs, and record the 2026-12-13 provider recheck.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.8.0 - 2026-11-22
 
 - Compare a fresh CoinGecko USD mark with a timestamped Coinbase Exchange trade for BTC, ETH or SOL. The existing snapshot CLI returns the USD product, trade ID, source hash and timestamp-aligned spread in one opt-in read.

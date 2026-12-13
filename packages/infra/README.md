@@ -15,7 +15,7 @@ Check RPC freshness, official Alchemy and Coinbase access, wallet capabilities a
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-infra
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
 
 ## Try a first task
 
@@ -26,7 +26,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 ## Install
 
 ```bash
-npm install -g galleon-defi-infra-skills@0.4.7
+npm install -g galleon-defi-infra-skills@0.4.8
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-infra
 ```
 

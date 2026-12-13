@@ -14,7 +14,7 @@ Read both the approved automation account and the per-position harvest, compound
 
 The [documented rebalance policy](https://docs.vfat.io/automation/rebalance/) can preserve settings on a replacement NFT. Follow the old-to-new position transition and reread the settings; otherwise a monitor can miss ongoing automation or double-count both identities. Inspect returned dust in the user's wallet and any residual funds in the Sickle.
 
-The automatic-rebalance stop-loss stops rebalancing; it does not exit. Report the remaining inventory and exposure when that bound is reached. Treat a separately configured automatic exit as a different capability with its own live settings and execution evidence. Do not promise a fill from a displayed trigger.
+The automatic-rebalance stop-loss stops rebalancing; it does not exit. Report the remaining inventory and exposure when that bound is reached. Treat a separately configured [automatic exit](https://docs.vfat.io/automation/exit/) as a different capability with its own live settings and execution evidence; its trigger makes a position eligible and is not an execution price. Do not promise a fill from a displayed trigger.
 
 If a keeper is inactive, fees cannot cover its costs, quote limits fail, or data is stale, distinguish delayed automation from a completed action. A confirmed failure can require a rebuilt plan; an ambiguous broadcast must not be resent. A manual rebalance may race active automation and requires a current conflict check.
 

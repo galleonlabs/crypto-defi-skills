@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 - 2026-12-13
+
+- State that Alchemy CLI 0.31.0's simulate commands call the deprecated simulation methods, so they are not a replacement backend.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.1.5 - 2026-11-17
 
 - Map the simulation classifications to the labels the offline record helper prints, and describe Alchemy's simulation API as deprecated in the README.

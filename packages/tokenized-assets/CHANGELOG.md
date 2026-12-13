@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 - 2026-12-13
+
+- Correct the Ondo single-asset price endpoint.
+- Distinguish Ondo Intelligent Portfolios from Stocks before preparing a manager call.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.2.1 - 2026-10-25
 
 - Inline the domain-specific worked comparison and recovery case; remove the repeated intake/preferences wrapper.

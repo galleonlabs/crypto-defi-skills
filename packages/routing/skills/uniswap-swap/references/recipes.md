@@ -1,6 +1,6 @@
 # Trading API recipes
 
-Checked 2026-09-27. Base URL `https://trade-api.gateway.uniswap.org/v1`. Read requests need `x-api-key`; preserve the selected supported router-version header across calls. These shell examples query/build only and never send blockchain transactions.
+Checked 2026-09-27; routing types and permit defaults rechecked 2026-12-13. Base URL `https://trade-api.gateway.uniswap.org/v1`. Read requests need `x-api-key`; preserve the selected supported router-version header across calls. These shell examples query/build only and never send blockchain transactions.
 
 ## Exact-input quote
 
@@ -28,9 +28,9 @@ Do not enable shell tracing. Persist response with restricted permissions if nee
 
 ## Approval check and construction
 
-`POST /check_approval` body includes `walletAddress`, `token`, `amount`, `chainId`; use the same router version and approval mode. Inspect returned approval/revocation transactions independently. `isTokenApprovalApplicable` on the quote describes route mechanics, not the wallet's current allowance.
+`POST /check_approval` body includes `walletAddress`, `token`, `amount`, `chainId`; use the same router version and approval mode. Inspect returned approval/revocation transactions independently. `isTokenApprovalApplicable` on the quote describes route mechanics, not the wallet's current allowance. The quote's `permitAmount` defaults to `FULL` (unlimited Permit2 allowance); send `EXACT` when the user wants a finite permit.
 
-For CLASSIC, `POST /swap` accepts the `quote` object from the response and, when required, `permitData` and `signature` matching that quote. Read the current request schema for permitted options; never invent a recipient override inside encoded data. For a non-CLASSIC response stop this construction recipe and use that route's documented endpoint. Calling a construction endpoint supplies no wallet execution authority.
+For CLASSIC, `POST /swap` accepts the `quote` object from the response and, when required, `permitData` and `signature` matching that quote. Read the current request schema for permitted options; never invent a recipient override inside encoded data. `WRAP`, `UNWRAP` and `BRIDGE` quotes also build through `/swap`; UniswapX routes use `/order` and `CHAINED` uses the `/plan` endpoints. For any other routing stop this construction recipe and use that route's documented endpoint. Calling a construction endpoint supplies no wallet execution authority.
 
 ## Primary sources
 

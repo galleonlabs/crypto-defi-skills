@@ -4,7 +4,7 @@ description: "Use when reviewing Ondo Stocks, OUSG or USDY access, quotes, token
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -19,7 +19,7 @@ Record current issuer terms, product deployment, token standard, custody/backing
 
 ## Follow the selected branch
 
-**Stocks:** with already authorized API access, use official read endpoints such as `GET https://api.gm.ondo.finance/v1/assets/prices/{symbol}` and the documented non-binding soft-quote route `POST /v1/attestations/soft`. Read the live schema for amount units, supported symbols/currencies and wallet/counterparty requirements. Keep `x-api-key` in the user's secret environment, never the report. A binding `POST /v1/attestations` is a consequential preparation step: preserve action, permitted wallet, attestation ID, expiry and payload, and request it only within actual transaction authority. Do not call it as a connectivity probe.
+**Stocks:** with already authorized API access, use official read endpoints such as `GET https://api.gm.ondo.finance/v1/assets/{symbol}/prices/latest` and the documented non-binding soft-quote route `POST /v1/attestations/soft`. Read the live schema for amount units, supported symbols/currencies and wallet/counterparty requirements. Keep `x-api-key` in the user's secret environment, never the report. A binding `POST /v1/attestations` is a consequential preparation step: preserve action, permitted wallet, attestation ID, expiry and payload, and request it only within actual transaction authority. Do not call it as a connectivity probe. The same API also serves Ondo Intelligent Portfolios tokens, which settle through `PortfolioTokenManager` rather than the Stocks `GMTokenManager`; confirm the symbol's token type before preparing a call, because a portfolio quote sent to the Stocks manager can revert.
 
 **OUSG:** read current qualified-access status and instant/non-instant route limits. Instant USDC redemption is atomic only when that route is available and within its current limits. Non-instant settlement follows issuer processing and business-day cutoffs; record request and actual payment separately. Do not promise a date solely from a typical processing window.
 

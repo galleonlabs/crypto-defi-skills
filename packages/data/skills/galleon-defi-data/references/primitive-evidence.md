@@ -18,7 +18,7 @@ Sources accessed 2026-09-05. These are data interpretation procedures, not trans
 
 [ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) adds asynchronous request, pending and claimable states. Discover supported interfaces and inspect the actual implementation. Do not assume synchronous preview methods work for an asynchronous flow, or aggregate pending and claimable amounts twice.
 
-Use primary protocol state alongside aggregators: [Aave](https://aave.com/docs/llms.txt) distinguishes V3 and V4, [Morpho](https://docs.morpho.org/developers/agents/skills/) separates variable and fixed-term borrowing, and [Yearn data services](https://docs.yearn.fi/developers/data-services/yearn-data) supplies Kong. [yDaemon](https://github.com/yearn/ydaemon) identifies itself as legacy even where older docs still recommend it. Record contradictory source guidance and choose the current supported interface.
+Use primary protocol state alongside aggregators: [Aave](https://aave.com/docs/llms.txt) distinguishes V3 and V4, [Morpho](https://docs.morpho.org/developers/agents/skills/) separates variable and fixed-term borrowing, and [Yearn data services](https://docs.yearn.fi/developers/data-services/yearn-data/) supplies Kong. [yDaemon](https://github.com/yearn/ydaemon) identifies itself as legacy even where older docs still recommend it. Record contradictory source guidance and choose the current supported interface.
 
 ## Portfolio composition
 

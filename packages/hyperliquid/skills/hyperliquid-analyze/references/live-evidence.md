@@ -25,6 +25,7 @@ Use the smallest request set that settles the question:
 | Mark, oracle, mid, funding, OI, volume | `metaAndAssetCtxs` |
 | HIP-3 DEX list | `perpDexs` |
 | Spot token and pair identity | `spotMeta`, `spotMetaAndAssetCtxs` |
+| Outcome identity | `outcomeMeta` |
 | Current book | `l2Book` |
 | Recent prints | `recentTrades` |
 | Candles | `candleSnapshot` |

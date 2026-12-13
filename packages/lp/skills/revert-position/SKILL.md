@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.7.7"
+  version: "0.8.0"
 ---
 
 # Revert position
@@ -14,13 +14,13 @@ Return a position assessment or a bounded unsigned Revert plan. Revert is an opt
 
 ## Inspect the actual capability
 
-Collect public account, network, protocol and position identity. On an existing Revert MCP connection discover the current schemas, call `get_protocol_capabilities` for the selected venue and `get_chain_status` for freshness. Then use `get_positions(account=...)` and `get_position_details` with that exact identity. Preserve pagination and observation age. A venue supported for reads may not support unsigned construction.
+Collect public account, network, protocol and position identity. On an existing Revert MCP connection discover the current schemas, call `get_protocol_capabilities` for the selected venue and `get_chain_status` for freshness. Then use `get_positions(account=...)` and `get_position_details` with that exact identity. Preserve pagination and observation age. A venue supported for reads may not support unsigned construction. Revert treats `aero` as a protocol distinct from legacy `aerodrome` deployments and lists it under `website_only_protocols`: its `prepare_*` tools reject Aero, so an Aero action is a website handoff, never a legacy plan.
 
 Separate directly owned NFTs, gauge custody and Revert Lend collateral. Read principal, collectible fees, debt and owner independently. If this is only a PnL question, report available cash-flow coverage and indexed/chain differences; do not call a prepare tool or `confirm_transaction` as a diagnostic.
 
 ## Prepare only the requested action
 
-Use a current advertised `prepare_create_position`, `prepare_increase_liquidity`, `prepare_withdraw_liquidity` or `prepare_move_range` matching the user's action. Preserve the returned plan phase, digest, chain, owner, recipient, deadline, expiry, amount bounds, route fees and transaction list. Range moves need canonical price orientation and usable ticks from the exact pool.
+Use a current advertised `prepare_*` tool matching the user's action, such as `prepare_create_position`, `prepare_increase_liquidity`, `prepare_withdraw_liquidity`, `prepare_move_range` or `prepare_collect_fees`. Preserve the returned plan phase, digest, chain, owner, recipient, deadline, expiry, amount bounds, route fees and transaction list. Range moves need canonical price orientation and usable ticks from the exact pool.
 
 An approval-phase response is not the final executable plan. After a separately authorized finite approval is mined, invoke the same prepare action again to obtain fresh balances and the ready-plan digest. Do not reuse the approval digest or manually add estimated fees to a provider's protected inventory. Consolidating withdrawal output can add a swap; show that extra action and its limit.
 

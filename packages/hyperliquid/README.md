@@ -15,7 +15,7 @@ Inspect spot, perpetuals and HIP-3 exposure with explicit account modes, margin 
 npx skills add galleonlabs/crypto-defi-skills --skill hyperliquid-wallet-audit
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
 
 ## Try a first task
 
@@ -88,7 +88,7 @@ Version 0.2.0 renames `hyperliquid-research` to `hyperliquid-analyze` and `hyper
 
 Reinstall to get the current names. Update saved prompts and harness configuration, then remove the old installed directories only after checking for local edits. No alias skills are retained. Other skills and credentials are unaffected by the repository rename.
 
-Pin `galleon-hyperliquid-skills@0.4.7` for a reproducible npm release, or use `@latest` for the current published package. Skill installers and deployers should pin a reviewed source revision and inspect changes before upgrading.
+Pin `galleon-hyperliquid-skills@0.4.8` for a reproducible npm release, or use `@latest` for the current published package. Skill installers and deployers should pin a reviewed source revision and inspect changes before upgrading.
 
 ## CLI
 
@@ -120,7 +120,7 @@ Perpetual futures can lose the full margin balance. This repository is software 
 
 ## Repository checks
 
-From the monorepo root, using Bun 1.3.14:
+From the monorepo root, using Bun 1.4.5:
 
 ```bash
 bun install --frozen-lockfile

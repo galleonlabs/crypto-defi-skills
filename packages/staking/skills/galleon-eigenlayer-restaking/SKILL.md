@@ -4,7 +4,7 @@ description: "Use when reviewing EigenLayer liquid-token restaking, strategy sha
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.3.3"
+  version: "0.4.0"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -19,7 +19,7 @@ Match release, deployed proxy implementation and ABI through EigenCloud's compat
 
 ## Collect shares and slash exposure
 
-Read `StrategyManager.getDeposits(staker)` for strategies/deposit shares and `DelegationManager.getWithdrawableShares(staker, strategies)` for current withdrawable shares after scaling/slashing. Read each strategy's `underlyingToken()` and `sharesToUnderlyingView(withdrawableShares)` for a read-only current conversion. Deposit shares and withdrawable shares are different quantities; convert the latter for current exit estimates. Read `DelegationManager.delegatedTo(staker)`, allocation/slashing exposure, pause state and any deposit restrictions. Do not count strategy shares as underlying token units or assume deposits avoid existing operator-set exposure.
+Read `StrategyManager.getDeposits(staker)` for strategies/deposit shares and `DelegationManager.getWithdrawableShares(staker, strategies)` for current withdrawable shares after scaling/slashing. Read each strategy's `underlyingToken()` and `sharesToUnderlyingView(withdrawableShares)` for a read-only current conversion. Deposit shares and withdrawable shares are different quantities; convert the latter for current exit estimates. Read `DelegationManager.delegatedTo(staker)`, allocation/slashing exposure, pause state and any deposit restrictions. Do not count strategy shares as underlying token units or assume deposits avoid existing operator-set exposure. A `DurationVaultStrategy` (core v1.12.0, deployed on mainnet) acts as its own operator, accepts deposits in an open window and locks stake until maturity or an arbitrator-triggered early exit; read its lock state and maturity before estimating any exit from it.
 
 For deposit preparation, verify exact strategy/token pairing, token decimals, amount and allowance to StrategyManager. `depositIntoStrategy` and any delegation step are distinct. A request to value a position does not authorize deposits, operator changes or approvals.
 

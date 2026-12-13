@@ -17,3 +17,14 @@ Standalone protocol procedures now bundle their exact read recipes and dated pri
 - [Velocity position](skills/velocity-position/references/reads.md)
 - [Pendle Boros](skills/pendle-boros/references/reads.md)
 - [Jupiter perps](skills/jupiter-perps/references/reads.md)
+
+## Upstream recheck, 2026-12-13
+
+Rechecked official documentation, npm registry versions and public reads. No account, signer, order or transaction was used.
+
+- GMX: `@gmx-io/sdk` is 3.3.0 and still ships SDK v1 (`GmxSdk`) and SDK v2 (`GmxApiSdk` from `/v2`). The [v2 order examples](https://docs.gmx.io/docs/sdk/v2/examples/) and package types add `prepared` and `relay_pending` to the order statuses read through `fetchOrderStatus`. The [SDK overview](https://docs.gmx.io/docs/sdk/overview/) still marks v1 maintenance-only.
+- Derive: a public `public/get_ticker` POST to `https://api.derive.xyz/v3` succeeded. [Instrument names](https://docs.derive.xyz/trading/instrument-names.md), dry-run quote and margin simulation pages match the recipes. `@derivexyz/derive-ts` is 3.0.38.
+- Velocity: `@velocity-exchange/sdk` 0.27.0 is still latest, and its types still expose `subscribe(): Promise<boolean>`, `getPerpMarketAccountOrThrow`, `getMMOracleDataForPerpMarket` and per-cluster `QUOTE_MINT_ADDRESS`. The [migration guide](https://docs.velocity.exchange/developers/migrate-from-drift) still covers SDK 0.20.0.
+- Jupiter: the [Perps overview](https://developers.jup.ag/docs/perps) still calls its API a work in progress. The [Trading MCP](https://developers.jup.ag/docs/ai/trading-mcp) still lists no Perps domain. `@jup-ag/cli` 0.10.1 is still pre-v1 alpha.
+- Boros: `@pendle/boros-mcp` is 0.3.0 and `@pendle/boros-sdk-public` is 0.4.1, targeting viem 2. The [official plugin](https://github.com/pendle-finance/pendle-ai/tree/main/packages/plugins/pendle-boros) lists the same read and mutating tools.
+

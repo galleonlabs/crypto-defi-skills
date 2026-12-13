@@ -15,23 +15,23 @@ Reviewed 2026-09-05. Guidance is independently authored; provider runtimes and s
 - [Coinbase CLI and remote MCP](https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp): remote harness allowlist, portfolio/key onboarding and supported operations.
 - [Wallet MCP installation](https://docs.cdp.coinbase.com/coinbase-for-agents/wallet-mcp/references/install.md): hosted endpoint, client setup and OAuth connection (checked 2026-11-13).
 - [Wallet MCP approval mode](https://docs.cdp.coinbase.com/coinbase-for-agents/wallet-mcp/references/approval-mode.md): per-write approval and status readback (checked 2026-11-13).
-- [Hermes upstream](https://github.com/NousResearch/hermes-agent/tree/2e24e06e): native home/skills and MCP configuration. The consuming Boomkin project owns runtime installation and integration validation; this package does not fork Hermes.
+- [Hermes upstream](https://github.com/NousResearch/hermes-agent/tree/2e24e06e): native home/skills and MCP configuration. The consuming project owns runtime installation and integration validation; this package does not fork Hermes.
 
 ## Reviewed public distributions
 
 | Package | Version | Evidence |
 | --- | --- | --- |
-| `@alchemy/cli` | 0.24.0 | npm metadata; Node >=22; official documented CLI and environment surface |
-| `@coinbase/coinbase-cli` | 0.0.7 | npm tarball, MIT, Node >=22; inspected bundled configuration and stdio server; `mcp --help`, initialize and tools/list executed without credentials or account calls |
+| `@alchemy/cli` | 0.31.0 | npm metadata; Node >=22; scratch install `agent-prompt` and help matched the documented commands and flags (checked 2026-12-13) |
+| `@coinbase/coinbase-cli` | 0.0.11 | npm tarball, MIT, Node >=22; inspected bundled configuration and stdio server; `mcp --help`, initialize and tools/list executed without credentials or account calls (checked 2026-12-13) |
 | `awal` | 2.12.1 | historical npm tarball inspection; former primary quickstart now 404; current support/runtime requirements unverified; OS-based storage inspected, no portable profile override established |
 | `@coinbase/payments-mcp` | 1.0.5 | npm tarball; installer generates Node plus installed `bundle.js` stdio config and downloads a separately versioned runtime; installer not executed |
 
-Coinbase CLI 0.0.7 discovery returned 32 tools. Only initialize, notification and tool-list messages were sent. Its configuration supports `COINBASE_CONFIG_DIR` and `COINBASE_ENV`; OS keyring service is `coinbase-cli` with secrets keyed by environment name, so profile integration requires unique environment names. No existing credential files or account state were read. The `live-` environment prefix resolves to official production endpoints; this is configuration behavior, not authority to trade.
+Coinbase CLI 0.0.11 discovery returned 37 tools (0.0.7 returned 32). Only initialize, notification and tool-list messages were sent, from an empty scratch configuration directory. Its configuration supports `COINBASE_CONFIG_DIR` and `COINBASE_ENV`; OS keyring service is `coinbase-cli` with secrets keyed by environment name, so profile integration requires unique environment names. No existing credential files or account state were read. The `live-` environment prefix resolves to official production endpoints; this is configuration behavior, not authority to trade.
 
 Tarball integrity (npm metadata):
 
-- `@alchemy/cli@0.24.0`: `sha512-OFJMX9ZdC+T6SUYhws81uGSEBNQJvvg8jgnULHJX0dPiCEdvfAXDgKehykghuXLSPvdBh7w5XV53Y3n58VnT6g==`
-- `@coinbase/coinbase-cli@0.0.7`: `sha512-DsDQbL16py6Ot+g90PmT957GelzvFNHD9P3gyM37y2vMaUT1j5QJ/jo5a58AAIKVUd2G1fj6lfQ7SHFRv5gUFA==`
+- `@alchemy/cli@0.31.0`: `sha512-r/RPyx/Ll+snoe+cD+8/cXn9z+NjjWyenIcap2v1xJ01QL+mKjrayr/cmJjY1wMUhcNJ/7h/FgRdusAE14YfEg==`
+- `@coinbase/coinbase-cli@0.0.11`: `sha512-S5CQdXkRnETjNMby9ynSncZ2vbrV7hjrdaOCOIhyCdDGYZOsqgTGDaeudDanFnU03AegAYUBCXYtdpZcDbgNJQ==`
 - `awal@2.12.1`: `sha512-z4whchSMbUhDuhwoI/+7vZ1ArwG9e8C9yIX9Y3W+JXJkR3E95iIZ1vIBZ6nPWSzakCw21YuZhFvOpGKEXtN6kQ==`
 - `@coinbase/payments-mcp@1.0.5`: `sha512-SqUAAyn8VLNaSIoGj20dhnqXB1mNSr08fMSlxuk5Ztep/E2iqgKJC6qMm31deqjWZfpBtI6qMdzyUxbIfs/Cjg==`
 
@@ -72,3 +72,11 @@ Remove generic task scaffolding and superseded Hermes/CLI tool-count snapshots w
 ## Coinbase wallet documentation refresh, 2026-11-13
 
 The former Agentic Wallet CLI/MCP quickstarts and x402 wallet page return 404. The current documentation index exposes Wallet MCP; use its hosted connection, live tool schemas and per-write approval model. This is a current documented route, not evidence of an official Agentic Wallet rename or deprecation. npm still lists `awal` (latest 2.12.2) and `@coinbase/payments-mcp` (1.0.5) without deprecation notices. Preserve legacy installations and inspect installed help rather than initiating login or a migration. The Coinbase account MCP's current allowlist now includes Hermes; do not apply its historical exclusion to Wallet MCP or supported account clients. No account, session or financial action was exercised.
+
+## Upstream refresh, 2026-12-13
+
+- `@alchemy/cli` 0.24.0 to 0.31.0. The documented commands and flags used here (`evm network list --search`, `evm block`, `agent-prompt`, `auth login --device-code`, `wallet connect --mode session`, `wallet status --verify`, `x402 request --estimate`) are unchanged. The [CLI documentation](https://www.alchemy.com/docs/alchemy-cli) states there is no default network; neither 0.24.0 nor 0.31.0 reads `ALCHEMY_NETWORK`, so that claim was removed. 0.31.0 adds opt-out telemetry (`ALCHEMY_TELEMETRY_DISABLED`).
+- The [Alchemy MCP tool list](https://www.alchemy.com/docs/alchemy-mcp-server) now documents admin, RPC and data groups; the previously cited wallet submission and session tools are not listed. Hermes guidance names current admin tools and still excludes any wallet tool a server exposes.
+- `@coinbase/coinbase-cli` 0.0.7 to 0.0.11. `coinbase mcp`, `coinbase env <name> --key-file`, `COINBASE_CONFIG_DIR`, `COINBASE_ENV`, the `coinbase-cli` keyring service and `live-` prefix resolution are unchanged. 0.0.11 refuses to persist secrets without an OS keychain unless `--allow-plaintext-secrets` is passed; the [Coinbase MCP headless guide](https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/coinbase-mcp) recommends runtime `COINBASE_KEY_ID`/`COINBASE_KEY_SECRET` instead.
+- npm latest for `awal` is 2.12.3 and `@coinbase/payments-mcp` is 1.0.5, neither deprecated. Neither was reinstalled or re-inspected.
+- Hermes documentation moved to [hermesagent.com](https://hermesagent.com/docs/user-guide/features/mcp); the former `hermes-agent.nousresearch.com` pages redirect there. The documented `hermes mcp add --url --auth oauth`, `trust: untrusted` and `tools.include`/`resources`/`prompts` keys are unchanged.

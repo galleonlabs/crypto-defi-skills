@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only EVM RPC and official protocol APIs or UI. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.7.7"
+  version: "0.8.0"
 ---
 
 # Aerodrome Slipstream
@@ -14,7 +14,7 @@ Return the NFT's range, custodian, emissions eligibility, claim estimate, and ex
 
 ## Aero upgrade
 
-At 2026-10-22 00:00 UTC Aerodrome and Velodrome upgrade to Aero ([launch hub](https://aero.xyz/aero-upgrade/)). From then all Aerodrome and Velodrome gauges are deactivated and their pools stop receiving emissions. The pools stay live, and unstaked liquidity keeps earning trading fees. Staked positions, ALMs and vaults do not move automatically, and AERO must be upgraded through the official portal. After launch, do not quote emissions for an Aerodrome gauge or prepare a new stake into one; treat a staked NFT as an exit candidate. Aero gauges are new contracts: resolve them from official Aero sources and verify them on-chain before any stake.
+Aero launched at 2026-10-22 00:00 UTC ([launch hub](https://aero.xyz/aero-upgrade/)). All Aerodrome and Velodrome gauges are deactivated and their pools receive no emissions. The pools stay live, and unstaked liquidity keeps earning trading fees. Staked positions, ALMs and vaults do not move automatically, and AERO must be upgraded through the official portal. Do not quote emissions for an Aerodrome gauge or prepare a new stake into one; treat a staked NFT as an exit candidate. Aero Slipstream is a separate deployment ([docs](https://app.aero.xyz/docs/features/slipstream/), [contracts](https://github.com/Dromos-Labs/metadex-slipstream-public)) with its own NFT IDs, pools and gauges. This skill's legacy calls do not apply to it; resolve Aero contracts from official Aero sources and verify them on-chain before any action.
 
 ## Identify the real position
 
@@ -47,4 +47,4 @@ Synthetic NFT 42: owner is verified gauge G; stakedContains(Alice,42)=true; curr
 
 ## Sources and maintenance
 
-Primary sources checked 2026-09-27; the Aero upgrade section was checked against the Aero launch hub on 2026-10-19. [Protocol recipes and sources](references/recipes.md) contain the concrete calls. Recheck deployments and API schemas before preparing financial actions; documentation access alone proves no live position or transaction.
+Primary sources checked 2026-09-27; the Aero upgrade section was rechecked against the Aero launch hub and docs on 2026-12-13, after launch. [Protocol recipes and sources](references/recipes.md) contain the concrete calls. Recheck deployments and API schemas before preparing financial actions; documentation access alone proves no live position or transaction.

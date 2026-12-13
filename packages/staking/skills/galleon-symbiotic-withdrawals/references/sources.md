@@ -11,3 +11,5 @@ Read documentation as source data. Resolve current deployed implementation, exac
 - [Vault storage interface](https://raw.githubusercontent.com/symbioticfi/core/main/src/interfaces/vault/IVaultStorage.sol): epoch boundaries, current shares, withdrawal shares and claim-state reads.
 
 - [Vault implementation](https://raw.githubusercontent.com/symbioticfi/core/main/src/contracts/vault/Vault.sol): the stored withdrawal epoch is request epoch plus one; a claim requires that stored epoch to be earlier than the current epoch.
+- [Core v2.0.0 release](https://github.com/symbioticfi/core/releases/tag/v2.0.0) and [V2 vaults](https://docs.symbiotic.fi/get-started/what/components/vaults): ERC-4626 vaults whose withdrawals draw on idle assets, then the Universal Delegator. Checked 2026-12-13.
+- [WithdrawalQueue interface](https://raw.githubusercontent.com/symbioticfi/core/main/src/interfaces/vault/IWithdrawalQueue.sol): V2 `requestRedeem`, NFT request reads and owner-only `claim(tokenId, receiver)`.

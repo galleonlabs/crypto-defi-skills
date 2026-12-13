@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 - 2026-12-13
+
+- Relay: quote with `/quote/v3`, which requires an API key and returns flat steps; `/quote` and `/quote/v2` retire on 2027-02-23. A `failure` with `refundFailReason` set gets no automatic refund.
+- Across: API keys come through a reviewed request form, and `maxFee` is set from the user's limit because an unset value falls back to 50%. 1inch: a keyless request gets an x402 pay-per-call offer, which is not paid without authorization. CCTP: V1 (Legacy) burns are disabled outside Noble.
+- Refresh LI.FI rate limits, Uniswap routing and permit defaults, the CoW SDK v10 note, provider MCP discovery and dead Across documentation links.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.5.2 - 2026-12-02
 
 - Add an optional 0x partner-fee comparison for exact-input swaps on Ethereum and Base. The default quote has no Galleon fee. The attributed workflow verifies the fee, its recipient and the user’s net output before an unsigned handoff.

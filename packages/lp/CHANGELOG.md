@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 - 2026-12-13
+
+- Document VFAT's official keyless MCP server (`https://mcp.vfat.io/mcp`) as an optional source for reads and unsigned quotes, and update VFAT fee, APR, Auto-Exit and Gas Account guidance to the December 2026 docs.
+- Describe the Aero launch as completed: legacy Aerodrome and Velodrome gauges are deactivated, Aero Slipstream is a separate deployment, and Revert executes Aero actions only through its website.
+- Pin Sugar SDK v0.4.2 and record that the Balancer SDK repository is archived at its final release, 6.2.1.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.7.7 - 2026-11-17
 
 - Report the exact current tick at any distance from zero. Beyond 20,000 ticks, where 18/6-decimal pairs sit, `lp-skills range` kept the float result and could report a boundary price one tick too high; the package and `scripts/range.mjs` now share one bounded exact check.

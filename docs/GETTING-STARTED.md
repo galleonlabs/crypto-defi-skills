@@ -1,6 +1,6 @@
 # Your first DeFi workflow
 
-Install the procedure for your task, give your agent concrete inputs, and ask for a result you can verify. You can install one skill in your existing agent or use the Boomkin plugin in Claude Code, Codex or Grok Build. [Get started with Boomkin](https://github.com/galleonlabs/boomkin#get-started)
+Install the procedure for your task, give your agent concrete inputs, and ask for a result you can verify.
 
 [Skill routing](AGENT-INDEX.md#skill-routing) · [Current packs and releases](../README.md#independent-packs) · [Contributor setup](../CONTRIBUTING.md#work-locally)
 
@@ -94,7 +94,7 @@ npx skills add galleonlabs/crypto-defi-skills --list
 npx skills add https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/payments
 ```
 
-The installer supports clients including Claude Code, Codex, Cursor, Gemini CLI, Hermes Agent and OpenClaw. These repository URLs follow `main`. For reproducibility, select a reviewed Git revision using the installer's supported source formats, or use a version-pinned package and preserve its resource files. [Boomkin](https://github.com/galleonlabs/boomkin) maintains reviewed source pins for Hermes users.
+The installer supports clients including Claude Code, Codex, Cursor, Gemini CLI, Hermes Agent and OpenClaw. These repository URLs follow `main`. For reproducibility, select a reviewed Git revision using the installer's supported source formats, or use a version-pinned package and preserve its resource files.
 
 ### npm: inspect a packaged corpus
 
@@ -108,7 +108,7 @@ npx --package galleon-defi-agent-skills defi-agent-skills validate --json
 
 These commands resolve the published version available to npm. Add `@<version>` to the package name to use the exact release from [the release table](../README.md#independent-packs). Record the resolved version when comparing results. Node 20+ runs the corpus CLIs; provider tools and optional skill helpers may need another runtime.
 
-npm provides the corpus and CLI. It does not install the corpus into your agent's discovery directory; use the skills installer, the pack's plugin manifest, or Boomkin for that step.
+npm provides the corpus and CLI. It does not install the corpus into your agent's discovery directory; use the skills installer or the pack's plugin manifest for that step.
 
 ### Claude Code
 
@@ -139,10 +139,6 @@ gemini skills install https://github.com/galleonlabs/crypto-defi-skills.git --pa
 ```
 
 Gemini CLI copies every skill in the selected pack directory into its user skills folder; run `gemini skills list` to confirm them. Replace `lending` with another pack directory, or add `--scope workspace` to keep the skills in the current project. Like the other source commands, this follows `main`.
-
-### Hermes: a complete profile through Boomkin
-
-[Boomkin](https://github.com/galleonlabs/boomkin) sets up an isolated Hermes DeFi profile with independently pinned packs. Use its pack selection to start small; updates preserve existing selections. Provider connections use native Hermes configuration and the permissions you select.
 
 ## Check the first result
 

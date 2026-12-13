@@ -13,7 +13,9 @@ Verify exact payloads against the current official docs and maintained SDK befor
 For HIP-3 builder perps, the [official asset-ID guide](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids), retrieved 2026-09-23, gives `100000 + perp_dex_index * 10000 + index_in_meta`; discover DEX order through [`perpDexs`](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals) and the market index through that DEX's `meta`, then verify the mapping at runtime.
 For spot, the [official asset-ID guide](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids), retrieved 2026-09-23, gives `10000 + spotInfo["index"]` from `spotMeta`; a spot pair ID differs from a token ID and varies by network.
 
-Resolve all identities from metadata and assert the reverse mapping before sending.
+For outcomes, the [official asset-ID guide](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids), retrieved 2026-12-13, encodes `10 * outcome + side` from `outcomeMeta`: coin `#<encoding>`, token `+<encoding>`, asset ID `100000000 + encoding`.
+
+Resolve all identities from metadata and assert the reverse mapping before sending. Choose price precision by product class, not numeric asset-ID range: HIP-3 perps use perp decimal limits although their IDs exceed 10000. Python SDK 0.24.1 fixed its slippage helper for this case.
 
 ## Signing
 
@@ -33,6 +35,8 @@ Wire prices and sizes are decimal strings. Apply current price significant-figur
 ## Orders
 
 Each leg has a unique 128-bit client order ID. Model action-level rejection, per-leg error, resting, full fill, partial fill, trigger wait, parent wait, cancellation, and unknown transport result.
+
+A `trailingStop` is its own action with `retracement` and optional `activationPx`; it carries no client order ID or limit price and returns an `oid` to reconcile.
 
 `expiresAfter` is part of signing for supported L1 actions. A stale expiry can consume extra rate-limit weight. User-signed actions do not all accept it.
 

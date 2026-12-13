@@ -7,7 +7,7 @@ Primary-source review: **2026-09-05**. Documented tools below are not automatica
 | Pendle | Official `pendle-finance/pendle-ai`, V2 API/MCP | PT/YT/SY and maturity; Boros is separate margin trading |
 | Yearn | Kong GraphQL, current vault contracts | V2 versus V3; strategy queues, fees and loss tolerances |
 | Spark / Sky | Savings vault/PSM contracts and address registry | Mainnet sUSDS, cross-chain tokens and Savings V2 differ |
-| Morpho | Official Earn skill, `@morpho-org/morpho-sdk` and API | Vault V2 preferred; V1 compatibility is explicit |
+| Morpho | Official `morpho-integration` skill, REST read and Actions APIs, `@morpho-org/morpho-sdk` | Vault V2 preferred; V1 compatibility is explicit |
 | Euler | Official `euler-earn` and V2 SDK | Earn strategy vault versus a lending EVK vault |
 | Ethena | Official sUSDe contracts and issuer/RFQ docs | Staking USDe differs from direct mint/redeem or LP locking |
 
@@ -39,7 +39,7 @@ Primary-source review: **2026-09-05**. Documented tools below are not automatica
 
 ## Morpho and Euler
 
-[Official builder skills - Morpho](https://docs.morpho.org/developers/agents/skills/) provide `earn-integration`, current Vault V2 data, SDK flows and liquid/illiquid exits. Vault APY, rewards, curator configuration, allocation/liquidity and fees need separate fields. [Morpho MCP - Morpho](https://docs.morpho.org/developers/agents/mcp/) is explicitly experimental and not recommended for production yet; keep stable SDK/API paths primary and inspect preparation warnings.
+[Official builder skills - Morpho](https://docs.morpho.org/developers/agents/skills/) point to `morpho-org/morpho-skills`, where `morpho-integration` replaced `earn-integration` on 2026-11-17 and covers Vault V2 through REST reads and Actions API preparation; the docs page still named the old skill on 2026-12-13. Morpho's GraphQL API shuts down on January 31, 2027. Vault APY, rewards, curator configuration, allocation/liquidity and fees need separate fields. [Morpho MCP - Morpho](https://docs.morpho.org/developers/agents/mcp/) is explicitly experimental and not recommended for production yet; keep stable SDK/API paths primary and inspect preparation warnings.
 
 [Agent skills - Euler](https://docs.euler.finance/llms/) include `euler-earn`; [Euler SDK - Euler](https://docs.euler.finance/build/sdk/) supplies current account/vault reads and transaction plans. Inspect strategy allocation, roles, fees, caps, queues and loss accounting. An Earn vault's ERC-4626 interface does not make every strategy liquid or equally risky.
 
