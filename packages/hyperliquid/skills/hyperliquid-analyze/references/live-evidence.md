@@ -17,27 +17,36 @@ HL_BASE=https://api.hyperliquid.xyz
 curl -fsSL -X POST "$HL_BASE/info" -H 'Content-Type: application/json' -d '{"type":"allMids"}'
 ```
 
-Use the smallest request set that settles the question:
+Use the smallest request set that settles the question. Every public read in the [Info endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint) docs, rechecked live on mainnet 2026-12-13:
 
 | Need | Request |
 |---|---|
-| Perp identity, precision, leverage, margin table | `meta`, with `dex` for HIP-3 |
-| Mark, oracle, mid, funding, OI, volume | `metaAndAssetCtxs` |
-| HIP-3 DEX list | `perpDexs` |
-| Spot token and pair identity | `spotMeta`, `spotMetaAndAssetCtxs` |
-| Outcome identity | `outcomeMeta` |
-| Current book | `l2Book` |
-| Recent prints | `recentTrades` |
+| Perp identity, precision, leverage, margin table | `meta` with `dex` for HIP-3, `allPerpMetas` for every DEX |
+| Mark, oracle, mid, funding, OI, volume | `metaAndAssetCtxs`, `allMids` (`dex` optional) |
+| HIP-3 DEXs, deployers, caps and status | `perpDexs`, `perpDexLimits`, `perpDexStatus` (both take `dex`) |
+| Perps at their open-interest cap | `perpsAtOpenInterestCap` |
+| Perp labels and categories | `perpAnnotation` (`coin`), `perpCategories`, `perpConciseAnnotations` |
+| Perp, spot and spot-pair deploy auctions | `perpDeployAuctionStatus`, `spotDeployState` (`user`), `spotPairDeployAuctionStatus` |
+| Spot token and pair identity | `spotMeta`, `spotMetaAndAssetCtxs`, `tokenDetails` (`tokenId`) |
+| Outcome identity, templates, settlement, deployer limits | `outcomeMeta`, `outcomeTemplates`, `settledOutcome` (`outcome`), `outcomeDeployerLimits` (`venue`) |
+| Current book | `l2Book`, with optional `nSigFigs` and `mantissa` |
+| Recent prints | `recentTrades`; listed in the rate-limit docs rather than with its own section |
 | Candles | `candleSnapshot` |
 | Historical funding | `fundingHistory` |
 | Cross-venue forecast | `predictedFundings` |
+| Borrow/lend reserves, rates and LTVs | `allBorrowLendReserveStates`, `borrowLendReserveState` (`token`) |
+| Vault performance and terms | `vaultDetails` (`vaultAddress`) |
+| Gossip priority auction | `gossipPriorityAuctionStatus` |
+| Exchange status | `exchangeStatus` |
 | Effective user fees | `userFees`, only with a public account address |
+
+Account-specific reads belong to `hyperliquid-monitor`. For streaming market data, the same docs list WebSocket subscriptions such as `trades`, `l2Book`, `l2`, `bbo`, `candle`, `activeAssetCtx`, `fastAssetCtxs`, `pac`, `sac` and `outcomeMetaUpdates`.
 
 ## Identity
 
 Record network, product class, DEX name, API coin name, display name, market index, asset ID, base and quote assets, and observation time. User interfaces may remap names. Resolve the wire identity from metadata, not the display ticker.
 
-For HIP-3, prefix coin names with the DEX name and query that DEX's own metadata. Mainnet and testnet IDs differ.
+For HIP-3, prefix coin names with the DEX name and query that DEX's own metadata. Spot coins are `PURR/USDC` or `@<pair index>`; outcome coins are `#<encoding>`. Mainnet and testnet IDs differ.
 
 ## Depth
 

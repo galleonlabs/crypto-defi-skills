@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.2.5 - 2026-12-13
 
 - Track GMX v2 orders with `fetchOrderStatus` and treat `prepared` and `relay_pending` as intermediate statuses. Note that the `@gmx-io/sdk` package version (3.x) is separate from the SDK v1 and v2 client generations.

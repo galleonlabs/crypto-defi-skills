@@ -1,6 +1,6 @@
 {
   "name": "galleon-lp-skills",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Agent skills and deterministic tools for liquidity research, planning, monitoring and approved execution.",
   "type": "module",
   "license": "MIT",
@@ -62,7 +62,6 @@
   "devDependencies": {
     "@types/bun": "^1.4.5",
     "@types/node": "^24.3.0",
-    "typescript": "^7.0.2",
-    "yaml": "2.9.1"
+    "typescript": "^7.0.2"
   }
 }

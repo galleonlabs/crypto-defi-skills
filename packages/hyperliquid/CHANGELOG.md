@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 - 2026-12-13
+
+- Cover every documented `/exchange` action in a new execution allowlist (`hyperliquid-execute/references/action-catalog.md`) with its signer, reconciliation identity and verification reads. Anything not listed is denied.
+- Sort actions into trading, fund-moving, authority-changing and deployer or validator classes. Every non-trading class needs exact-term authorization from the user's own message and the signer the catalog requires; an API wallet never stands in for the account owner.
+- Add HIP-4 outcome exposure, every documented Info read and all WebSocket subscriptions (`hyperliquid-monitor/references/subscriptions.md`), checked against unsigned mainnet reads on 2026-12-13.
+- Add routing and behavior evals for trailing stops, outcome splits, transfers, withdrawals, API wallet approval, staking and vault reads, and recipients taken from a web page.
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.4.8 - 2026-12-13
 
 - Add outcome asset IDs from `outcomeMeta`, the separate `trailingStop` action (no client order ID or limit price), and perp price precision for HIP-3 asset IDs.

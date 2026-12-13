@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.9 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.4.8 - 2026-12-13
 
 - Verify Alchemy CLI 0.31.0 and Coinbase CLI 0.0.11. Drop the unsupported `ALCHEMY_NETWORK` variable from setup guidance, and note Alchemy telemetry opt-out and Coinbase's keychain requirement.

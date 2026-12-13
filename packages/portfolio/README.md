@@ -21,16 +21,16 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-portfolio to reconcile the DeFi positions for [wallet] on [chains]. Separate assets, debt, queued withdrawals and assets without reliable prices. Show source times and coverage gaps.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-portfolio
-npx --package galleon-defi-portfolio-skills@0.2.4 defi-portfolio-skills catalog
+npx --package galleon-defi-portfolio-skills@0.2.5 defi-portfolio-skills catalog
 ```
 
-Start with [the workflow](skills/galleon-defi-portfolio/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
+Start with [the workflow](skills/galleon-defi-portfolio/SKILL.md), then load its provider references when needed.
 
 ## External services
 

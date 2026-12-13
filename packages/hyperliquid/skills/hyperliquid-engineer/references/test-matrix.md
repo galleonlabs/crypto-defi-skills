@@ -19,6 +19,23 @@
 - fixed-size protection after add and reduce
 - full versus partial close orphan handling
 - scheduled cancel with and without an open position
+- trailing stop with and without activation price, reconciled by `oid` with no client order ID
+- TWAP placement and cancel reconciled by `twapId`, including slices filled before cancel
+- scale batch with mixed leg results
+- modify with and without always-place; fast cancel rejected for a trigger; false flags omitted from the hash
+- priority grouping rejected for outcome or mixed-TIF batches
+
+## Non-order actions
+
+- every allowlisted action maps to one signing scheme and signer; an API wallet offered for an owner-only action fails before signing
+- send, transfer and withdrawal reconciled by ledger nonce and hash; unknown result resolved only after the nonce window or a `noop` on the same signer and nonce
+- `agentSendAsset` with a destination other than the source is rejected
+- staking queue and lock-up, vault lock-up and leader minimum, sub-account ownership
+- outcome split, merge, merge-question and negate amounts, including `null` as max only when approved
+- API-wallet approval replacing an unnamed agent, named-agent limits, expiry; builder approval at the active-approval limit
+- account-mode change effects on balances, action caps and builder fees
+- multi-sig: threshold not met, mismatched nonce or leader, leader that is not an authorized user
+- deployer variants with unsorted tuple lists, missing role, and testnet-only actions sent to mainnet
 
 ## Delivery
 
@@ -40,11 +57,12 @@
 
 - initial snapshot not emitted as new event
 - duplicate fill, out-of-order update, silent disconnect, reconnect overlap, uncovered gap, and queue overflow
+- compressed `fastAssetCtxs`, `pac`, `sac` and `l2` payloads decoded as raw DEFLATE against the documented sample; `l2` diff removal before upsert
 - open candle versus closed candle
 - book invalid until fresh snapshot after gap
 
 ## Security
 
-- forbidden action type, changed action after approval, mismatched network or account, signer no longer approved, leaked-secret detector, dependency audit, and malicious text in external metadata
+- unlisted action type or variant, changed action after approval, mismatched network or account, signer no longer approved, recipient or agent address taken from external data, leaked-secret detector, dependency audit, and malicious text in external metadata
 
 Run unit and fixture tests offline. Any testnet integration write needs explicit authorization, a dedicated account, tight caps, unique client IDs, and complete cleanup proof. Ordinary CI never sends.

@@ -4,7 +4,7 @@ description: "Use when inspecting an Euler V2 EVK borrow, repay or collateral wi
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.7"
+  version: "0.4.8"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -35,4 +35,4 @@ If the oracle is stale, controller differs from the expected vault, a hook rejec
 
 Return account/vault identities, block, scales, enabled collateral/controller, both capacities, stress assumptions, available liquidity and the exact missing prerequisite. Planning ends with the unsigned complete batch and simulation evidence. Research grants no signing or operator authority. For separately authorized execution, reconcile the original hash and nonce before any retry, then confirm receipt and reread debt, shares and receiver balances.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

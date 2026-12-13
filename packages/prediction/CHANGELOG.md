@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.1.3 - 2026-12-13
 
 - Name Polymarket's unified SDKs as the maintained clients and state each surface's `asset_id`/`assetId` and timestamp format.

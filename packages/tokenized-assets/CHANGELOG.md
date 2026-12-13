@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 - 2026-12-13
+
+- Use the pack's published name, Galleon DeFi Tokenized-Assets Skills, in attribution notices.
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.2.2 - 2026-12-13
 
 - Correct the Ondo single-asset price endpoint.

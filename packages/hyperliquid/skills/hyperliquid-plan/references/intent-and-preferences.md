@@ -29,11 +29,23 @@ those choices exist.
 | Cancel | Exact live order ID/client ID and scope, whether it is protective or a parent, remaining exposure/protection and race with fills | Entry price, new notional, or a new stop-distance sizing calculation |
 | Modify or replace protection | Exact existing order, requested changed fields, current position, post-change risk, and replacement sequence | Rebuilding unrelated strategy settings |
 | Leverage or isolated margin | Current mode/value, exact requested mode/value or signed margin delta, balance and liquidation effect, aggregate risk | A fictitious entry order or order client ID for a non-order action |
-| TWAP | Total quantity, side, duration/options supported by the actual tool, price/exposure limits and protection of partial fills | Assumed cancellation semantics, guaranteed average price, or a client order ID or per-order limit price, which the TWAP action does not carry |
+| TWAP | Total quantity, side, minutes, randomize flag, reduce-only, exposure limits and protection of partial fills | Assumed cancellation semantics, guaranteed average price, a client order ID, a limit price, or the app's trigger and max/min price options, none of which the `twapOrder` action carries |
+| Trailing stop | Side, size, reduce-only, retracement as percent or price distance, optional activation price, remaining protection | A client order ID or limit price, which `trailingStop` does not carry |
+| Scale | Price range, leg count, per-leg size and price, total exposure, per-leg client IDs | One averaged price standing in for the legs |
+| Nonce invalidation (`noop`) | Signer and the exact pending nonce to consume, and the unknown action it ends | A replacement order in the same ticket |
+| Send, transfer or withdrawal | User-supplied amount, token, source and destination balance or DEX, recipient, network, fee, and signer | A trade thesis or risk percentage |
+| Vault, staking, backstop or sub-account move | User-supplied vault, validator, DEX or sub-account, amount and unit, lock-up or queue, and signer | Yield forecasts presented as facts |
+| Outcome split, merge or negate | Outcome and question IDs from `outcomeMeta`, amount or approved max, resulting side balances | A price view |
+| API wallet, builder fee, account mode, multi-sig, referrer | Exact address or value supplied by the user, effect on existing agents, approvals, balances and action caps, and the master-wallet signer | Discovered addresses or a default mode |
+| Deployer or validator action | Variant, every documented field, role evidence, gas or staking requirement, and network (several are testnet-only) | Copied example payloads |
 
 An exit cannot reverse the position. A cancel that removes the only protective
 stop is materially different from canceling a resting entry. Surface the difference
 and keep the resulting protection check; fewer intake fields does not waive it.
+
+Fund-moving and authority-changing tickets name the signer the action requires.
+Many need the account owner's wallet rather than an API wallet; say so in the
+ticket so execution does not stall on a missing signer.
 
 ## First useful answer
 

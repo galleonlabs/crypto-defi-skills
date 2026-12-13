@@ -4,7 +4,7 @@ description: "Use when reviewing Ethena sUSDe share value, USDe unstaking cooldo
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.5"
+  version: "0.4.6"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -36,4 +36,4 @@ Disclose yield observation period and reward-vesting mechanics without promising
 
 Return implementation/block, shares/assets, cooldown duration, request end/amount, restriction state and exact next step. A queue receipt is not USDe received. This skill grants no signing, issuer or spending authority. For separately authorized execution, reconcile the original hash then confirm receipt, cooldown/silo state and recipient balance; do not retry an ambiguous request blindly.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

@@ -3,7 +3,7 @@ name: galleon-defi-lending
 description: "Use when researching lending markets, planning supply, borrow, repay or withdrawals, or monitoring liquidation risk across Aave, Morpho, Compound, Euler, Spark, Kamino and Save."
 license: MIT
 metadata:
-  version: "0.4.7"
+  version: "0.4.8"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -33,7 +33,6 @@ Return the target identity and block/time, tool/version actually used, rate basi
 
 Prefer adding collateral or repaying within authorized limits over assuming an unapproved refinance, bridge or asset sale. Monitoring alerts must state what changed and what action is proposed; scheduling and automated execution require their own explicit scope.
 
-
 ## Worked comparison
 
 Synthetic observations below illustrate the decision; they are not live quotes or receipts.
@@ -50,7 +49,7 @@ Synthetic observations below illustrate the decision; they are not live quotes o
 
 **Useful response:** Keep both rate calculations, mark B liquidity unverified, and request that one read through an available compatible tool before recommending executable allocation.
 
-Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap. Reconcile an uncertain write through its original identity before considering a retry.
+Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap.
 
 ## Focused protocol procedures
 

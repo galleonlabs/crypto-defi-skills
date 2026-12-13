@@ -4,7 +4,7 @@ description: "Use when evaluating an EulerEarn strategy vault, curator allocatio
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.5"
+  version: "0.4.6"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -39,4 +39,4 @@ If metadata and onchain asset identities conflict, stop amount preparation and r
 
 Return vault type/address, block, owner shares, accounting assets, queue/allocation, current limits, fees and concrete entry/exit decision. This procedure performs research or unsigned planning only. After separately authorized execution, reconcile hash/nonce then confirm receipt, share change and actual underlying receipt; indexed portfolio disappearance alone is insufficient.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

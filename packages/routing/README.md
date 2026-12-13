@@ -21,14 +21,14 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use lifi-cross-chain to check whether [source transaction] delivered USDC from Base to Arbitrum. Verify the recipient, destination asset, amount and any partial delivery or refund.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Protocol tasks
 
 | Skill | Use for |
 | --- | --- |
-| [uniswap-swap](skills/uniswap-swap/SKILL.md) | Quote Uniswap swaps, inspect Permit2 and reconcile AMM or order execution |
-| [lifi-cross-chain](skills/lifi-cross-chain/SKILL.md) | Compare LI.FI quotes and reconcile destination delivery, partial fills and refunds |
+| [uniswap-swap](skills/uniswap-swap/SKILL.md) | quoting Uniswap swaps, inspecting Permit2 and reconciling AMM or order execution |
+| [lifi-cross-chain](skills/lifi-cross-chain/SKILL.md) | comparing LI.FI quotes and reconciling destination delivery, partial fills and refunds |
 | [zerox-swap](skills/zerox-swap/SKILL.md) | quoting a 0x API v2 swap or inspecting AllowanceHolder, Permit2, issues and minimum-output evidence before an unsigned handoff |
 | [oneinch-swap](skills/oneinch-swap/SKILL.md) | quoting a 1inch Classic Swap v6.1 or distinguishing direct calldata, Fusion intents and protected API access |
 | [cow-order](skills/cow-order/SKILL.md) | comparing a CoW Protocol quote, reviewing a signed-intent boundary, or reconciling order UID, partial fills, expiry and cancellation |
@@ -37,7 +37,5 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 | [relay-bridge](skills/relay-bridge/SKILL.md) | preparing a Relay quote or tracking a cross-chain request through source confirmation, destination execution, delay or refund |
 | [across-bridge](skills/across-bridge/SKILL.md) | comparing Across API quotes, inspecting exact_input versus min_output, or reconciling transfer status, destination actions and refunds |
 | [circle-cctp](skills/circle-cctp/SKILL.md) | tracking a Circle CCTP USDC burn, attestation and destination mint, including domain IDs, finality and failed-mint recovery |
-
-Each procedure keeps its own references, agent metadata and notices. No signer or all-packs dependency is included.
 
 `lcx-liberty-swap` reads the user's own LCX Liberty DEX API key from the `LCX_API_KEY` environment variable only; no key is stored in this repository or the skill. When the variable is unset it stops with a message naming it and pointing to https://dex.lcx.com/dashboard, where a key is created by signing in. The key is never sent in a query string.

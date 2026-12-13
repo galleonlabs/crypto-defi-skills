@@ -7,5 +7,5 @@ Plan stablecoin payments, x402 purchases and token streams.
 - [Sources](SOURCES.md)
 
 - [ERC-20 payment receipt](skills/galleon-erc20-payment-receipt/SKILL.md)
-- [galleon-sablier-streams](skills/galleon-sablier-streams/SKILL.md)
-- [galleon-superfluid-streams](skills/galleon-superfluid-streams/SKILL.md)
+- [Sablier Flow and Lockup streams](skills/galleon-sablier-streams/SKILL.md)
+- [Superfluid flows and distributions](skills/galleon-superfluid-streams/SKILL.md)

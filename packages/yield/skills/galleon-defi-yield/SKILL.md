@@ -3,7 +3,7 @@ name: galleon-defi-yield
 description: "Use when comparing savings and strategy vaults, planning deposits or exits, or evaluating principal/yield tokens and maturity across Pendle, Yearn, Spark, Morpho, Euler and Ethena."
 license: MIT
 metadata:
-  version: "0.4.5"
+  version: "0.4.6"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -33,7 +33,6 @@ Show asset identity, observation block/time, APY methodology, underlying/strateg
 
 Do not connect/install services or enable broad tools automatically. Use official provider skills when building an integration instead of copying their SDK logic. Borrowing against a vault or PT introduces lending risk and requires a separate position analysis; Boros margin trades are derivatives, not passive vault deposits.
 
-
 ## Worked comparison
 
 Synthetic observations below illustrate the decision; they are not live quotes or receipts.
@@ -50,7 +49,7 @@ Synthetic observations below illustrate the decision; they are not live quotes o
 
 **Useful response:** Neither option now has evidenced liquidity by the deadline. Retain the economic estimate but withdraw the liquidity recommendation and identify each missing exit condition.
 
-Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap. Reconcile an uncertain write through its original identity before considering a retry.
+Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap.
 
 ## Focused protocol procedures
 

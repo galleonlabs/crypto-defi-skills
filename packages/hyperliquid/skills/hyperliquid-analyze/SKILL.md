@@ -4,7 +4,7 @@ description: "Assess Hyperliquid markets, funding, liquidity, catalysts, venue m
 license: MIT
 compatibility: "Requires web or read-only Hyperliquid API access for current claims. Works without a wallet or account address."
 metadata:
-  version: "0.4.8"
+  version: "0.5.0"
   protocol: "hyperliquid"
 ---
 
@@ -31,7 +31,7 @@ Start from the user's chosen market question or strategy rules. Reuse their hori
 ## Workflow
 
 1. Fix the question, network, market or DEX, horizon, capital scale, and decision the research must support.
-2. Resolve market identity from live metadata. Distinguish validator-operated perps, HIP-3 perps, spot pairs, index perps, and other product classes. Do not infer an asset ID from a ticker.
+2. Resolve market identity from live metadata. Distinguish validator-operated perps, HIP-3 perps, spot pairs, HIP-4 outcomes, index perps, and other product classes. Do not infer an asset ID from a ticker.
 3. Read [live evidence](references/live-evidence.md). Date every changing fact and attach its endpoint, request type, network, and UTC observation time.
 4. Evaluate price construction, funding, open interest, volume, order-book depth at the user's size, margin tiers, liquidation mechanics, fees, rate limits, and DEX-specific risks with [market risk](references/market-risk.md).
 5. When comparing funding venues, divide each reported rate by its own `fundingIntervalHours`. A missing interval is unknown, not eight hours.

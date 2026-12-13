@@ -21,13 +21,12 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-strategy-backtest to compare a moving-average rule with buy-and-hold on [dated daily dataset]. State fees and slippage, inspect every modeled trade and explain the limits of the result.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Browse the npm corpus
 
 ```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-strategy-backtest
-npx --package galleon-defi-strategy-skills@0.2.3 defi-strategy-skills catalog --json
+npx --package galleon-defi-strategy-skills@0.2.4 defi-strategy-skills catalog --json
 ```
 
 The [skill](skills/galleon-defi-strategy-backtest/SKILL.md) turns an idea into a supported strategy specification, validates evidence and reports the limitations of the result. It includes a deterministic executable and a clearly labeled synthetic example.

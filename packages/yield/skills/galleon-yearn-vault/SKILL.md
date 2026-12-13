@@ -4,7 +4,7 @@ description: "Use when reviewing a Yearn V2 or V3 vault, strategy allocation, sh
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.5"
+  version: "0.4.6"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -35,4 +35,4 @@ If Kong lags or a strategy changes liquidity, refresh direct contract state and 
 
 Return version/address, block, shares/assets, limits, allocation/queue, explicit max-loss setting, fees, simulation and requested decision. Research grants no asset approval or deposit authority. Reconcile an uncertain transaction before retrying. After separately authorized execution, require successful receipt, burned/minted shares and actual underlying receiver balance; a vault request or approval does not prove an exit.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

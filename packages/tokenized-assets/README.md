@@ -21,16 +21,16 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-tokenized-assets to review [tokenized asset]. Explain the issuer, legal claim, eligibility, transfer restrictions, redemption terms and the sources or checks still missing.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-tokenized-assets
-npx --package galleon-defi-tokenized-assets-skills@0.2.2 defi-tokenized-assets-skills catalog
+npx --package galleon-defi-tokenized-assets-skills@0.2.3 defi-tokenized-assets-skills catalog
 ```
 
-Start with [the workflow](skills/galleon-defi-tokenized-assets/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
+Start with [the workflow](skills/galleon-defi-tokenized-assets/SKILL.md), then load its provider references when needed.
 
 ## Package interface
 
@@ -52,5 +52,3 @@ Source-backed corrections and reproducible workflow improvements are welcome. Se
 | --- | --- |
 | [galleon-ondo-assets](skills/galleon-ondo-assets/SKILL.md) | reviewing Ondo Stocks, OUSG or USDY access, quotes, token identity or redemption settlement; keep each product and jurisdiction separate |
 | [galleon-openeden-tbill](skills/galleon-openeden-tbill/SKILL.md) | assessing OpenEden TBILL eligibility, subscriptions, whitelisted transfers or queued USDC redemption and fund settlement evidence |
-
-Each procedure keeps its own references, agent metadata and notices. No signer or all-packs dependency is included.

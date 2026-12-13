@@ -6,13 +6,13 @@ Collect the raw record before calculating performance.
 
 - immutable ticket revision and action digest
 - risk sign-off and the user's exact approval by ticket ID
-- request send time, client order IDs, exchange order IDs, and response class
+- request send time, client order IDs, exchange order IDs, `twapId`, signed nonce, and response class
 - `orderStatus` and `historicalOrders` for each order
 - detailed open orders across the review window where retained
-- `userFillsByTime`, paginated and deduplicated by trade ID
+- `userFillsByTime`, paginated and deduplicated by trade ID; `userTwapSliceFills` for TWAPs
 - `userFunding` for the holding window
 - position and balance state before, during, and after
-- non-funding ledger changes that affect account value
+- non-funding ledger changes that affect account value, matched to sends and transfers by nonce and hash
 - account mode, DEX, market identity, and effective fee schedule
 
 Optional depth snapshots support slippage analysis. A screenshot or chat claim cannot replace missing exchange evidence.

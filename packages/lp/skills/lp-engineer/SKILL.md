@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Designed for TypeScript integrations with RPC, indexer, simulation, and wallet boundaries. Protocol concepts apply in other languages."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.0"
+  version: "0.8.1"
   protocols: "uniswap-v2,uniswap-v3,uniswap-v4,aerodrome,slipstream"
 ---
 
@@ -29,7 +29,7 @@ Resolve script and reference paths from this installed skill directory, not the 
 
 ## Task handling
 
-For a review request, inspect and report without editing. For an implementation request, complete the change and relevant validation using existing project conventions. Resolve routine details from context; ask only about material gaps. Local fixture tests need no separate trading approval; any testnet write still requires explicit authority. Run the applicable test-matrix cases and required repository checks, then stop unless a failure or new risk warrants more testing.
+For a review request, inspect and report without editing. For an implementation request, complete the change and relevant validation using existing project conventions. Resolve routine details from context; ask only about material gaps. Local fixture tests need no separate trading approval; any testnet write still requires explicit authority. Run the required repository checks, then stop unless a failure or new risk warrants more testing.
 
 ## Workflow
 

@@ -7,15 +7,15 @@ export const SKILL_CATALOG = [
   },
   {
     name: "hyperliquid-plan",
-    purpose: "Turn one intent and risk budget into an exact unsigned ticket.",
+    purpose: "Turn one intent into an exact unsigned ticket for any exchange action.",
   },
   {
     name: "hyperliquid-monitor",
-    purpose: "Reconcile account, position, order, fill, funding, and feed state.",
+    purpose: "Reconcile account, position, order, fill, funding, balance, and feed state.",
   },
   {
     name: "hyperliquid-execute",
-    purpose: "Execute one explicitly approved trading action and reconcile it.",
+    purpose: "Execute one explicitly approved exchange action and reconcile it.",
   },
   {
     name: "hyperliquid-review",

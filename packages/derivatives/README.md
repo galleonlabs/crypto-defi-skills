@@ -21,7 +21,7 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-derivatives to review [position] on [venue]. Show collateral, margin, funding or expiry exposure, liquidation assumptions and the evidence needed before changing it.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Protocol tasks
 
@@ -32,5 +32,3 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 | [velocity-position](skills/velocity-position/SKILL.md) | inspecting Velocity Exchange Solana positions and margin or distinguishing paused legacy Drift accounts from the new Velocity deployment |
 | [pendle-boros](skills/pendle-boros/SKILL.md) | reviewing Boros funding-rate derivatives, implied versus realized rates, margin and delegated-agent scope before any trading action |
 | [jupiter-perps](skills/jupiter-perps/SKILL.md) | inspecting Jupiter Perpetuals position and PositionRequest accounts, borrowing fees, triggers or pending close evidence on Solana |
-
-Each procedure keeps its own references, agent metadata and notices. No signer or all-packs dependency is included.

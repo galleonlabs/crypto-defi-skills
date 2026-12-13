@@ -4,21 +4,32 @@ Use the account or subaccount address whose state matters. The API wallet is a s
 
 ## Core reads
 
+Every account-scoped read in the [Info endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint) docs, rechecked live on mainnet 2026-12-13:
+
 | Question | Read |
 |---|---|
-| Account mode | `userAbstraction` |
+| Account mode | `userAbstraction`. `userDexAbstraction` is still documented but the API rejected it on 2026-12-13 |
+| Address role: user, agent and its master, vault, sub-account and its master | `userRole` |
+| Sub-accounts and their balances | `subAccounts` |
 | Perp positions and cross margin | `clearinghouseState`, with `dex` where needed |
-| Spot balances and holds | `spotClearinghouseState` |
-| Portfolio borrow and supply | `borrowLendUserState` plus current reserve states |
-| Detailed resting orders | `frontendOpenOrders` or equivalent detailed stream |
+| Spot balances and holds, including outcome tokens | `spotClearinghouseState` |
+| Borrow, supply and health | `borrowLendUserState` plus reserve states |
+| Detailed resting orders, triggers, trailing stops | `frontendOpenOrders`; `openOrders` lacks trigger detail |
 | Order lifecycle | `orderStatus` by client order ID or order ID, `historicalOrders` |
-| Fills | `userFillsByTime`, paginated and deduplicated by trade ID |
+| Fills | `userFills`, `userFillsByTime`, paginated and deduplicated by trade ID |
+| TWAP slice fills | `userTwapSliceFills`, keyed by `twapId` |
 | Funding | `userFunding`, preserving account sign |
-| Non-funding balance changes | `userNonFundingLedgerUpdates` |
-| Effective fees | `userFees` |
+| Sends, transfers, withdrawals, deposits, liquidations | `userNonFundingLedgerUpdates`; send entries carry the signed nonce |
+| Effective fees and volume | `userFees` |
 | Action budget | `userRateLimit` |
-| Market mark and metadata | `metaAndAssetCtxs`, `meta` |
-| Per-market allowance | `activeAssetData` |
+| Per-market allowance and leverage | `activeAssetData` |
+| Builder approvals | `approvedBuilders`, `maxBuilderFee` (`builder`) |
+| Vault deposits and vault state | `userVaultEquities`, `vaultDetails` |
+| Staking | `delegations`, `delegatorSummary`, `delegatorHistory`, `delegatorRewards` |
+| Referral state and claimable rewards | `referral` |
+| Sampled account value and PnL | `portfolio` |
+| HIP-3\* venue approvals (testnet) | `userStarState` |
+| Market mark and metadata | `metaAndAssetCtxs`, `meta`, `outcomeMeta` |
 
 Time-ranged responses are bounded. Paginate from the last returned timestamp and deduplicate records that share the boundary.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.4.0 - 2026-12-13
 
 - Branch Symbiotic withdrawals on vault generation: Core V2 vaults use a withdrawal-queue NFT, and epochs apply only to V1.

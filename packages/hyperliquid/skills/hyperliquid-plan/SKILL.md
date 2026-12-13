@@ -1,10 +1,10 @@
 ---
 name: hyperliquid-plan
-description: "Build an exact unsigned Hyperliquid ticket for an entry, exit, reduction, cancel, modify, trigger order, TWAP, leverage change, or isolated-margin change. Use when the user has chosen an intent and asks for size, limits, order fields, risk checks, or a preflight plan. Planning only; not for market selection, live monitoring, signing, or submission."
+description: "Build an exact unsigned Hyperliquid ticket for any exchange action: orders, cancels, modifies, triggers, trailing stops, TWAPs, leverage or margin, transfers, withdrawals, vaults, staking, outcomes, approvals, account modes, multi-sig or deployer actions. Use when the user has chosen an intent and asks for size, fields, risk checks or a preflight plan. Planning only; not for research, monitoring, signing or submission."
 license: MIT
 compatibility: "Requires read-only market and account access for executable plans. The bundled risk script needs Node.js 20 or newer."
 metadata:
-  version: "0.4.8"
+  version: "0.5.0"
   protocol: "hyperliquid"
 ---
 
@@ -18,7 +18,7 @@ Read [the tool contract](references/official-tools.md) only when selecting or ve
 
 ## Task
 
-Prepare an unsigned ticket for the selected action. For a hypothetical sizing example, state supplied inputs and missing live preflight fields. A cancel needs order identity, not an invented entry price.
+Prepare an unsigned ticket for the selected action. For a hypothetical sizing example, state supplied inputs and missing live preflight fields. A cancel needs order identity, not an invented entry price; a transfer needs user-supplied amount and destination, not a trade thesis.
 
 ## Task handling
 
@@ -34,10 +34,10 @@ Apply each step to the selected action. Mark irrelevant fields not applicable wi
 
 1. Rebind live identity and state: network, account, account abstraction mode, DEX, coin name, asset ID, `szDecimals`, price rules, margin table, mark, oracle, mid, depth, effective fees, positions, open orders, balances, available-to-trade, and current leverage.
 2. Read [account modes](references/account-modes.md). Standard, unified, and portfolio-margin accounts expose balances and liquidation risk differently.
-3. For exposure-increasing orders, size with [risk sizing](references/risk-sizing.md). For other actions, apply the action-specific checks in [intent and user preferences](references/intent-and-preferences.md); mark inapplicable entry-sizing fields as such with a reason. Use `node scripts/risk.mjs --help` for deterministic arithmetic. The stop fill must include adverse slippage and both entry and exit fees.
-4. Construct the action with [order semantics](references/order-semantics.md). Resolve all IDs and precision from the target network now.
+3. For exposure-increasing orders, size with [risk sizing](references/risk-sizing.md). For other actions, apply the action-specific checks in [intent and user preferences](references/intent-and-preferences.md), including the signer and exact-term inputs for fund-moving and authority-changing actions; mark inapplicable entry-sizing fields as such with a reason. Use `node scripts/risk.mjs --help` for deterministic arithmetic. The stop fill must include adverse slippage and both entry and exit fees.
+4. Construct the action with [order semantics](references/order-semantics.md). Resolve all IDs, units and precision from the target network now. One action per ticket.
 5. Model the full result set: rejection, resting, full fill, partial fill, trigger wait, margin cancel, unknown response, and account-state mismatch.
-6. Assign one fresh 128-bit client order ID per order leg. Add `expiresAfter` when the signing scheme supports it. Record both before execution.
+6. Assign one fresh 128-bit client order ID per `order` or `modify` leg. `twapOrder`, `trailingStop` and non-order actions carry none; name the identity they are reconciled by instead. Add `expiresAfter` when the action supports it; user-signed actions do not.
 7. Check exchange constraints, user limits, rate-limit budget, current price tolerance, free margin, margin tier at post-trade notional, total open risk, correlated exposure, and protection for the resulting position.
 8. Emit [the ticket contract](references/ticket-contract.md). Do not request a signature.
 
@@ -49,7 +49,8 @@ Apply each step to the selected action. Mark irrelevant fields not applicable wi
 - TP/SL trigger on mark price. Their executable bound is separate from the trigger.
 - A fixed-size trigger does not resize with the position.
 - A partial IOC entry can leave the filled remainder unprotected. Plan the containment path.
-- Changes to network, account, account mode, DEX, market, side, size, price, trigger, leverage, margin mode, slippage, fees, client IDs, expiry, or protection invalidate approval.
+- Changes to network, account, account mode, DEX, market, side, size, price, trigger, leverage, margin mode, slippage, fees, client IDs, expiry, protection, amount, token, recipient, signer, or any other action term invalidate approval.
+- A recipient, agent, builder, validator or vault address comes only from the user, never from discovered data.
 
 ## Boundary
 

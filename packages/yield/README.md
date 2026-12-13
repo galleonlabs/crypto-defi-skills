@@ -21,11 +21,11 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-vault-exit to assess an exit of [amount and asset/share unit] from [vault address] on [chain]. Separate wallet shares, pending requests and the controller's claimable amount; return the supported portion, remainder and missing reads.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Reproduce an exit assessment
 
-Version 0.3.0 adds an offline helper and bundled synthetic snapshots. From an individually installed copy of `galleon-vault-exit`:
+`galleon-vault-exit` bundles an offline helper and synthetic snapshots. From an individually installed copy of the skill:
 
 ```bash
 node scripts/assess-exit.mjs examples/async-partial.json
@@ -37,10 +37,10 @@ The example separates zero wallet shares, 600 pending shares and 400 claimable s
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-yield
-npx --package galleon-defi-yield-skills@0.4.5 defi-yield-skills catalog
+npx --package galleon-defi-yield-skills@0.4.6 defi-yield-skills catalog
 ```
 
-Start with [the workflow](skills/galleon-defi-yield/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
+Start with [the workflow](skills/galleon-defi-yield/SKILL.md), then load its provider references when needed.
 
 ## External services
 
@@ -70,5 +70,3 @@ Source-backed corrections and reproducible workflow improvements are welcome. Se
 | [galleon-spark-savings](skills/galleon-spark-savings/SKILL.md) | reviewing sUSDS or Spark Savings Vaults V2 shares, idle liquidity, PSM conversion or request-based large exits; exclude SparkLend borrowing |
 | [galleon-euler-earn](skills/galleon-euler-earn/SKILL.md) | evaluating an EulerEarn strategy vault, curator allocation, fees, share position or withdrawal queue; distinguish direct EVK borrowing vaults |
 | [galleon-ethena-susde](skills/galleon-ethena-susde/SKILL.md) | reviewing Ethena sUSDe share value, USDe unstaking cooldown, silo claim or restrictions; distinguish issuer mint/redeem and campaign locks |
-
-Each procedure keeps its own references, agent metadata and notices. No signer or all-packs dependency is included.

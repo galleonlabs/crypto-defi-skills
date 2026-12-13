@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires web or read-only chain access for current claims. Works without wallet access."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.0"
+  version: "0.8.1"
   protocols: "uniswap-v2,uniswap-v3,uniswap-v4,aerodrome,slipstream"
 ---
 
@@ -37,7 +37,7 @@ Use the user's chosen objective and comparison method: fee quality, passive inve
 
 ## Workflow
 
-1. Fix the decision: chain, pair, capital size, horizon, base currency, liquidity needs, and whether incentives may be accepted. Ask only for inputs that change the verdict.
+1. Fix the decision: chain, pair, capital size, horizon, base currency, liquidity needs, and whether incentives may be accepted.
 2. Bind identity: chain ID, protocol version, pool address or v4 PoolId and PoolKey, token addresses, token order, decimals, fee model, tick spacing, hook, factory, gauge, and reward assets.
 3. Verify identity from official deployment records and chain reads. Names, tickers, dashboards, and search results are not identity.
 4. Run hard gates from [pool assessment](references/pool-assessment.md). Review [automation and custody](references/automation-and-custody.md) for any managed route. A failed gate cannot be repaired by a high APR.

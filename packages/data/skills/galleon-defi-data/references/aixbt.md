@@ -1,6 +1,6 @@
 # AIXBT crypto research
 
-Reviewed 2026-11-11 against the [API v3 overview](https://docs.aixbt.tech/developers/v3) and [OpenAPI contract](https://api.aixbt.tech/v3/openapi.yaml). The former MCP guide and research-workflow docs URLs are no longer in the AIXBT docs index. Use this reference for narrative discovery and project events; use other providers for missing price, liquidity or protocol state with explicit attribution.
+Reviewed 2026-11-11 against the [API v3 overview](https://docs.aixbt.tech/developers/v3) and [OpenAPI contract](https://api.aixbt.tech/v3/openapi.yaml). The former MCP guide and research-workflow docs URLs are no longer in the AIXBT docs index; the research sequence below was informed by that workflow page, which this pack does not redistribute or require. Use this reference for narrative discovery and project events; use other providers for missing price, liquidity or protocol state with explicit attribution.
 
 ## Access
 
@@ -21,12 +21,10 @@ REST uses `{data, meta}` envelopes and cursor pagination through `meta.nextCurso
 4. Inspect supporting links and corrections. Verify material unsupported claims with the relevant protocol, issuer or chain source. Several posts repeating one announcement are one underlying source. Report contradictions and omissions; an official-source flag is a lead, not proof of the economic claim.
 5. For missing market metrics, resolve the returned identifiers into the appropriate data provider. Preserve the separate source, units and timestamp. Never invent a price, yield or contract address from narrative sentiment.
 
-These procedures were informed by AIXBT's former research-workflow page, which is no longer in the docs index. This pack does not redistribute that skill or require it as a dependency.
-
 ## Interpretation and output
 
 The provider's research workflow describes `trend` as a 0–100 forecast score, not raw mentions or an investment return. The v3 contract limits comparability to the same `meta.versions.trendModel`; `trendDelta.value` is the score-point change over its window, not a percentage. Missing history means an unknown delta. Prefer explaining concrete changes over displaying scores or leaderboard ranks as investment quality.
 
-Keep retrieval time separate from `detectedAt`, `reinforcedAt` and report publication/revision times. The current contract defines `activity.eventTime` as claimed event time. Deprecated `activity.occurredAt` is a publication/detection timestamp: do not label it when the event happened. A recently reinforced old event is not necessarily new news. A detection timestamp is not the event time. One uncited observation, or a project-tagged item whose canonical chain is metadata rather than event location, is a lead that needs a primary dated source before it supports a catalyst thesis. Two differently worded searches that return nothing do not prove a claim false; they bound coverage.
+Keep retrieval time separate from `detectedAt`, `reinforcedAt` and report publication/revision times. The current contract defines `activity.eventTime` as claimed event time. Deprecated `activity.occurredAt` is a publication/detection timestamp: do not label it when the event happened. A recently reinforced old event is not necessarily new news. One uncited observation, or a project-tagged item whose canonical chain is metadata rather than event location, is a lead that needs a primary dated source before it supports a catalyst thesis. Two differently worded searches that return nothing do not prove a claim false; they bound coverage.
 
 Lead with what changed and why the evidence supports it. Link primary sources where available, distinguish inference from observations, and state stale, thin or permission-limited coverage. A shortlist remains research; it does not authorize allocation, execution, alert creation or ongoing monitoring. The API also advertises alert writes; this read-only workflow does not enable them. A successful connection proves neither protected research reads nor complete market coverage.

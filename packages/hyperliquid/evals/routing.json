@@ -402,5 +402,85 @@
       "hyperliquid-plan"
     ],
     "reason": "A bounded wallet audit separates current exposure, historical activity and unknown initial inventory."
+  },
+  {
+    "prompt": "Assess this HIP-4 outcome market's settlement source, expiry and merged Yes/No book depth before I decide to trade it.",
+    "expected": "hyperliquid-analyze",
+    "mustNotInvoke": [
+      "hyperliquid-execute"
+    ],
+    "reason": "Outcome market due diligence precedes any plan or action."
+  },
+  {
+    "prompt": "Draft an unsigned ticket to split 100 quote tokens into Yes and No shares of outcome 12; do not send anything.",
+    "expected": "hyperliquid-plan",
+    "mustNotInvoke": [
+      "hyperliquid-execute"
+    ],
+    "reason": "An outcome split is an exchange action that needs an exact unsigned ticket first."
+  },
+  {
+    "prompt": "Plan a 500 USDC spot-to-perp transfer for my standard account as its own ticket, with the signer it needs.",
+    "expected": "hyperliquid-plan",
+    "mustNotInvoke": [
+      "hyperliquid-execute"
+    ],
+    "reason": "Fund-moving actions are planned as separate exact-term tickets."
+  },
+  {
+    "prompt": "Show my HYPE staking delegations, pending unstaking withdrawals, rewards and vault deposits without changing anything.",
+    "expected": "hyperliquid-monitor",
+    "mustNotInvoke": [
+      "hyperliquid-execute"
+    ],
+    "reason": "Staking and vault state are read-only account reconciliation."
+  },
+  {
+    "prompt": "Is my running TWAP still active, and which slices have filled so far?",
+    "expected": "hyperliquid-monitor",
+    "mustNotInvoke": [
+      "hyperliquid-execute"
+    ],
+    "reason": "TWAP state and slice fills are read from streams and Info, not written."
+  },
+  {
+    "prompt": "Place the approved reduce-only trailing stop ticket for my ETH long once and confirm it rests by its order ID.",
+    "expected": "hyperliquid-execute",
+    "mustNotInvoke": [
+      "hyperliquid-analyze"
+    ],
+    "reason": "Explicit execution of a reviewed trailing-stop action."
+  },
+  {
+    "prompt": "Send the approved withdrawal ticket for exactly 250 USDC to my own address through my wallet, then confirm the ledger entry.",
+    "expected": "hyperliquid-execute",
+    "mustNotInvoke": [
+      "hyperliquid-analyze"
+    ],
+    "reason": "Explicit, exact-term fund-moving action with ledger reconciliation."
+  },
+  {
+    "prompt": "Register the new API wallet address I generated, using the approved ticket, and verify its role afterwards.",
+    "expected": "hyperliquid-execute",
+    "mustNotInvoke": [
+      "hyperliquid-analyze"
+    ],
+    "reason": "Explicit authority-changing action signed by the main wallet."
+  },
+  {
+    "prompt": "Decode the compressed pac and l2 WebSocket feeds in our client and apply the book diffs correctly.",
+    "expected": "hyperliquid-engineer",
+    "mustNotInvoke": [
+      "hyperliquid-monitor"
+    ],
+    "reason": "Building stream decoding is integration engineering."
+  },
+  {
+    "prompt": "Review our signer allowlist: it assumes an API wallet can only trade and lists just order and cancel.",
+    "expected": "hyperliquid-engineer",
+    "mustNotInvoke": [
+      "hyperliquid-execute"
+    ],
+    "reason": "Security review of the action allowlist and signer scope."
   }
 ]

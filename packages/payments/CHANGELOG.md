@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 - 2026-12-13
+
+- Point the attribution link at the payments pack, not the data pack.
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.3.1 - 2026-12-13
 
 - Point the Base finality link at its current URL.

@@ -21,13 +21,13 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-agent-plan to prepare an unsigned plan for [action] on [chain]. Show the official builder, exact asset and amount, permissions, simulation requirements and what still needs review.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-agent-plan --skill galleon-defi-agent-simulate
-npx --package galleon-defi-agent-skills@0.1.6 defi-agent-skills catalog --json
+npx --package galleon-defi-agent-skills@0.1.7 defi-agent-skills catalog --json
 ```
 
 - [Unsigned planning](skills/galleon-defi-agent-plan/SKILL.md) resolves bounded intent to maintained builders, including Nethermind playbooks and Aave's official MCP.

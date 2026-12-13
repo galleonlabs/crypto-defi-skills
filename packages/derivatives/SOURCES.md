@@ -6,11 +6,11 @@ These are independently authored operational procedures. Upstream code and docum
 
 ## Minara workflow review
 
-Reviewed [Minara skills at b93aba1](https://github.com/Minara-AI/minara-skills/tree/b93aba1029827c37cf5ad82b19bfa8c289912091) on 2026-09-05 as research input. Add controller ownership, authorized bot handoff and manual-order conflict guidance with offline acceptance cases. These are independently authored procedures, with primary references inside each affected skill. No Minara CLI, hosted service, code or installer is bundled.
+Reviewed [Minara skills at b93aba1](https://github.com/Minara-AI/minara-skills/tree/b93aba1029827c37cf5ad82b19bfa8c289912091) on 2026-09-05 as research input. It informed the controller ownership, authorized bot handoff and manual-order conflict guidance and their offline acceptance cases; primary references sit inside each affected skill. No Minara CLI, hosted service, code or installer is bundled.
 
 ## Protocol workflow review, 2026-10-25
 
-Standalone protocol procedures now bundle their exact read recipes and dated primary source lists under each skill. This review checked official documentation and source; it did not authorize accounts or test signing, trading, voting or settlement.
+Each protocol procedure bundles its exact read recipes and dated primary source list. This review checked official documentation and source; it did not authorize accounts or test signing, trading, voting or settlement.
 
 - [GMX position](skills/gmx-position/references/reads.md)
 - [Derive options](skills/derive-options/references/reads.md)
@@ -27,4 +27,3 @@ Rechecked official documentation, npm registry versions and public reads. No acc
 - Velocity: `@velocity-exchange/sdk` 0.27.0 is still latest, and its types still expose `subscribe(): Promise<boolean>`, `getPerpMarketAccountOrThrow`, `getMMOracleDataForPerpMarket` and per-cluster `QUOTE_MINT_ADDRESS`. The [migration guide](https://docs.velocity.exchange/developers/migrate-from-drift) still covers SDK 0.20.0.
 - Jupiter: the [Perps overview](https://developers.jup.ag/docs/perps) still calls its API a work in progress. The [Trading MCP](https://developers.jup.ag/docs/ai/trading-mcp) still lists no Perps domain. `@jup-ag/cli` 0.10.1 is still pre-v1 alpha.
 - Boros: `@pendle/boros-mcp` is 0.3.0 and `@pendle/boros-sdk-public` is 0.4.1, targeting viem 2. The [official plugin](https://github.com/pendle-finance/pendle-ai/tree/main/packages/plugins/pendle-boros) lists the same read and mutating tools.
-

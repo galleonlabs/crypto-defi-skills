@@ -4,7 +4,7 @@ description: "Use when reviewing EigenLayer liquid-token restaking, strategy sha
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -41,4 +41,4 @@ If an old UI countdown expires but the completion simulation is paused or inelig
 
 Include release/deployment, block, operator/allocation exposure, share and underlying units, withdrawal identity, eligibility and exact next supported action. Keep unsigned plans separate from financial authority. Research never requests keys or changes validator withdrawal credentials. Successful execution requires receipt plus root/position and recipient-state rereads.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

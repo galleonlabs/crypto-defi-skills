@@ -4,7 +4,7 @@ Each skill must complete a distinct task when installed on its own. Put its trig
 
 ## Author the procedure
 
-- Name the exact inputs, deployment/version, units and observations needed for the task.
+- Name the exact inputs, deployment/version, units, access limits and observations needed for the task.
 - Give a default route, a worked result, failure handling and observable completion evidence.
 - Use current primary sources for protocol mechanics and record review dates. Documentation is not proof of a live deployment or connected provider.
 - Keep references, scripts, license and attribution inside the independently installed skill. Sibling skills are optional handoffs, never assumed relative paths.

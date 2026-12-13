@@ -65,13 +65,9 @@ AgentKit upstream EVM provider source was inspected: `configureWithWallet` retri
 
 Current [wallet models](skills/galleon-defi-infra/references/wallets.md) and [primitive tool wiring](skills/galleon-defi-infra/references/primitive-tools.md) record migrated Coinbase Wallet MCP, WalletConnect implicit funding/session behavior, Alchemy write-method boundaries and Tenderly context/coverage limits. Official documentation/source was reviewed; no wallet or paid provider was connected for this update.
 
-## Content maintenance, 2026-10-25
-
-Remove generic task scaffolding and superseded Hermes/CLI tool-count snapshots while retaining account-isolation and readiness requirements. Existing dated discovery and release receipts remain historical evidence; no live provider/account access or financial outcome is inferred from this cleanup.
-
 ## Coinbase wallet documentation refresh, 2026-11-13
 
-The former Agentic Wallet CLI/MCP quickstarts and x402 wallet page return 404. The current documentation index exposes Wallet MCP; use its hosted connection, live tool schemas and per-write approval model. This is a current documented route, not evidence of an official Agentic Wallet rename or deprecation. npm still lists `awal` (latest 2.12.2) and `@coinbase/payments-mcp` (1.0.5) without deprecation notices. Preserve legacy installations and inspect installed help rather than initiating login or a migration. The Coinbase account MCP's current allowlist now includes Hermes; do not apply its historical exclusion to Wallet MCP or supported account clients. No account, session or financial action was exercised.
+The former Agentic Wallet CLI/MCP quickstarts and x402 wallet page return 404. The current documentation index exposes Wallet MCP; use its hosted connection, live tool schemas and per-write approval model. This is a current documented route, not evidence of an official Agentic Wallet rename or deprecation. Preserve legacy installations and inspect installed help rather than initiating login or a migration. The Coinbase account MCP's current allowlist now includes Hermes; do not apply its historical exclusion to Wallet MCP or supported account clients. No account, session or financial action was exercised.
 
 ## Upstream refresh, 2026-12-13
 

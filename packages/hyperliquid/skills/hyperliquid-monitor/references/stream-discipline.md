@@ -32,13 +32,13 @@ If the available history cannot cover the gap, report the interval as unknown.
 
 ## Event rules
 
-- Do not treat the initial user-fills snapshot as new fills.
+- Do not treat any `isSnapshot: true` message (fills, funding, ledger, TWAP feeds) as new activity.
 - Open candles update repeatedly; label intrabar evaluation or wait for close.
-- Book updates need a fresh snapshot after a gap unless the feed supplies complete sequencing and replay.
+- Book updates, including `l2` diffs and compressed context diffs, need a fresh snapshot after a gap.
 - WebSocket acknowledgements prove subscription acceptance, not data freshness.
 - Callbacks may alert or persist evidence. They must not invoke an exchange write.
 
-Respect current connection, subscription, message, in-flight, IP, and address limits from the official rate-limit page. Back off on rate limits instead of increasing concurrency.
+Respect current connection, subscription, unique-user, message, in-flight post, IP, and address limits from the [official rate-limit page](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits). Back off on rate limits instead of increasing concurrency.
 
 ## User-defined watches
 
@@ -57,4 +57,4 @@ An open conversation or a proposed script is not a running monitor.
 Unless the user requests periodic reports, notify on meaningful state changes,
 incidents or required input. Deduplicate repeated alerts and record recovery from
 unavailable state. Stop or expiry ends notifications, not exchange protection or
-positions. No watch condition authorizes a trading action.
+positions. No watch condition authorizes an exchange action.

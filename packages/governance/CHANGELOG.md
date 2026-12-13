@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 - 2026-12-13
+
+- Point the attribution link at the governance pack, not the data pack.
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.2.2 - 2026-12-13
 
 - State that Safe API Kit v4+ requires an API key for the Safe-hosted Transaction Service.

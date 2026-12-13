@@ -5,7 +5,7 @@ Galleon DeFi Payments Skills is created by Andrew Wilkinson and Galleon Labs. It
 For visible credit, you are welcome to add:
 
 ```markdown
-Uses [Galleon DeFi Payments Skills](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/data) by
+Uses [Galleon DeFi Payments Skills](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/payments) by
 [Andrew Wilkinson](https://andrewwilkinson.io) and
 [Galleon Labs](https://github.com/galleonlabs), under the MIT license.
 ```

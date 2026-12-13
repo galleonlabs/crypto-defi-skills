@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable Agent Skills instructions. Optional official CLI, SDK or MCP providers have their own access requirements; no signer or provider runtime is installed.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Unsigned DeFi planning
@@ -35,4 +35,4 @@ Return resolved intent, provider/version, exact identities and units, ordered un
 
 After an approval is mined, rebuild if the builder requires a new allowance observation. After a submitted economic operation, require its receipt plus matching account/position state; a submitted hash is not completion. An ambiguous timeout requires hash/nonce/order lookup before another write. Report remaining legs individually.
 
-Read [worked plans and recovery](references/examples.md) for representative safe fixtures. Provider documentation reviewed 2026-10-08; refresh live schemas and deployments at use time. This skill is independently installable.
+Read [worked plans and recovery](references/examples.md) for representative safe fixtures. Provider documentation reviewed 2026-10-08; refresh live schemas and deployments at use time.

@@ -1,10 +1,10 @@
 ---
 name: hyperliquid-engineer
-description: "Implement or review Hyperliquid market-data, account, order, signing, WebSocket, risk, reconciliation, and automation software. Use when the user asks for an SDK integration, adapter, bot, watcher, test suite, signature debugging, account-mode support, or production hardening. Not for choosing a trade or executing a user's account action."
+description: "Implement or review Hyperliquid market-data, account, order, transfer, staking, vault, approval, deployer, signing, WebSocket, risk, reconciliation, and automation software. Use when the user asks for an SDK integration, adapter, bot, watcher, test suite, signature debugging, account-mode support, or production hardening. Not for choosing a trade or executing a user's account action."
 license: MIT
 compatibility: "Designed for typed integrations using current official APIs and SDKs. Architecture and safety rules apply in any language."
 metadata:
-  version: "0.4.8"
+  version: "0.5.0"
   protocol: "hyperliquid"
 ---
 
@@ -42,7 +42,8 @@ For a review request, inspect and report without editing. For an implementation 
 - The user or subaccount address identifies account state. The API wallet address identifies the signer and nonce domain.
 - Use integers or decimal strings for wire values. Floating-point numbers are presentation only.
 - Never silently map missing, stale, rejected, or unknown state to zero, empty, success, or retryable.
-- Every order leg gets a unique client order ID. Persist it before send.
+- Every `order` and `modify` leg gets a unique client order ID, persisted before send. `twapOrder`, `trailingStop` and non-order actions reconcile by `twapId`, `oid`, nonce or ledger entry instead.
+- Map every supported action to its signing scheme, signer and verification read; reject actions outside that allowlist.
 - `expiresAfter` belongs in the signed payload and recovery model when supported.
 - A returned response and a reconciled exchange state are separate types.
 - Do not let WebSocket callbacks call the write adapter directly.
