@@ -30,7 +30,7 @@ This corpus was written from primary protocol documentation, public skill reposi
 
 ## Revert Finance research
 
-- [Revert agent skill](https://mcp.revert.finance/skill), served version 1.8, reviewed 2026-09-04. No license statement was present in the served skill. Its public behavior informed independent approval-phase, freshness, capability, atomic-funding, and receipt-contract analysis. No text or code was copied. Optional official tool access is now documented explicitly; no hosted route is installed, called, or required by the package.
+- [Revert agent skill](https://mcp.revert.finance/skill), served version 1.8, reviewed 2026-09-04. No license statement was present in the served skill. Its public behavior informed independent approval-phase, freshness, capability, atomic-funding, and receipt-contract analysis. No text or code was copied.
 - [v3utils](https://github.com/revert-finance/v3utils/tree/e29e49af36ee05d2c9734fc4cdb1855c929555e9), MIT. Reviewed for stateless NFT transformations, one-token and third-token funding, swap bounds, leftovers, approval cleanup, automation triggers, and position-ID transitions.
 - [Compoundor](https://github.com/revert-finance/compoundor/tree/800d0a6462be0bf78a418f3d58dd407eeadef173), MIT. Reviewed for fee compounding, owner and beneficial-owner accounting, TWAP guards, operator rewards, loose balances, and custody risks.
 - [Revert backtester](https://github.com/revert-finance/revert-backtester/tree/701dfcdddd742566db90a06c2a50f5f0619b3a3c), MIT. Reviewed for historical position reconstruction, active-liquidity dilution, sparse intervals, time-in-range estimation, benchmark choice, and validation bias. The guidance treats fee dilution, candle paths, and incomplete position histories as estimates.
@@ -44,9 +44,9 @@ All instructions, schemas, examples, math utilities, tests, and transaction cont
 
 - [Uniswap official installation](https://developers.uniswap.org/docs/uniswap-ai/overview), [LP integration skill](https://github.com/Uniswap/uniswap-ai/tree/main/packages/plugins/uniswap-trading/skills/lp-integration), and [v4 SDK skill](https://github.com/Uniswap/uniswap-ai/tree/main/packages/plugins/uniswap-trading/skills/v4-sdk-integration). Verified skill names and selective installation format. The [LP API guide](https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide) establishes the separate liquidity API host and API-key header. No authenticated LP request or wallet action was performed.
 - [Velodrome/Aerodrome SDK guide](https://github.com/velodrome-finance/docs/blob/main/content/sdk.mdx), [Sugar SDK v0.4.1](https://github.com/velodrome-finance/sugar-sdk/tree/54bff249f306abe43f0c75ae4dfb7b2f469ef596), and [Sugar contracts](https://github.com/velodrome-finance/sugar). Verified pinned CLI installation and pool command help. A Base pool smoke returned one pool with exit code 0, but also path-chunk RPC errors; this is documented as degraded coverage requiring a suitable RPC, not clean live readiness. Reuse upstream SDK/CLI and skill rather than copying their runtime. See [Slipstream deployments](https://github.com/aerodrome-finance/slipstream#deployments) for coexisting factories, position managers and gauge generations.
-- [Revert agent interface](https://mcp.revert.finance/skill), served skill 1.9. Independently observed a public MCP initialize handshake (server 1.7.0), tools list, `get_protocol_capabilities`, and `get_chain_status` responses without credentials. No transaction planner or wallet action was called. Optional provider selection supersedes the earlier research-only treatment: disclose fees, permissions and custody, keep direct alternatives, and preserve local exact-authorization and receipt checks. No upstream skill text or runtime was copied.
+- [Revert agent interface](https://mcp.revert.finance/skill), served skill 1.9. Independently observed a public MCP initialize handshake (server 1.7.0), tools list, `get_protocol_capabilities`, and `get_chain_status` responses without credentials. No transaction planner or wallet action was called. Revert is an optional provider: disclose fees, permissions and custody, keep direct alternatives, and preserve local exact-authorization and receipt checks. No upstream skill text or runtime was copied.
 
-Each independently installable skill includes the provider guidance needed by its role. The package neither registers external providers nor configures credentials. Reviewed versions are dated evidence, not timeless latest-version claims.
+Each skill carries the provider guidance its role needs. The package installs, calls and requires no hosted route, registers no external provider and configures no credentials. Reviewed versions are dated evidence, not latest-version claims.
 
 ## VFAT research and optional tool access (2026-09-05)
 
@@ -56,25 +56,18 @@ Each independently installable skill includes the provider guidance needed by it
 - [sickle-wrapper](https://github.com/vfat-io/sickle-wrapper/tree/0152727ecd878faee7dcb222b9f88c5126a3a3b8). No root license was present; Solidity files have MIT identifiers and the SDK manifest declares ISC. Reviewed wrapper ownership, reward-router fees and separate withdrawal paths. Its SDK manifest depends on a sibling local package; both documented public npm package endpoints returned 404. No public supported quoting endpoint/auth contract or MCP was verified. No wrapper or fee route was adopted.
 - [vfat-tools](https://github.com/vfat-io/vfat-tools/tree/0b0d90c63fd5c6f40ee5789eb50e39992b0cc0ae), MIT notices in LICENSE. Treat this as legacy vfat.tools adapter/calculation research, not the complete source of the current vfat.io/yield application. The VFAT Sugar SDK fork does not supersede its maintained Velodrome upstream.
 
-All additions are independently written guidance. No VFAT code, contract addresses, API credentials or live positions are vendored. Each canonical skill carries its own role-specific reference for standalone installation.
+No VFAT code, contract addresses, API credentials or live positions are vendored.
 
 ## Primitive expansion - 2026-09-05
 
-Expand official Curve and Balancer guidance, VFAT custody and fees, and Revert planner/confirmation boundaries. The [research ledger](https://github.com/galleonlabs/crypto-defi-skills/blob/0fb6faf0369951b628c6b146f055f3d5c8c5e6cb/docs/research/report-source.md) records primary sources, public discovery and untested access paths. No authenticated financial actions were performed for this release.
+This release expanded official Curve and Balancer guidance, VFAT custody and fees, and Revert planner/confirmation boundaries. The [research ledger](https://github.com/galleonlabs/crypto-defi-skills/blob/0fb6faf0369951b628c6b146f055f3d5c8c5e6cb/docs/research/report-source.md) records primary sources, public discovery and untested access paths. No authenticated financial actions were performed.
 
-## Protocol workflow sources, checked 2026-09-27
+## Protocol workflow sources
 
-- [uniswap-v3-liquidity primary sources](skills/uniswap-v3-liquidity/references/recipes.md)
-- [aerodrome-slipstream primary sources](skills/aerodrome-slipstream/references/recipes.md)
+Each protocol procedure bundles its exact read recipes and dated primary source list. These reviews checked official documentation and source; they did not authorize accounts or test signing, trading or settlement.
 
-## Protocol workflow review, 2026-10-25
-
-Standalone protocol procedures now bundle their exact read recipes and dated primary source lists under each skill. This review checked official documentation and source; it did not authorize accounts or test signing, trading, voting or settlement.
-
-- [Curve liquidity](skills/curve-liquidity/references/reads.md)
-- [Balancer liquidity](skills/balancer-liquidity/references/reads.md)
-- [Revert position](skills/revert-position/references/reads.md)
-- [VFAT Sickle](skills/vfat-sickle/references/reads.md)
+- Checked 2026-09-27: [uniswap-v3-liquidity](skills/uniswap-v3-liquidity/references/recipes.md) and [aerodrome-slipstream](skills/aerodrome-slipstream/references/recipes.md)
+- Reviewed 2026-10-25: [Curve liquidity](skills/curve-liquidity/references/reads.md), [Balancer liquidity](skills/balancer-liquidity/references/reads.md), [Revert position](skills/revert-position/references/reads.md) and [VFAT Sickle](skills/vfat-sickle/references/reads.md)
 
 ## Upstream recheck, 2026-12-13
 

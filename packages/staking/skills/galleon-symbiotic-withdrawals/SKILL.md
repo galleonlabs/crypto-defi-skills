@@ -4,7 +4,7 @@ description: "Use when reviewing a Symbiotic vault withdrawal or claim, includin
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -38,4 +38,4 @@ If `AlreadyClaimed`, `InvalidEpoch`, insufficient claim or an ownership mismatch
 
 Return vault/collateral identity, block/time, active and queued quantities, actual claimer, request/claim epoch, eligibility boundary, slash exposure and supported amount. This skill supplies research or unsigned calls, never financial authority. After separately authorized execution, confirm claim receipt, epoch claim state and collateral receipt at the intended recipient. Resolve an uncertain hash/nonce before retrying.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

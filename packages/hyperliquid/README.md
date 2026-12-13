@@ -5,7 +5,7 @@
 
 **See the account before taking a position.**
 
-Inspect spot, perpetuals and HIP-3 exposure with explicit account modes, margin and funding. Separate research, plans, authorized execution and review.
+Inspect spot, perpetuals, HIP-3 and HIP-4 outcome exposure with explicit account modes, margin and funding. Separate research, plans, authorized execution and review, across every documented exchange action.
 
 [Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
 
@@ -52,13 +52,13 @@ The repository also ships Codex and Claude Code plugin manifests. Cursor discove
 | [hyperliquid-setup](skills/hyperliquid-setup/SKILL.md) | Discover tools and verify a first public read | Capability report, dated market snapshot, next task |
 | [hyperliquid-wallet-audit](skills/hyperliquid-wallet-audit/SKILL.md) | Audit a public account without wallet connection | Reproducible capture, signed cost accounting, current default-perp exposure and coverage gaps |
 | [hyperliquid-analyze](skills/hyperliquid-analyze/SKILL.md) | Assess markets, funding, liquidity, catalysts, and strategies | Dated evidence, risks, testable verdict |
-| [hyperliquid-plan](skills/hyperliquid-plan/SKILL.md) | Size and specify an order or position change | Exact unsigned ticket and preflight |
-| [hyperliquid-monitor](skills/hyperliquid-monitor/SKILL.md) | Inspect accounts, positions, orders, fills, and live risk | Reconciled state and alert verdict |
-| [hyperliquid-execute](skills/hyperliquid-execute/SKILL.md) | Carry out an explicitly approved trading action | One send, exchange reconciliation, incident state |
+| [hyperliquid-plan](skills/hyperliquid-plan/SKILL.md) | Specify an order, transfer, approval or other exchange action | Exact unsigned ticket and preflight |
+| [hyperliquid-monitor](skills/hyperliquid-monitor/SKILL.md) | Inspect accounts, positions, orders, fills, balances, staking, vaults and live risk | Reconciled state and alert verdict |
+| [hyperliquid-execute](skills/hyperliquid-execute/SKILL.md) | Carry out one explicitly approved exchange action | One send with the required signer, exchange reconciliation, incident state |
 | [hyperliquid-review](skills/hyperliquid-review/SKILL.md) | Journal and review completed activity | Cost attribution, process grade, one finding |
 | [hyperliquid-engineer](skills/hyperliquid-engineer/SKILL.md) | Build or review Hyperliquid integrations | Typed adapter, tests, security findings |
 
-Coverage includes perps, spot, HIP-3 markets, standard accounts, unified accounts, and portfolio margin. Transfers, withdrawals, bridging, staking, vault deposits, and builder-fee approval are outside the execution skill.
+Coverage includes perps, spot, HIP-3 markets, HIP-4 outcomes, standard accounts, unified accounts, and portfolio margin, with every documented Info read and WebSocket subscription. Execution covers every documented `/exchange` action. Sends, transfers, withdrawals, staking, vaults, approvals, account-mode changes, multi-sig and deployer actions need exact-term user authorization and the signer each action requires, often the account owner's wallet rather than an API wallet. App-only flows such as bridge deposits, chase orders and manual borrows stay with the user.
 
 ## From install to first useful result
 
@@ -88,7 +88,7 @@ Version 0.2.0 renames `hyperliquid-research` to `hyperliquid-analyze` and `hyper
 
 Reinstall to get the current names. Update saved prompts and harness configuration, then remove the old installed directories only after checking for local edits. No alias skills are retained. Other skills and credentials are unaffected by the repository rename.
 
-Pin `galleon-hyperliquid-skills@0.4.8` for a reproducible npm release, or use `@latest` for the current published package. Skill installers and deployers should pin a reviewed source revision and inspect changes before upgrading.
+Pin `galleon-hyperliquid-skills@0.5.0` for a reproducible npm release, or use `@latest` for the current published package. Skill installers and deployers should pin a reviewed source revision and inspect changes before upgrading.
 
 ## CLI
 
@@ -111,7 +111,7 @@ The package CLI performs local arithmetic, corpus validation and public-wallet a
 - Resolve network, account mode, user address, market name, DEX, asset ID, precision, margin table, fees, and limits from fresh official sources.
 - Treat the exchange record as authority. Chat, screenshots, local files, and API responses alone do not prove final state.
 - Size from a stressed stop that includes exit slippage and both entry and exit fees.
-- Give every order a unique client order ID. Use an expiry when the action supports it.
+- Give every order leg a unique client order ID; reconcile TWAPs, trailing stops and non-order actions by their returned ID, nonce or ledger entry. Use an expiry when the action supports it.
 - Send once. Never retry an unknown result while the first action could still arrive.
 - Treat missing, stale, partial, or gapped data as unavailable, never as a clean result.
 - Separate process quality from profit or loss.

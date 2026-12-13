@@ -1,6 +1,6 @@
 # Stream invariants
 
-Model snapshots and deltas explicitly.
+Model snapshots and deltas explicitly. Messages flagged `isSnapshot: true` replay history. `l2`, `fastAssetCtxs`, `pac` and `sac` send a snapshot, then diffs; compressed payloads are base64 then raw DEFLATE (no zlib or gzip header) then UTF-8 JSON. Prefer `fastAssetCtxs` and `pac` over the deprecated `allMids` and `allDexsAssetCtxs`.
 
 ## Required fields
 

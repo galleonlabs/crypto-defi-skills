@@ -6,11 +6,10 @@ Compare swaps and bridges and track cross-chain settlement.
 - [Providers](skills/galleon-defi-routing/references/providers.md)
 - [Sources](SOURCES.md)
 
-- [uniswap-swap](skills/uniswap-swap/SKILL.md): Quote Uniswap swaps, inspect Permit2 and reconcile AMM or order execution.
-- [lifi-cross-chain](skills/lifi-cross-chain/SKILL.md): Compare LI.FI quotes and reconcile destination delivery, partial fills and refunds.
-
 ## Protocol workflows
 
+- [`uniswap-swap`](skills/uniswap-swap/SKILL.md): quoting Uniswap swaps, inspecting Permit2 and reconciling AMM or order execution.
+- [`lifi-cross-chain`](skills/lifi-cross-chain/SKILL.md): comparing LI.FI quotes and reconciling destination delivery, partial fills and refunds.
 - [`zerox-swap`](skills/zerox-swap/SKILL.md): quoting a 0x API v2 swap or inspecting AllowanceHolder, Permit2, issues and minimum-output evidence before an unsigned handoff.
 - [`oneinch-swap`](skills/oneinch-swap/SKILL.md): quoting a 1inch Classic Swap v6.1 or distinguishing direct calldata, Fusion intents and protected API access.
 - [`cow-order`](skills/cow-order/SKILL.md): comparing a CoW Protocol quote, reviewing a signed-intent boundary, or reconciling order UID, partial fills, expiry and cancellation.

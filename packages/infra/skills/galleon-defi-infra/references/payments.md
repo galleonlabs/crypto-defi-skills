@@ -10,5 +10,4 @@ Alchemy's [x402 guide](https://www.alchemy.com/docs/x402-payments) covers third-
 
 For current wallet payment setup, use [Wallet MCP installation](https://docs.cdp.coinbase.com/coinbase-for-agents/wallet-mcp/references/install.md), then inspect the exposed payment schema, payer and approval requirements. No installer, login or paid discovery request is needed to validate this pack. A legacy `@coinbase/payments-mcp@1.0.5` installer was previously inspected; its old quickstart is now unavailable. Preserve an existing installation only after checking its generated server and runtime version: pinning that installer does not pin the runtime it downloads. Do not launch the installer as a stdio server or present it as the current documented setup.
 
-
 Gas sponsorship is a billing arrangement, not free unlimited execution. Check sponsor policy, eligible calls, chain, quota and fallback payer. A simulation or sponsorship quote does not establish authorization or settlement.

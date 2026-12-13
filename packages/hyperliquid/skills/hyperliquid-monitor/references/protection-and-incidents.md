@@ -7,7 +7,7 @@ A perp position is protected only when current detailed order state shows a trig
 - covers at least the live position size, or
 - is explicitly position-tied and closes the current whole position.
 
-Check that the trigger is on the intended loss side of current mark and that its execution limit leaves a deliberate fill bound. A local plan, chat promise, screenshot, or rejected order is not protection.
+Check that the trigger is on the intended loss side of current mark and that its execution limit leaves a deliberate fill bound. A reduce-only trailing stop protects only once active; before `activationPx` is reached, report it as pending, and note that it fills as a market order. A local plan, chat promise, screenshot, or rejected order is not protection.
 
 ## Partial states
 

@@ -4,7 +4,7 @@ description: "Journal and review Hyperliquid orders, fills, positions, funding, 
 license: MIT
 compatibility: "Requires read-only account history and the relevant ticket or intent record. The bundled review script needs Node.js 20 or newer."
 metadata:
-  version: "0.4.8"
+  version: "0.5.0"
   protocol: "hyperliquid"
 ---
 
@@ -40,14 +40,15 @@ Keep the user's strategy ID/revision and separate historical simulation, forward
 
 - Chat shows intent. Orders and fills show exchange activity. Current account state shows what remains.
 - Portfolio graphs are sampled and are not precise trade accounting.
-- A missing client order ID weakens reconciliation and is itself a process finding.
+- A missing client order ID on an `order` or `modify` leg weakens reconciliation and is itself a process finding. TWAPs and trailing stops carry none; review them by `twapId` and `oid`.
+- Review a non-order action (send, transfer, withdrawal, vault, staking, approval, mode change) from its ledger entry, signed nonce and the state it changed, against the user's exact terms.
 - Funding is signed from the account's perspective. Do not reverse it twice.
 - Mark unrealized PnL separately from realized PnL.
 - Unknown or unavailable history stays unknown. Do not fill gaps from screenshots or memory.
 
 ## Process grade
 
-Use `clean`, `minor break`, or `major break`. Major breaks include an unapproved write, material ticket drift, duplicate send on an unknown result, exposure above limits, or an unprotected position. A profitable major break remains a major break.
+Use `clean`, `minor break`, or `major break`. Major breaks include an unapproved write, a recipient or term not supplied by the user, the wrong signer class, material ticket drift, duplicate send on an unknown result, exposure above limits, or an unprotected position. A profitable major break remains a major break.
 
 ## Boundary
 

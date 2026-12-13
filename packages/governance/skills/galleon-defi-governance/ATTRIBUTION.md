@@ -5,7 +5,7 @@ Galleon DeFi Governance Skills is created by Andrew Wilkinson and Galleon Labs. 
 For visible credit, you are welcome to add:
 
 ```markdown
-Uses [Galleon DeFi Governance Skills](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/data) by
+Uses [Galleon DeFi Governance Skills](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/governance) by
 [Andrew Wilkinson](https://andrewwilkinson.io) and
 [Galleon Labs](https://github.com/galleonlabs), under the MIT license.
 ```

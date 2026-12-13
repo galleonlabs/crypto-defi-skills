@@ -1,11 +1,11 @@
 # Reuse and attribution
 
-Galleon DeFi Governance Skills is created by Andrew Wilkinson and Galleon Labs. It is [MIT licensed](LICENSE): copies or substantial portions must retain the existing copyright and permission notice, including when skills are extracted into another project. Preserve applicable third-party notices too.
+Galleon DeFi Agent Skills is created by Andrew Wilkinson and Galleon Labs. It is [MIT licensed](LICENSE): copies or substantial portions must retain the existing copyright and permission notice, including when skills are extracted into another project. Preserve applicable third-party notices too.
 
 For visible credit, you are welcome to add:
 
 ```markdown
-Uses [Galleon DeFi Governance Skills](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/governance) by
+Uses [Galleon DeFi Agent Skills](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/agent) by
 [Andrew Wilkinson](https://andrewwilkinson.io) and
 [Galleon Labs](https://github.com/galleonlabs), under the MIT license.
 ```

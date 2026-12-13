@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.4.5 - 2026-12-13
 
 - Point Morpho Earn integration at the merged `morpho-integration` skill and REST and Actions APIs, with the January 31, 2027 GraphQL shutdown.

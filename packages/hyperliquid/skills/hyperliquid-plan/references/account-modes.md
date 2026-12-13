@@ -4,15 +4,13 @@ Query `userAbstraction` for the exact user or subaccount before planning. Curren
 
 ## Standard or manual
 
-Spot and each perp DEX keep separate balances. Cross margin applies inside each DEX. Plans must identify the balance that funds the target action and any required user-managed transfer. Do not add a transfer to a trading ticket.
+Spot and each perp DEX keep separate balances. Cross margin applies inside each DEX. Plans must identify the balance that funds the target action. A needed `usdClassTransfer` or `sendAsset` is its own ticket, never part of a trading ticket.
 
-The [official account-mode guide](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/account-abstraction-modes), retrieved 2026-09-23, recommends Standard for market makers, high-volume automated users, and deployers/builders; it documents no daily user-action cap for Standard mode. Verify this before choosing a mode.
+The [official account-mode guide](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/account-abstraction-modes), checked 2026-12-13, recommends Standard for market makers, high-volume automated users, and deployers/builders, documents no daily user-action cap for it, and limits Unified and Portfolio Margin accounts to 50,000 user actions per day. Builder addresses must be Standard to accrue fees. Recheck these before choosing a mode.
 
 ## Unified account
 
 Balances for a collateral asset are unified across spot and the relevant perp DEXs. API users read balances and holds from spot clearinghouse state; individual DEX user-state balances may not represent usable equity. Compute the current unified account ratio from the documented formula and all applicable DEX states.
-
-The [official account-mode guide](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/account-abstraction-modes), retrieved 2026-09-23, limits Unified accounts to 50,000 user actions per day. Recheck the current cap for an automated plan.
 
 ## Portfolio margin
 
@@ -27,13 +25,12 @@ Eligible spot assets, perp positions, borrowable assets, and supplied balances s
 
 Borrow and supply parameters are mutable. Caps can make behavior fall back to non-portfolio margin. Liquidation order across spot borrow and perp positions may be non-deterministic. Do not reduce this to a single per-position liquidation price.
 
-The [official account-mode guide](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/account-abstraction-modes), retrieved 2026-09-23, limits Portfolio Margin accounts to 50,000 user actions per day. Recheck the current cap for an automated plan.
-
 ## DEX abstraction
 
-Treat discontinued DEX abstraction as a legacy state to migrate deliberately through a separate, user-signed workflow. Do not assume its balance movement is intuitive and do not change account mode inside a trading ticket.
+Treat discontinued DEX abstraction as a legacy state to migrate deliberately through its own ticket. Do not assume its balance movement is intuitive. The `userDexAbstraction` Info read is still documented but the mainnet API rejected it on 2026-12-13; read `userAbstraction`.
 
 ## Planning consequence
 
-Every ticket records the observed account mode and expires if it changes. Account-mode changes, transfers, API-wallet approval, and builder configuration require separate authorization and are outside `hyperliquid-execute`.
-If the expected action rate approaches the documented daily cap, flag the mode and remaining action budget in the ticket; do not silently proceed or switch modes inside the ticket. Confirm the current limit from the [official account-mode guide](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/account-abstraction-modes), retrieved 2026-09-23.
+Every ticket records the observed account mode and expires if it changes. A mode change is its own authority-changing ticket: `userSetAbstraction` signed by the account owner, or `agentSetAbstraction` (`i`, `u`, `p`) signed by an API wallet. Verify the result with `userAbstraction`. Transfers, API-wallet approval and builder approval are likewise separate tickets.
+
+Manual borrowing (Standard and Unified only; Portfolio Margin borrows automatically) has no documented exchange action, so a borrow or repay step goes to the app. If the expected action rate approaches the daily cap, flag the mode and remaining action budget in the ticket; do not silently proceed or switch modes.

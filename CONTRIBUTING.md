@@ -25,7 +25,7 @@ After skill edits, run `validate-agent-skills packages/<pack>/skills`. It is a s
 
 ### Reusable cloud development setup
 
-The commands above also apply in a clean cloud checkout. Keep installed tools outside the repository, use the environment's supported proxy/CA settings and preserve existing network allowlists. Never disable TLS or print credentials to repair a failed check. Record the tested commit; a previously successful setup does not verify today's source.
+The commands above also apply in a clean cloud checkout. Keep installed tools outside the repository, use the environment's supported proxy/CA settings and preserve existing network allowlists. Never disable TLS or print credentials to repair a failed check.
 
 For an additional format check, use the official [skills-ref validator](https://github.com/agentskills/agentskills/tree/69ef37e9424c0a7ea9dd2293b559e43ec8176379/skills-ref) at the linked immutable revision. Its `validate` command accepts one individual skill directory, not a pack parent. This is contributor tooling, separate from the installed corpus CLI.
 
@@ -43,11 +43,9 @@ A restricted environment needs the documented destination hosts for its selected
 
 ## Keep skills portable
 
-Start with a distinct task and a representative input/result. Put the main decision loop in `SKILL.md`, conditional mechanics in local references and repeatable calculations in bounded helpers. Each skill must work on its own, including referenced resources, license and attribution. Sibling skills are optional handoffs; never assume sibling paths.
+Start with a distinct task and a representative input/result, then follow [Skill quality](docs/SKILL-QUALITY.md) for structure, sources and completion evidence. Prefer maintained official tools. Skills do not grant financial authority; preserve the user's exact scope and never include credentials or private account data.
 
-Prefer maintained official tools. Protocol claims need current primary sources and explicit version, deployment, units and access limits. Research, unsigned preparation, simulation, signing and settlement require different evidence. Skills do not grant financial authority; preserve the user's exact scope and never include credentials or private account data.
-
-Every active skill needs at least five routing prompts in its pack's `evals/routing.json`, including a named neighboring skill that must not load, and at least two behavioral exercises in `evals/behavior.json`. Cover new behavior with the installed-pack smoke journey, a CLI or fixture contract, or an eval case rather than a new unit test; add to `gateTests` only for release integrity, a validation boundary or security. `bun run evals` validates fixture structure and coverage offline; it does not run a model or establish a quality score. [Skill quality](docs/SKILL-QUALITY.md) describes answer evaluation and completion evidence.
+Every active skill needs at least five routing prompts in its pack's `evals/routing.json`, including a named neighboring skill that must not load, and at least two behavioral exercises in `evals/behavior.json`. Cover new behavior with the installed-pack smoke journey, a CLI or fixture contract, or an eval case rather than a new unit test; add to `gateTests` only for release integrity, a validation boundary or security. `bun run evals` validates fixture structure and coverage offline; it does not run a model or establish a quality score.
 
 ## Add a pack
 

@@ -9,7 +9,9 @@
 - account: <full user or subaccount address>
 - account mode: <observed value and source>
 - DEX and market: <wire name, display name, asset ID>
-- action: <one action class>
+- action: <one wire action type and variant>
+- authority class: <trading, fund-moving, authority-changing, deployer or validator>
+- signer required: <API wallet or account owner, and why>
 
 ## Evidence
 - metadata: <request, time, precision, margin table>
@@ -19,6 +21,7 @@
 - fees and limits: <effective rates, action budget, time>
 
 ## Risk
+Order tickets fill every line. Other actions mark sizing lines not applicable and state the balance, lock-up, permission or mode effect instead.
 - user limit version: <id>
 - risk budget: <USD and percent>
 - nominal stop distance: <value>
@@ -31,12 +34,12 @@
 - gates: PASS | REJECT with reason
 
 ## Action
-- side, size, limit, time in force, reduce-only
-- trigger and executable bound, if any
-- grouping and every leg
-- client order ID per leg
-- expiresAfter, if supported
-- expected response classes
+- every wire field, with full addresses and units
+- for orders: side, size, limit, time in force, reduce-only, trigger and executable bound, grouping and every leg
+- identity: client order ID per order leg, or the `twapId`, `oid`, nonce or ledger entry used to reconcile
+- user-supplied terms, for fund-moving and authority-changing actions
+- expiresAfter, if supported; otherwise the nonce deadline
+- expected response classes and verification reads
 
 ## Recovery
 - reconciliation reads

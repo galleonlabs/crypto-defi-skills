@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.6.0 - 2026-12-13
 
 - Relay: quote with `/quote/v3`, which requires an API key and returns flat steps; `/quote` and `/quote/v2` retire on 2027-02-23. A `failure` with `refundFailReason` set gets no automatic refund.

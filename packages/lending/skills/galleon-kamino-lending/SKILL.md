@@ -4,7 +4,7 @@ description: "Use when inspecting a Kamino Borrow obligation on Solana, its mark
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.7"
+  version: "0.4.8"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -36,4 +36,4 @@ If an oracle or reserve is stale, the elevation group rejects a mint, or simulat
 
 Return program/market/obligation identities, slots, mint scales, factors, liquidity, risk calculations and a decision with remaining reads. This is research or unsigned planning; no signer is needed. After separately authorized execution, verify signature status at the chosen commitment and reread obligation and recipient token account. A submitted signature or explorer listing alone is not a settled borrow or repayment.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

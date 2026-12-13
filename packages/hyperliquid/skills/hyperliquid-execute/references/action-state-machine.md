@@ -2,14 +2,14 @@
 
 ```text
 draft -> reviewed -> approved -> persisted -> sent
-sent -> rejected | resting | partially-filled | filled | trigger-wait | unknown
+sent -> rejected | applied | resting | partially-filled | filled | trigger-wait | unknown
 resting/trigger-wait/partially-filled -> reconciled updates
 unknown -> found | expired-unconfirmed | unresolved
 ```
 
 ## Before send
 
-Persist ticket revision, action digest, client order IDs, signer, account, network, nonce owner, expiry, and send intent. The durable record must exist before bytes leave the process.
+Persist ticket revision, action digest, action identity from [the action catalog](action-catalog.md) (client order IDs, nonce), signer, account, network, nonce owner, expiry or nonce deadline, and send intent. The durable record must exist before bytes leave the process.
 
 ## Send
 
@@ -19,18 +19,18 @@ Interpret top-level action rejection separately from per-order statuses. A batch
 
 ## Reconcile
 
-Use client order ID or order ID, detailed open orders, fills from the send window, positions, balances, leverage, and margin. Persist each observation and its time.
+Use the catalog's verification reads. For orders: client order ID or order ID, detailed open orders, fills from the send window, positions, balances, leverage, and margin. For sends, transfers, withdrawals and staking: the `userNonFundingLedgerUpdates` entry carrying the signed nonce, plus both affected balances. Persist each observation and its time.
 
 ## Unknown result
 
 A timeout, disconnect, 5xx, or exception after transmission means the action may have arrived.
 
 1. Do not resend.
-2. Query each client order ID (for a TWAP, its `twapId` and slice fills), open orders, fills, and resulting account state.
+2. Query the action's identity (client order IDs; for a TWAP, its `twapId` in TWAP streams and slice fills; for a trailing stop, its `oid` in open orders; for other actions, ledger entries with its nonce) and the resulting account state.
 3. If found, continue from the observed state.
 4. If absent, keep the result unknown. Negative reads do not prove non-arrival.
 5. Once the signed expiry has passed, repeat reconciliation. The original action is then incapable of late acceptance under the documented expiry rule.
-6. If no expiry was available, stop. A nonce invalidation is a separate write and requires explicit approval and proof before any replacement.
+6. Without an expiry, the [nonce guide](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets) accepts a nonce only inside `(T - 2 days, T + 1 day)` of block time `T`. After that window passes, repeat reconciliation. To end it sooner, a `noop` signed by the same signer with the same nonce marks the nonce used; it is a separate write that needs its own approval and proof.
 7. Any replacement is a new ticket with fresh client IDs, nonce, expiry, risk sign-off, and approval.
 
 ## Done

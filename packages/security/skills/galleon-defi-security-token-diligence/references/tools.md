@@ -19,4 +19,4 @@ Use native [Hermes skills](https://hermesagent.com/docs/user-guide/features/skil
 
 ## Research credit
 
-[Agent Chud's token-diligence prompt](https://x.com/AgentChud/status/2096259218835718273), published 2026-09-05 and reviewed 2026-09-06, motivated a dedicated workflow tying economic claims to evidence. Galleon Labs independently authored these instructions, helper code and test fixtures, using the primary specifications above and links in the topic references. No third-party prompt, code or installer is vendored. Source credit does not imply endorsement or a reproduced benchmark.
+A token-diligence prompt by [Agent Chud](https://x.com/AgentChud), published 2026-09-05 and reviewed 2026-09-06, motivated a dedicated workflow tying economic claims to evidence. Galleon Labs independently authored these instructions, helper code and test fixtures, using the primary specifications above and links in the topic references. The original post was no longer available on 2026-12-13. No third-party prompt, code or installer is vendored. Source credit does not imply endorsement or a reproduced benchmark.

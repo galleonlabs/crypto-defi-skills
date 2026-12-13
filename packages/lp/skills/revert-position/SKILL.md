@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # Revert position
@@ -36,4 +36,4 @@ Synthetic increase: phase `approval_required`, finite 500-USDC allowance request
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
+Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer or change account authority.

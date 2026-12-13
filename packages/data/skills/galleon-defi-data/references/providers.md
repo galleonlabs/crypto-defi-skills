@@ -15,7 +15,7 @@ Reviewed 2026-09-05. Recheck upstream documentation and actual `tools/list` befo
 
 Use Streamable HTTP `/mcp`; use SSE `/sse` only for a client that requires the older transport. Official SDKs are `@coingecko/coingecko-typescript` and `coingecko_sdk`. Prefer them to a custom broad adapter when implementing application calls.
 
-On the review date, public discovery returned server `coingecko_coingecko_typescript_api` v7.1.0 with `execute` and `search_docs`. This differs from the website's large named-tool catalog. `execute` accepts code for a hosted SDK client; the server describes its execution as constrained to that client. That description is a provider claim, not a local security audit. Keep client trust untrusted and inspect code and requested methods. Do not whitelist arbitrary local shell execution because this tool is called execute.
+Public discovery returned server `coingecko_coingecko_typescript_api` with only `execute` and `search_docs` (v7.1.0 on 2026-09-05; v8.3.1 on the 2026-12-13 recheck). This differs from the website's large named-tool catalog. `execute` accepts code for a hosted SDK client; the server describes its execution as constrained to that client. That description is a provider claim, not a local security audit. Keep client trust untrusted and inspect code and requested methods. Do not whitelist arbitrary local shell execution because this tool is called execute.
 
 For one current-price read, the verified method is:
 

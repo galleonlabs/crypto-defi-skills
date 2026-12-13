@@ -8,4 +8,4 @@ Use the [Info API](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developer
 
 Implement transport, per-action acceptance, fills and account reconciliation separately. Test snapshot/reconnect/backfill behavior through [stream invariants](stream-invariants.md); SDK reconnection alone is insufficient. Preserve fee policy and keep optional [builder attribution](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes) absent unless its exact recipient/fee was approved. Main-wallet builder approval is a separate action.
 
-The focused [API invariants](api-invariants.md), [security invariants](security-invariants.md) and [test matrix](test-matrix.md) own implementation acceptance. Official API, nonce, builder and account-mode docs checked 2026-10-25; no signer or live write was tested.
+The focused [API invariants](api-invariants.md), [security invariants](security-invariants.md) and [test matrix](test-matrix.md) own implementation acceptance. Official API, nonce, builder and account-mode docs and SDK 0.24.1 checked 2026-12-13; no signer or live write was tested.

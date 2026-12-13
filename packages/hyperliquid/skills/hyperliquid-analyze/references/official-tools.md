@@ -6,4 +6,4 @@ Resolve the exact network and product from current metadata. Validator perps, HI
 
 Use [live evidence](live-evidence.md) for required observations and [market risk](market-risk.md) for interpretation. A market opportunity assessment does not require builder onboarding, nonce management or account permissions. Effective fees and depth matter to costs; read them for the stated size without constructing an order or claiming a fill.
 
-Official Info documentation checked 2026-10-25. Public read access does not authorize financial action.
+Official Info documentation checked 2026-12-13. Public read access does not authorize financial action.

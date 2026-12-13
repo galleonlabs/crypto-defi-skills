@@ -21,7 +21,7 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use uniswap-v3-liquidity to inspect Uniswap V3 position [token ID] on [chain]. Show token composition, tick bounds, range status, fees and the reads needed before changing liquidity.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Protocol workflows
 
@@ -42,12 +42,6 @@ Install all skills with the open Agent Skills installer:
 
 ```bash
 npx skills add https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/lp
-```
-
-Install one skill:
-
-```bash
-npx skills add https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/lp --skill lp-monitor
 ```
 
 Install the read-only CLI:
@@ -79,7 +73,7 @@ Ask your agent: **Use lp-setup to check my Base RPC connection, list missing LP 
 
 `lp-setup` includes a dependency-free Node diagnostic: from its installed directory, run `node scripts/connection.mjs --chain-id 8453`. It verifies the endpoint's chain and fresh head. It does not verify pool state, signer readiness, or profitability. Without RPC, the agent still reports its available tools and the precise missing connection.
 
-The connected workflow is `lp-setup → lp-analyze → lp-plan → lp-execute → lp-monitor → lp-plan`. Use `lp-engineer` for missing adapters and software changes. Every skill includes explicit input/output handoffs and a standalone fallback when another skill is not installed. Each installed skill contains its own required references and scripts.
+The connected workflow is `lp-setup → lp-analyze → lp-plan → lp-execute → lp-monitor → lp-plan`. Use `lp-engineer` for missing adapters and software changes. Every skill includes explicit input/output handoffs and a standalone fallback when another skill is not installed.
 
 For a first position review, ask: **Use lp-monitor to read this public position on [chain]; report current ownership, inventory and range, and mark performance unknown if you cannot establish the opening cash flows.**
 
@@ -93,7 +87,7 @@ Re-run the install command to install current names. Update saved prompts/config
 
 `lp-research` and `lp-operate` remain as install-compatible rename notices so marketplace listings and saved `npx skills add ... --skill lp-research` or `--skill lp-operate` commands still resolve. They are not a second analysis or execution workflow. Canonical names stay `lp-analyze` and `lp-execute`.
 
-For reproducible npm use, install `galleon-lp-skills@0.8.0`; for a moving npm release use `npm install --global galleon-lp-skills@latest`. Pin a reviewed release when integrating this corpus into a deployer catalog, and validate the installed payload before switching versions.
+For reproducible npm use, install `galleon-lp-skills@0.8.1`; for a moving npm release use `npm install --global galleon-lp-skills@latest`. Pin a reviewed release when integrating this corpus into a deployer catalog, and validate the installed payload before switching versions.
 
 ## CLI
 
@@ -143,10 +137,12 @@ From the monorepo root, using Bun 1.4.5:
 ```bash
 bun install --frozen-lockfile
 bun run check
+bun run evals
+bun run smoke
 bun run pack
 ```
 
-`bun run check` runs style gates, strict type checks, tests, skill validation, and a production build. CI also checks the npm payload. Package changes on `main` also publish an immutable Agent Skills discovery index and one archive per skill. npm releases are published separately.
+`bun run check` runs style gates, strict type checks, tests, skill validation, and a production build. `bun run smoke` installs every packed tarball in a clean consumer and runs its CLI. Package changes on `main` also publish an immutable Agent Skills discovery index and one archive per skill. npm releases are published separately.
 
 ## Contributing
 
@@ -157,5 +153,3 @@ Security reports belong in [private vulnerability reporting](https://github.com/
 ## License and credit
 
 [MIT licensed](LICENSE). Preserve the copyright and permission notice when reusing copies or substantial portions. See [attribution guidance](ATTRIBUTION.md) for an optional credit line naming Andrew Wilkinson and Galleon Labs.
-
-See [SOURCES.md](SOURCES.md) for research and implementation provenance.

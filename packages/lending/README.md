@@ -21,16 +21,16 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-aave-position to inspect [wallet address] on Aave V3 on [chain]. Show current health factor and a 20% collateral-price shock with 30 days of debt interest. Keep the plan unsigned.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-lending
-npx --package galleon-defi-lending-skills@0.4.7 defi-lending-skills catalog
+npx --package galleon-defi-lending-skills@0.4.8 defi-lending-skills catalog
 ```
 
-Start with [the workflow](skills/galleon-defi-lending/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
+Start with [the workflow](skills/galleon-defi-lending/SKILL.md), then load its provider references when needed.
 
 ## Package interface
 
@@ -53,10 +53,8 @@ Source-backed corrections and reproducible workflow improvements are welcome. Se
 | [galleon-aave-position](skills/galleon-aave-position/SKILL.md) | checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode and isolation constraints, not Aave V4 |
 | [galleon-morpho-market](skills/galleon-morpho-market/SKILL.md) | evaluating a specific Morpho Blue market or Morpho vault allocation, oracle, LLTV, borrow liquidity or exit risk |
 | [galleon-compound-borrow](skills/galleon-compound-borrow/SKILL.md) | planning a Compound III Comet base-asset borrow, repayment or collateral withdrawal and checking baseBorrowMin and collateral factors |
-| [galleon-aave-v4](skills/galleon-aave-v4/SKILL.md) | Inspect Aave V4 Hub/Spoke positions, preview exact actions, and reconcile unsigned execution plans |
+| [galleon-aave-v4](skills/galleon-aave-v4/SKILL.md) | inspecting Aave V4 Hub/Spoke positions, previewing exact actions and reconciling unsigned execution plans |
 | [galleon-euler-lending](skills/galleon-euler-lending/SKILL.md) | inspecting an Euler V2 EVK borrow, repay or collateral withdrawal, including EVC subaccounts, collateral enablement and controller risk |
 | [galleon-sparklend-position](skills/galleon-sparklend-position/SKILL.md) | reviewing a SparkLend Pool supply, borrow, repay or collateral withdrawal; distinguish Spark Isolated Markets and savings vaults |
 | [galleon-kamino-lending](skills/galleon-kamino-lending/SKILL.md) | inspecting a Kamino Borrow obligation on Solana, its market, reserve liquidity, borrow factors, elevation group and post-action risk |
 | [galleon-save-lending](skills/galleon-save-lending/SKILL.md) | reviewing a Save (formerly Solend) lending market, reserve or obligation, including WAD debt, collateral exchange rates and split transactions |
-
-Each procedure keeps its own references, agent metadata and notices. No signer or all-packs dependency is included.

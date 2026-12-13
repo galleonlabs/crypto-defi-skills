@@ -37,6 +37,7 @@ For market making, separate quoted spread and rebates from adverse selection, in
 - Validator-operated perps inherit the protocol's oracle, margin, and liquidation rules.
 - HIP-3 markets also inherit the DEX deployer, its collateral choice, oracle operation, margin mode, liquidity, growth settings, and backstop configuration. Assess each DEX separately.
 - Spot has balance and execution risk but no perp liquidation. Portfolio margin can make spot collateral part of a liquidation path.
+- HIP-4 outcomes are fully collateralized, pay Yes `settleFraction` and No `1 - settleFraction` quote tokens at settlement (`settledOutcome`), and have no leverage or liquidation. Assess the settlement source, expiry, merged Yes/No book and deployer.
 - Index perps and other non-spot references require a clear index methodology, update cadence, market-hours policy, and delisting path.
 
 ## Account abstraction

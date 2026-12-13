@@ -3,7 +3,7 @@ name: galleon-defi-staking
 description: "Use when planning liquid staking, wrapping, restaking, delegation or queued exit claims for Lido, Rocket Pool, EigenLayer and Symbiotic."
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -33,7 +33,6 @@ Return chain/version and source time, underlying versus receipt units, available
 
 Do not auto-install/connect tools, import wallet secrets, select an operator, extend authority, or schedule claims merely because these capabilities are documented. Use native harness scheduling only when monitoring is requested, with explicit targets and actionable alerts.
 
-
 ## Worked comparison
 
 Synthetic observations below illustrate the decision; they are not live quotes or receipts.
@@ -50,7 +49,7 @@ Synthetic observations below illustrate the decision; they are not live quotes o
 
 **Useful response:** Preserve the queue estimate and missed deadline. Mark the market outcome unavailable until requoted; do not reuse the expired price or claim a timely exit is available.
 
-Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap. Reconcile an uncertain write through its original identity before considering a retry.
+Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap.
 
 ## Focused protocol procedures
 

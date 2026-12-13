@@ -21,7 +21,7 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-prediction-market-research to research [Polymarket market URL]. Resolve the exact outcome and ledger version, explain the resolution rules and summarize timestamped book depth. Use public reads only.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Skills and provider access
 

@@ -4,14 +4,14 @@ Portable Agent Skills for Hyperliquid research, planning, monitoring, execution,
 
 ## Skills
 
+- [Setup](skills/hyperliquid-setup/SKILL.md): Start here for tool discovery, a public read, and workflow readiness.
 - [Wallet audit](skills/hyperliquid-wallet-audit/SKILL.md): Public account diagnostics with reproducible evidence, signed cost accounting and explicit coverage gaps.
-
-- [Analyze](skills/hyperliquid-analyze/SKILL.md)
-- [Plan](skills/hyperliquid-plan/SKILL.md)
-- [Monitor](skills/hyperliquid-monitor/SKILL.md)
-- [Execute](skills/hyperliquid-execute/SKILL.md)
-- [Review](skills/hyperliquid-review/SKILL.md)
-- [Engineer](skills/hyperliquid-engineer/SKILL.md)
+- [Analyze](skills/hyperliquid-analyze/SKILL.md): Markets, funding, liquidity and strategy evidence from every public read.
+- [Plan](skills/hyperliquid-plan/SKILL.md): Exact unsigned tickets for any exchange action.
+- [Monitor](skills/hyperliquid-monitor/SKILL.md): Account reads and WebSocket subscriptions, reconciled.
+- [Execute](skills/hyperliquid-execute/SKILL.md): One approved exchange action with the signer it requires.
+- [Review](skills/hyperliquid-review/SKILL.md): Costs, outcomes and process from the exchange record.
+- [Engineer](skills/hyperliquid-engineer/SKILL.md): Integrations, signing boundaries, streams and tests.
 
 ## Project
 
@@ -20,4 +20,3 @@ Portable Agent Skills for Hyperliquid research, planning, monitoring, execution,
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)
 
-- [Hyperliquid setup](skills/hyperliquid-setup/SKILL.md): Start here for tool discovery, a public read, and workflow readiness.

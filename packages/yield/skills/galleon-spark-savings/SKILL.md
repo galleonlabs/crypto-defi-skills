@@ -4,7 +4,7 @@ description: "Use when reviewing sUSDS or Spark Savings Vaults V2 shares, idle l
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.5"
+  version: "0.4.6"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -35,4 +35,4 @@ If a bridged token lacks local redemption, return the actual bridge/native route
 
 Return implementation, chain/block, share value, underlying cash/limits, rate assumption, conversion costs and latest intent state. A variable savings rate is not a guaranteed fixed return. Financial authority is separate from this research. After an authorized exit, verify exact receipt or intent fulfillment and recipient balance, resolving the original hash/request before retrying.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

@@ -21,13 +21,20 @@ Keep wire values as decimal strings. Reject scientific notation, negative zero, 
 - A market-style order is an `Ioc` with a user-approved worst price.
 - A trigger separates `triggerPx` from execution price `p`. Mark price triggers it.
 - Exit and protection orders are reduce-only.
-- A trailing stop is a separate `trailingStop` action with a retracement and optional activation price. It carries no client order ID or limit price; reconcile it by the returned order ID.
+- TP/SL market orders fill with up to 10% slippage; a limit bounds it.
+- A trailing stop is a separate `trailingStop` action: `asset`, `isBuy`, `sz`, `reduceOnly`, `retracement` as `{"pct": "1.5%"}` or `{"px": "..."}`, and `activationPx` or null. It follows the best mark after activation, is perps only, and carries no client order ID or limit price; reconcile it by the returned order ID.
+- A scale order is one `order` action with a leg per price, each with its own client order ID.
+- A TWAP is `twapOrder` with asset, side, size, reduce-only, minutes and randomize flag. Docs allow 5 minutes to 7 days, a $100 minimum and 3% slippage per slice. It returns a `twapId`; `twapCancel` takes the asset and that ID.
+- Outcome orders trade on the merged Yes/No book; buying one side at `p` equals selling the other at `1 - p`.
 
 ## Grouping
 
 - `na` creates independent orders.
 - `normalTpsl` ties TP/SL children to an entry.
 - `positionTpsl` ties protection to the resulting position when supported by the chosen construction.
+- `{"p": rate}` buys write priority at `rate / 1e8` of notional, paid from undelegated staking balance. Only for non-outcome orders that are all IOC or all non-reduce-only ALO.
+
+An optional builder `{"b", "f", "s"}` charges `f` tenths of a basis point and may split it among up to 5 sub-builders. It needs a prior main-wallet approval covering the fee.
 
 Do not assume children protect a partial IOC fill. Plan an immediate standalone reduce-only stop for any exposed remainder.
 
@@ -49,6 +56,12 @@ The plan states response classes and reconciliation reads:
 
 ## Modification and cancellation
 
-A resting-limit modification is a new order state with a new exchange order ID and client order ID. Do not treat trigger replacement as an atomic modify. Cancel by client order ID when available; otherwise use the exchange order ID read from current state.
+A resting-limit modification is a new order state with a new exchange order ID and client order ID. Do not treat trigger replacement as an atomic modify. The always-place flag places the new order even if the cancel fails; without it the new order must be ALO or non-executable GTC. Cancel by client order ID when available; otherwise use the exchange order ID read from current state. The fast-cancel flag rejects trigger orders. Omit either flag when false.
 
-Scheduled cancel affects all open orders in scope, including protective triggers. Never describe it as position-aware protection.
+Scheduled cancel affects all open orders in scope, including protective triggers. It must be at least 5 seconds ahead and fires at most 10 times per UTC day. Never describe it as position-aware protection.
+
+## Non-order actions
+
+Take fields and units from the current [exchange endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint) and SDK. Watch the encodings: `ntli` is an integer with 6 decimals; vault and sub-account USDC amounts are integers in 1e-6 USDC per the SDK examples; staking amounts are wei from token decimals; transfer amounts are decimal strings; builder approval is a percent string; tokens are `name:tokenId`; the default perp DEX is `""` and spot is `"spot"`. User-signed actions carry `hyperliquidChain`, `signatureChainId` and a nonce or `time` equal to the request nonce, and do not accept `expiresAfter`.
+
+The ticket's expected result names the read that proves it: a ledger entry with the signed nonce, a balance, `userRole`, `userAbstraction`, `maxBuilderFee`, `subAccounts`, `delegations`, `userVaultEquities`, `outcomeMeta`, or the deployer metadata the action changes.

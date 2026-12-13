@@ -4,7 +4,7 @@ description: "Use when checking how much can leave an ERC4626 vault, reconciling
 license: MIT
 compatibility: "Read-only EVM RPC or official provider tools; Node.js 20+ for the optional offline assessment. No signer required."
 metadata:
-  version: "0.4.5"
+  version: "0.4.6"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -70,4 +70,4 @@ Return an answer-first record: requested amount, supported portion and remainder
 
 After authorized execution, reconcile the transaction identity, receipt/events, share or request-state change, and the receiver's actual underlying balance change. A request-to-claim transition alone is not a received balance. On an ambiguous timeout, reconcile hash/nonce and request state before retrying. Preserve fees, losses and remaining exposure.
 
-Sources checked 2026-10-10. This directory, including references, examples and helper, is independently installable.
+Sources checked 2026-10-10.

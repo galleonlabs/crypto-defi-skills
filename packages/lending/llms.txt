@@ -6,12 +6,10 @@ Research lending markets, plan borrowing and monitor liquidation exposure.
 - [Providers](skills/galleon-defi-lending/references/providers.md)
 - [Sources](SOURCES.md)
 
-- [galleon-aave-position](skills/galleon-aave-position/SKILL.md)
-- [galleon-morpho-market](skills/galleon-morpho-market/SKILL.md)
-- [galleon-compound-borrow](skills/galleon-compound-borrow/SKILL.md)
-
-- [galleon-aave-v4](skills/galleon-aave-v4/SKILL.md)
-
+- [Aave V3 position and stress test](skills/galleon-aave-position/SKILL.md)
+- [Aave V4 Hub/Spoke position](skills/galleon-aave-v4/SKILL.md)
+- [Morpho market and vault review](skills/galleon-morpho-market/SKILL.md)
+- [Compound III borrow capacity](skills/galleon-compound-borrow/SKILL.md)
 - [Euler V2 lending](skills/galleon-euler-lending/SKILL.md)
 - [SparkLend position review](skills/galleon-sparklend-position/SKILL.md)
 - [Kamino lending position](skills/galleon-kamino-lending/SKILL.md)

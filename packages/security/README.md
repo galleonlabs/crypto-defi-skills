@@ -21,16 +21,16 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-security-token-diligence to investigate [token address] on [chain ID]. Show upgrade and transfer controls, holder concentration, executable exit depth and dated primary evidence.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-security
-npx --package galleon-defi-security-skills@0.2.9 defi-security-skills catalog
+npx --package galleon-defi-security-skills@0.2.10 defi-security-skills catalog
 ```
 
-Start with [the workflow](skills/galleon-defi-security/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
+Start with [the workflow](skills/galleon-defi-security/SKILL.md), then load its provider references when needed.
 
 ## Token diligence
 

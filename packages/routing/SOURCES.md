@@ -15,7 +15,7 @@ These are independently authored operational procedures. Upstream code and docum
 
 ## Protocol workflow review, 2026-10-25
 
-Standalone protocol procedures now bundle their exact read recipes and dated primary source lists under each skill. This review checked official documentation and source; it did not authorize accounts or test signing, trading, voting or settlement.
+Each protocol procedure bundles its exact read recipes and dated primary source list. This review checked official documentation and source; it did not authorize accounts or test signing, trading, voting or settlement.
 
 - [0x swap](skills/zerox-swap/references/reads.md)
 - [1inch swap](skills/oneinch-swap/references/reads.md)

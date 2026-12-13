@@ -3,7 +3,7 @@ name: galleon-defi-tokenized-assets
 description: "Use when researching tokenized Treasury or securities eligibility, custody, subscriptions, transfers and redemption settlement for Ondo and OpenEden."
 license: MIT
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -47,7 +47,7 @@ Synthetic observations below illustrate the decision; they are not live quotes o
 
 **Useful response:** Report A timing unknown and B too late; neither has evidenced Friday settlement. Keep fee comparison, identify the missing issuer settlement date and avoid suggesting a secondary-market quote guarantees redemption.
 
-Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap. Reconcile an uncertain write through its original identity before considering a retry.
+Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap.
 
 ## Focused protocol procedures
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.2.3 - 2026-12-13
 
 - Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.

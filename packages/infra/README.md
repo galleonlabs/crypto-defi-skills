@@ -21,12 +21,12 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-infra to check my existing DeFi tool setup for Base reads. Identify missing capabilities, runtime requirements and the smallest next setup step. Keep credentials private.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
-npm install -g galleon-defi-infra-skills@0.4.8
+npm install -g galleon-defi-infra-skills@0.4.9
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-infra
 ```
 
@@ -58,8 +58,6 @@ Report security issues through [private vulnerability reporting](https://github.
 ## License and credit
 
 [MIT licensed](LICENSE). Preserve the copyright and permission notice when reusing copies or substantial portions. See [attribution guidance](ATTRIBUTION.md) for an optional credit line naming Andrew Wilkinson and Galleon Labs.
-
-See [SOURCES.md](SOURCES.md) for provenance and dated verification.
 
 ## Protocol workflows
 

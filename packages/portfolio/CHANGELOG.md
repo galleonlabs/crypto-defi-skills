@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 - 2026-12-13
+
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.2.4 - 2026-12-13
 
 - Point Hermes docs links at hermesagent.com.

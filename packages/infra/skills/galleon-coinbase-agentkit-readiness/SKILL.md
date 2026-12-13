@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable instructions. Live recipes require an existing official provider or public HTTPS access.
 metadata:
   author: Galleon Labs
-  version: "0.4.8"
+  version: "0.4.9"
 ---
 
 # Coinbase AgentKit readiness

@@ -21,16 +21,16 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-lido-withdrawals to check Lido withdrawal request [request ID]. Verify ownership, finalized and claimed status, claimable ETH and the next supported step.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-staking
-npx --package galleon-defi-staking-skills@0.4.0 defi-staking-skills catalog
+npx --package galleon-defi-staking-skills@0.4.1 defi-staking-skills catalog
 ```
 
-Start with [the workflow](skills/galleon-defi-staking/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
+Start with [the workflow](skills/galleon-defi-staking/SKILL.md), then load its provider references when needed.
 
 ## Package interface
 
@@ -54,5 +54,3 @@ Source-backed corrections and reproducible workflow improvements are welcome. Se
 | [galleon-rocket-pool-reth](skills/galleon-rocket-pool-reth/SKILL.md) | valuing Rocket Pool rETH or comparing native ETH redemption with a secondary-market exit, without starting validator or Smartnode operation |
 | [galleon-eigenlayer-restaking](skills/galleon-eigenlayer-restaking/SKILL.md) | reviewing EigenLayer liquid-token restaking, strategy shares, delegation/slashing exposure or queued withdrawal completion; exclude native EigenPod setup |
 | [galleon-symbiotic-withdrawals](skills/galleon-symbiotic-withdrawals/SKILL.md) | reviewing a Symbiotic vault withdrawal or claim, including epoch timing, active versus queued stake, slashing exposure and claimer ownership |
-
-Each procedure keeps its own references, agent metadata and notices. No signer or all-packs dependency is included.

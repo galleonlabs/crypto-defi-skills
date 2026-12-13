@@ -4,7 +4,7 @@ description: "Use when reviewing a SparkLend Pool supply, borrow, repay or colla
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.7"
+  version: "0.4.8"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -40,4 +40,4 @@ If a repayment times out, retain its hash/nonce and inspect receipt plus current
 
 Return deployment/block, actual Pool product, reserve state, current/proposed/stressed HF, cash, amount scales and failed conditions. An unsigned sequence with simulation is a planning result. Only a separately authorized transaction, successful receipt and state reread establish a changed position; this skill does not grant wallet authority.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

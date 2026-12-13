@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable instructions for public official Aave MCP or version-compatible AaveKit and read-only EVM tools. No signer included.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.4.7"
+  version: "0.4.8"
 ---
 
 # Aave V4 positions and execution plans
@@ -38,4 +38,4 @@ Repay uses current principal/interest and actual spendable debt token. After rep
 
 Return chain/Spoke/Hub/reserve/account, recorded observation state, amounts and units, current/proposed/stressed position, complete unsigned plan, warnings, approval and indexing prerequisites, and next missing read. For completed authorized work, require successful chain receipt plus matching position and actual asset balances; compare the preview with the observed outcome and explain indexing/accrual gaps.
 
-Read [worked records and recovery](references/examples.md). Research checked 2026-10-08; no real supply, borrow, repay or liquidation was performed by this package. This skill is independently installable.
+Read [worked records and recovery](references/examples.md). Research checked 2026-10-08; no real supply, borrow, repay or liquidation was performed by this package.

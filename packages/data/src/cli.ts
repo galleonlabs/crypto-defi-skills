@@ -4,9 +4,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readSkillFile } from "../../../scripts/content-pack/skill-file.ts";
 import { SKILL_CATALOG } from "./catalog.js";
-import { validateCorpus } from "./validation.js";
+import { validateCorpus } from "../../../scripts/content-pack/validation.ts";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const version = "0.8.1";
+const version = "0.8.2";
 const print = (value: unknown) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
 try {
   const [command = "help", ...args] = process.argv.slice(2);

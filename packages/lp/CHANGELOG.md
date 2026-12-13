@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1 - 2026-12-13
+
+- Drop the unused `yaml` dev dependency.
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.8.0 - 2026-12-13
 
 - Document VFAT's official keyless MCP server (`https://mcp.vfat.io/mcp`) as an optional source for reads and unsigned quotes, and update VFAT fee, APR, Auto-Exit and Gas Account guidance to the December 2026 docs.

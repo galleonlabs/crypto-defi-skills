@@ -5,7 +5,7 @@ license: MIT
 compatibility: Use an existing read-only EVM RPC or saved JSON evidence. The optional offline helper needs Node.js 20 or later. No key or wallet is needed for the example.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Verify a token payment

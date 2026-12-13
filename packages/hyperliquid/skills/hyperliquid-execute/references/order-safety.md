@@ -8,13 +8,22 @@ Use a maintained SDK for signing and current official types for payloads. Keep s
 - `Alo`: must rest or reject.
 - `Ioc`: fills inside the approved limit and cancels the remainder.
 - Trigger: mark-price condition plus a separate executable limit.
-- Close, stop, and take-profit: reduce-only.
+- Close, stop, and take-profit: reduce-only. Market-style TP/SL fill with up to 10% slippage per the [TP/SL docs](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl); set a limit to bound it.
+- Scale: one `order` action with one leg per price level, each with its own client order ID. Legs can partly succeed; inspect every status.
+- Trailing stop: the separate `trailingStop` action. It is a market order once the mark retraces by `retracement` from its best level after `activationPx`. It carries no client order ID or limit price, so persist the action digest and reconcile by the returned `oid`.
+- TWAP: `twapOrder` slices allow up to 3% slippage each and carry no limit price. Reconcile by `twapId`.
+- Outcomes: orders use the outcome asset ID; buying one side equals selling the other at `1 - p` on the merged book.
+- Priority: a `{"p": rate}` grouping pays from the undelegated staking balance and is allowed only for non-outcome orders that are all IOC or all non-reduce-only ALO. It replaces TP/SL grouping.
 
 Never change time in force or widen a price bound after approval.
 
 ## Order identity
 
 Persist a unique client order ID for every leg before sending. Record the request digest, signer address, user account, network, nonce, and `expiresAfter` without recording a key or signature material that creates replay risk.
+
+## Modify and cancel flags
+
+`modify` and `batchModify` place the new order only if the cancel succeeds unless the always-place flag `a` is true. Without it, the new order must be ALO or a non-executable GTC. Cancel's fast flag `f` rejects trigger orders. Both flags are omitted when false, and appear only when the ticket shows them.
 
 ## Grouped protection
 

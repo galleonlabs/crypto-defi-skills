@@ -4,7 +4,7 @@ description: "Use when reviewing Ondo Stocks, OUSG or USDY access, quotes, token
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -37,4 +37,4 @@ If an attestation expires, first reconcile whether it was consumed or a transact
 
 Return product/chain/token, issuer-access status, source dates, amount scales, quote/NAV, exact route, restrictions and decision. For authorized execution, retain request/attestation and transaction identity, then require actual token and payment settlement evidence. Never bypass restrictions through another wallet/frontend; research and skill installation confer no financial or legal authority.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. This independently installable workflow was reviewed on 2026-10-25; live amounts, access and contract configuration must be refreshed at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.

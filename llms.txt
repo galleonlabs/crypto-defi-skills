@@ -26,6 +26,6 @@ Research, paid requests, unsigned construction, simulation, signing and verified
 - [Contributing](https://github.com/galleonlabs/crypto-defi-skills/blob/main/CONTRIBUTING.md): Native checks, portable resources and review
 - [Skill quality](https://github.com/galleonlabs/crypto-defi-skills/blob/main/docs/SKILL-QUALITY.md): What each check proves and how to evaluate answers
 - [Releases](https://github.com/galleonlabs/crypto-defi-skills/blob/main/RELEASING.md): Independent pack publication and exact-version verification
-- [Migration](https://github.com/galleonlabs/crypto-defi-skills/blob/main/MIGRATION.md): Retired LP names and repository paths
+- [Migration](https://github.com/galleonlabs/crypto-defi-skills/blob/main/MIGRATION.md): Retired LP and Hyperliquid repositories and their package paths
 - [History](https://github.com/galleonlabs/crypto-defi-skills/blob/main/docs/HISTORY.md): Immutable records of earlier research and evaluations
 - [Attribution](https://github.com/galleonlabs/crypto-defi-skills/blob/main/ATTRIBUTION.md): MIT and third-party notice retention

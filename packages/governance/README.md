@@ -21,7 +21,7 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-governance to review [proposal URL]. Explain the exact proposed changes, voting eligibility, deadline, execution conditions and sources. Keep any vote or transaction unsigned.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Supply real task inputs in place of the bracketed placeholders. Provider access is configured in your agent; installation adds the procedures and local resources.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Protocol tasks
 
@@ -30,5 +30,3 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 | [snapshot-proposal](skills/snapshot-proposal/SKILL.md) | researching Snapshot or Snapshot X proposal terms, voting eligibility and tally evidence without granting an alias or casting a vote |
 | [governor-proposal](skills/governor-proposal/SKILL.md) | reviewing an OpenZeppelin Governor or Cactus-listed proposal, checking clock, quorum, Timelock and exact calldata through execution |
 | [safe-transaction](skills/safe-transaction/SKILL.md) | reviewing a Safe multisig transaction, threshold and nonce, decoding batched calls, or reconciling proposal, confirmations and onchain execution |
-
-Each procedure keeps its own references, agent metadata and notices. No signer or all-packs dependency is included.

@@ -153,7 +153,7 @@ Skills do not provision wallets or grant financial authority. Use existing autho
 
 ## If an old LP name appears
 
-`lp-research` redirects to `lp-analyze`; `lp-operate` redirects to `lp-execute`. These are two retired install names, not additional active workflows. If the replacement is missing, install it explicitly; a compatibility notice cannot supply its full procedure. See [migration notes](../MIGRATION.md).
+`lp-research` redirects to `lp-analyze`; `lp-operate` redirects to `lp-execute`. These are two retired install names, not additional active workflows. If the replacement is missing, install it explicitly; a compatibility notice cannot supply its full procedure. The [agent index](AGENT-INDEX.md#retired-install-names) lists both notices.
 
 ## Help improve the workflow
 

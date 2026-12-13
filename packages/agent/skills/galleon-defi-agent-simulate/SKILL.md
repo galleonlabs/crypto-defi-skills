@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable instructions for official Tenderly, Alchemy, Portals Foresight or existing EVM tools. Optional offline record diagnostic uses Bun; no provider client or signer is bundled.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # DeFi transaction simulation
@@ -42,4 +42,4 @@ Return the task mode, exact payload/sequence, observed block/hash/time, provider
 
 For a prepared execution, preserve reviewed payload identity and refresh when chain state, sender, nonce, calldata, limits or quote expire. After an independently authorized submission, compare receipt and actual account state with this prediction. Replay establishes diagnosis; it does not retry the original write.
 
-The optional offline `scripts/record.ts` checks a supplied record for payload binding, sequence and coverage; run its `--help` and synthetic `scripts/example.json`. It reads no keys or network state and cannot authenticate the supplied observations. Documentation reviewed 2026-10-08. This directory works independently.
+The optional offline `scripts/record.ts` checks a supplied record for payload binding, sequence and coverage; run its `--help` and synthetic `scripts/example.json`. It reads no keys or network state and cannot authenticate the supplied observations. Documentation reviewed 2026-10-08.

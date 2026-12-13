@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 - 2026-12-13
+
+- Attribute the pack and its skills to Galleon DeFi Agent Skills; they named the governance pack.
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.1.6 - 2026-12-13
 
 - State that Alchemy CLI 0.31.0's simulate commands call the deprecated simulation methods, so they are not a replacement backend.

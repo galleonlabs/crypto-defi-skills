@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable agent instructions; optional price diagnostic requires Node.js 20+ and public network access. MCP setup requires a compatible client; paid providers require the user's own access.
 metadata:
   author: Galleon Labs
-  version: "0.8.1"
+  version: "0.8.2"
 ---
 
 # DeFi data
@@ -14,7 +14,7 @@ Make market and protocol evidence usable without confusing an aggregator observa
 
 ## Connect the right source
 
-For a first public price check, start with [the diagnostic workflow](references/diagnostic.md) and its known Bitcoin connectivity example. For analysis, start with the user's existing official provider connection and resolve the requested identity before querying. Do not configure additional providers just because they appear below.
+For a first public price check, start with [the diagnostic workflow](references/diagnostic.md) and its known Bitcoin connectivity example. It validates one timestamped public price response; it does not prove MCP authentication or wider protocol coverage. For analysis, start with the user's existing official provider connection and resolve the requested identity before querying. Do not configure additional providers just because they appear below.
 
 Use [provider setup](references/providers.md) when enabling access or choosing between CoinGecko market/onchain data, DefiLlama protocol/yield data, and public API fallbacks. For crypto projects, narratives and event research, use the [AIXBT workflow](references/aixbt.md). Reuse official MCP or SDK clients already present. Discover current tool schemas: advertised tool counts and names can lag the running server. Record unavailable capabilities separately from working ones.
 
@@ -30,8 +30,6 @@ Our name is `galleon-defi-data`; DefiLlama also publishes a different skill name
 - For vault, lending or stablecoin comparisons, use [product diligence](references/diligence.md) to identify yield payers, collateral, decision makers, oracle behavior and exit constraints.
 - Apply the [methodology checks](references/methodology.md) before comparing TVL, prices, fees or APY. State what the metric includes, what it excludes, and whether sources share an upstream feed.
 - Validate consequential pool, token, balance and position facts against an appropriate chain/RPC or protocol tool at a recorded block. A price observation is not a guaranteed fill; a listed pool is not proof of eligibility or safety.
-
-For a simple connectivity check, use [the public diagnostic](references/diagnostic.md). It validates one timestamped public price response; it does not prove MCP authentication or wider protocol coverage.
 
 For lending, staking, vaults, derivatives, tokenized assets and portfolio reporting, apply [primitive evidence](references/primitive-evidence.md). Keep protocol versions, accounting units and pending claims explicit.
 
@@ -49,8 +47,7 @@ For conflicting, stale or incomplete observations, use [worked evidence examples
 
 ## Named provider procedures
 
-For CoinGecko token research, use `galleon-coingecko-token-research` when installed. This generic skill remains independently usable for setup and cross-provider work.
-For DefiLlama yield screen, use `galleon-defillama-yield-screen` when installed. This generic skill remains independently usable for setup and cross-provider work.
+For CoinGecko token research, use `galleon-coingecko-token-research` when installed; for a DefiLlama yield screen, use `galleon-defillama-yield-screen`. This generic skill remains independently usable for setup and cross-provider work.
 
 For explorer proofs, Dune query lineage, GoldRush streaming gaps or Octav sync/portfolio coverage, load [onchain agent evidence](references/onchain-agents.md). Read-only tool access does not establish complete holdings, query pagination or a fresh reconciled position.
 

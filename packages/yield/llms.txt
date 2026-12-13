@@ -6,11 +6,9 @@ Evaluate vaults and yield tokens, including liquidity and maturity.
 - [Providers](skills/galleon-defi-yield/references/providers.md)
 - [Sources](SOURCES.md)
 
-- [galleon-pendle-maturity](skills/galleon-pendle-maturity/SKILL.md)
-- [galleon-vault-exit](skills/galleon-vault-exit/SKILL.md)
-
+- [Pendle PT/YT maturity and early exit](skills/galleon-pendle-maturity/SKILL.md)
+- [ERC-4626 vault exit](skills/galleon-vault-exit/SKILL.md)
 - [Offline exit assessment](skills/galleon-vault-exit/references/assessment.md): supplied block evidence, partial exits, pending/claimable requests and unknown coverage.
-
 - [Yearn vault deposit and exit review](skills/galleon-yearn-vault/SKILL.md)
 - [Spark and Sky savings exits](skills/galleon-spark-savings/SKILL.md)
 - [EulerEarn vault allocation and exit](skills/galleon-euler-earn/SKILL.md)

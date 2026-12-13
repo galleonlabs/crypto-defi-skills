@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.2 - 2026-12-13
+
+- Drop the duplicate corpus-validator shim; the CLI imports the shared validator directly.
+- Tighten README and skill wording, and point redirected documentation links at their current URLs.
+
 ## 0.8.1 - 2026-12-13
 
 - Point Yearn and GoldRush links at their canonical URLs, and record the 2026-12-13 provider recheck.
