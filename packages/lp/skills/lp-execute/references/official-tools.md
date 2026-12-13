@@ -4,7 +4,7 @@ Provider access is optional. Reuse a suitable tool already configured by the use
 
 ## Treat builders as proposed calls
 
-Use only the already selected provider and exact authorized plan. Uniswap LP API/SDK, Sugar unsigned builders and Revert `prepare_*` output never authorize signing. Do not install a provider, import a key or swap the route during execution. A missing hosted API key is a capability gap, not permission to find another signer.
+Use only the already selected provider and exact authorized plan. Uniswap LP API/SDK, Sugar unsigned builders, Revert `prepare_*` and VFAT MCP `quote_*`/`prepare_*` output never authorize signing. Do not install a provider, import a key or swap the route during execution. A missing hosted API key is a capability gap, not permission to find another signer.
 
 For Sugar output, verify sender, target, integer `value`, approvals, spender, recipient, deadline, slippage and every batched call. Preserve stderr diagnostics separately from transaction JSON. Never pipe a builder directly into a wallet. Factory/position manager/gauge generation must match the actual position, not merely the newest deployment list.
 

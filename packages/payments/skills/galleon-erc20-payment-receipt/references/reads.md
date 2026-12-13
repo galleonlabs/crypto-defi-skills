@@ -18,5 +18,5 @@ For a late invoice, a different payer, split payments or multiple transaction ha
 ## Sources
 
 - [ERC-20](https://eips.ethereum.org/EIPS/eip-20) specifies the indexed sender and recipient and unindexed value in the Transfer event.
-- [Ethereum execution APIs](https://github.com/ethereum/execution-apis) define receipt, block and log fields. [Base finality](https://docs.base.org/base-chain/network-information/transaction-finality) describes layer-specific confirmation milestones.
+- [Ethereum execution APIs](https://github.com/ethereum/execution-apis) define receipt, block and log fields. [Base finality](https://docs.base.org/specifications/transactions/transaction-finality) describes layer-specific confirmation milestones.
 - [viem receipt waiting](https://viem.sh/docs/actions/public/waitForTransactionReceipt) supports confirmation waiting and transaction replacement handling. [Etherscan receipt status](https://docs.etherscan.io/api-reference/endpoint/gettxreceiptstatus) reports execution success or failure. Compare the transfer evidence to the invoice after fetching the receipt.

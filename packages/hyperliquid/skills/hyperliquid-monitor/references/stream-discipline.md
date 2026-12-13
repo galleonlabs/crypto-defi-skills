@@ -14,7 +14,7 @@ Treat a stream as `connecting`, `snapshot`, `live`, `gapped`, `reconciling`, or 
 
 ## Heartbeat and freshness
 
-Send the documented ping and require a recent pong or data heartbeat. Enforce connection, subscription, message, and condition-evaluation freshness separately. A running process with an old last message is not healthy.
+Send the documented ping and require a recent pong or data heartbeat. Per the [official heartbeat page](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/timeouts-and-heartbeats), checked 2026-12-13, the server closes a connection after 60 seconds without a message; treat that close as a gap. Enforce connection, subscription, message, and condition-evaluation freshness separately. A running process with an old last message is not healthy.
 
 ## Reconnect
 

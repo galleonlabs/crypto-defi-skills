@@ -10,7 +10,7 @@ Optional Revert reads require current capability and chain-freshness checks. Use
 
 Curve LP balances and gauge deposits are separate claims. Balancer BPT, boosted assets, vault generation and hooks affect exit accounting. For both, read the actual withdrawal constraints instead of treating TVL as available exit liquidity. Never apply v3 NFT or range accounting to share-based pools.
 
-For VFAT, verify Sickle beneficial ownership, active strategy/automation and exact fee basis using the local VFAT reference. A rendered farm APR is not the user's realized return. From 2026-10-22 00:00 UTC former Aerodrome/Velodrome gauges pay no emissions; pools still earn fees under their own rules, and no position migrates automatically. Resolve any new Aero gauge separately.
+For VFAT, verify Sickle beneficial ownership, active strategy/automation and exact fee basis using the local VFAT reference. A rendered farm APR is not the user's realized return. Optional VFAT MCP portfolio, PnL and activity reads are indexed evidence; check `get_vfat_service_status` and reread chain state. From 2026-10-22 00:00 UTC former Aerodrome/Velodrome gauges pay no emissions; pools still earn fees under their own rules, and no position migrates automatically. Resolve any new Aero gauge separately.
 
 Return fresh value, fees, rewards, costs, versus-HOLD result and missing history with sources and times. Monitoring can propose an action but cannot submit it, enroll automation or switch an approved route. Keep an uncertain prior transaction tied to its original hash while reconciling.
 

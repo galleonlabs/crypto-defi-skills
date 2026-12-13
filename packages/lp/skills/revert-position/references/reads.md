@@ -9,7 +9,7 @@ Optional official MCP: `https://mcp.revert.finance/mcp`. Register only when sele
 - `get_positions(account=...)`: paginate the account's indexed holdings.
 - `get_position_details(network, protocol, position_id)`: position evidence; stableswap uses its documented hook/owner identity instead.
 
-Only advertised matching `prepare_*` tools return unsigned plans. `confirm_transaction` is a provider-side write and is excluded from read-only research. The source skill is a protocol contract to inspect, not authority to adopt its installation, wallet or fee defaults.
+Only advertised matching `prepare_*` tools return unsigned plans. On 2026-12-13 (server 1.10.0, served skill 1.13) `aero` was website-only: `prepare_*` rejects it, and legacy `aerodrome` protocol IDs identify different deployments. `confirm_transaction` is a provider-side write and is excluded from read-only research. The source skill is a protocol contract to inspect, not authority to adopt its installation, wallet or fee defaults.
 
 ## Primary sources
 

@@ -4,7 +4,7 @@ description: "Use when reviewing a SparkLend Pool supply, borrow, repay or colla
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.6"
+  version: "0.4.7"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -34,7 +34,7 @@ Use current and shocked prices plus accrued interest over the requested horizon.
 
 Synthetic weighted liquidation collateral is 12,000 and debt 8,000, so current HF is 1.5. Removing collateral with 2,000 liquidation-weighted value leaves HF 1.25. A user floor of 1.3 fails even though liquidation is not immediate. Report the requested withdrawal as outside that floor. Missing reserve cash remains an independent exit constraint.
 
-If a repayment times out, retain its hash/nonce and inspect receipt plus current debt before constructing a replacement. If Gnosis or another deployment is frozen, distinguish allowed exits from unavailable new supply/borrowing instead of promising full product parity.
+If a repayment times out, retain its hash/nonce and inspect receipt plus current debt before constructing a replacement. Spark documents SparkLend on Gnosis as deprecated: its markets are frozen and only withdrawals of supplied assets remain. For that or any other frozen deployment, distinguish allowed exits from unavailable new supply/borrowing instead of promising full product parity.
 
 ## Completion
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 - 2026-12-13
+
+- Name Polymarket's unified SDKs as the maintained clients and state each surface's `asset_id`/`assetId` and timestamp format.
+- Note the streamed book `hash` deprecation (empty from 2026-12-29) and that the CLI's last tag predates its CLOB V2 changes.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.1.2 - 2026-10-25
 
 - Bundle the maintained shared skill-file reader, preserving exact show output and rejection of symlinked standalone content.

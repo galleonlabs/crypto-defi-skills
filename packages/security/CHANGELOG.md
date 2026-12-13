@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.9 - 2026-12-13
+
+- State that Safe API Kit needs an API key for Safe's hosted service, and point Hermes and MetaMask links at their current URLs.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.2.8 - 2026-11-12
 
 - Reject C1 control characters in token name and symbol ABI strings.

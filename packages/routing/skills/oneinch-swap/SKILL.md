@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.5.2"
+  version: "0.6.0"
 ---
 
 # 1inch swap
@@ -14,7 +14,7 @@ Produce a 1inch Classic swap quote or a lifecycle diagnosis. Identify the produc
 
 ## Quote the selected product
 
-Collect chain, exact src/dst token addresses, decimals, raw input, calling sender (`from`), initiating EOA (`origin`), receiver and cost/slippage limit. Keep `from` and `origin` distinct for contract wallets. For Classic use the protected v6.1 API in [reads](references/reads.md), retaining private Bearer authentication. Public documentation/MCP search does not establish permission or entitlement for protected quote APIs.
+Collect chain, exact src/dst token addresses, decimals, raw input, calling sender (`from`), initiating EOA (`origin`), receiver and cost/slippage limit. Keep `from` and `origin` distinct for contract wallets. For Classic use the protected v6.1 API in [reads](references/reads.md), retaining private Bearer authentication. Public documentation/MCP search does not establish permission or entitlement for protected quote APIs. A keyless request returns HTTP 402 with an x402 pay-per-call offer; paying it is a separate spending choice, not a way to finish a diagnostic pass.
 
 Request the quote and verify destination amount, token identities, selected liquidity routes and gas. Use `/approve/spender` and `/approve/allowance` to inspect current spending requirements. A quote does not need a new unlimited approval. For unsigned `/swap` construction include exact sender/receiver and slippage in the documented percentage unit; `1` means 1%, not one basis point.
 
@@ -34,4 +34,4 @@ Synthetic Classic quote: 1,000 USDC gives 999 DAI estimate; user permits 0.5% sl
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
+Primary documentation and source reviewed 2026-12-13; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.

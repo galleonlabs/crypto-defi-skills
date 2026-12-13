@@ -26,3 +26,13 @@ Documentation was researched and synthetic cases were added; no financial operat
 - [Save lending on Solana](skills/galleon-save-lending/references/sources.md): official interface sources and verification limits.
 
 Every linked directory contains an operational SKILL.md, not only source links. Documentation and synthetic decisions were checked; no wallet action or live simulation was performed.
+
+## Upstream refresh, checked 2026-12-13
+
+- npm `@aave/client`: `latest` 7.1.0 (`aave/aave-v4-sdk`), `next` 4.0.0-next.54, `v3-latest` 0.16.0 (`aave/aave-sdk`). The V3 TypeScript guide still installs `@latest`, which resolves to the V4 client.
+- [Morpho skills repository](https://github.com/morpho-org/morpho-skills): `morpho-integration`, `morpho-integration-review` and `migrate-graphql-to-rest` replaced the Earn and Borrow skills on 2026-11-17. [GraphQL migration](https://docs.morpho.org/developers/api/migrate-from-graphql/) gives a January 31, 2027 shutdown. The live Morpho MCP `tools/list` showed no prepare tools on this date.
+- [Euler agent skills](https://github.com/euler-xyz/agent-skills): six skills including `euler-sdk`; npm `@eulerxyz/euler-v2-sdk` 4.5.0; legacy `@eulerxyz/euler-sdk` is deprecated on npm and its repository is archived.
+- [SparkLend Gnosis deprecation](https://docs.spark.finance/products/sparklend/gnosis-deprecation): frozen, withdrawal-only.
+- Kamino public API paths, Aave MCP tool names, Compound and Save documentation links were rechecked without change.
+
+Registry, repository, documentation and unauthenticated read-only API checks only; no wallet, key or transaction was used.

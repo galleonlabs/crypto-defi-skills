@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.5 - 2026-12-13
+
+- Point Morpho Earn integration at the merged `morpho-integration` skill and REST and Actions APIs, with the January 31, 2027 GraphQL shutdown.
+- Mark Spark Savings on Optimism, Unichain and Avalanche spUSDC as deprecated and withdrawal-only.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.4.4 - 2026-11-17
 
 - Drop the Pendle maturity compatibility claim about offline examples the skill does not ship.

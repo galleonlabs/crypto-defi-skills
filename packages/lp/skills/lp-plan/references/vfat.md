@@ -10,7 +10,7 @@ Decompose any one-click route into approvals, input swaps, liquidity addition/re
 
 ## Charge the correct fee basis
 
-Read [current VFAT fees](https://docs.vfat.io/fees/) and reconcile the selected strategy's onchain fee configuration. The reviewed documentation separates swap-based entry/exit charges, reward-based harvest/compound charges, and position-based rebalance charges. Manual and automated actions have different rates. Token/LP-token/NFT withdrawal routes can have different service fees from conversion into a single output token. Do not hardcode the documentation's rates as lasting protocol constants.
+Read [current VFAT fees](https://docs.vfat.io/fees/) and reconcile the selected strategy's onchain fee configuration. The reviewed documentation separates swap-based entry/exit charges, reward-based harvest/compound charges, and position-based rebalance charges. Manual and automated actions have different rates. Token/LP-token/NFT withdrawal routes can have different service fees from conversion into a single output token. The current table charges a combined exit (harvest plus withdraw) on the withdrawn position even without a swap, plus the reward fee. Do not hardcode the documentation's rates as lasting protocol constants.
 
 An automatic rebalance can incur both a position-based rebalance charge and a separate reward-processing charge. Verify both current rates and bases; do not model the rebalance charge alone as its total service cost.
 
@@ -20,6 +20,6 @@ Record each fee recipient, basis, rate, expected integer amount and whether quot
 
 Record the chain-level approved automation account and each position's action settings separately. Verify manual-action conflicts and disable/revoke paths before planning a competing action. The [compound](https://docs.vfat.io/automation/compound/) and [harvest](https://docs.vfat.io/automation/harvest/) guides describe mutually exclusive reward modes; do not enable both as independent yield sources.
 
-For [automatic rebalance](https://docs.vfat.io/automation/rebalance/), distinguish relative buffer/range settings from fixed price bounds. The documented stop-loss suspends rebalancing; it does not liquidate or withdraw. A separate exit configuration must specify trigger, output asset, recipients, limits and authority, and be independently verified. Settings copied to a replacement NFT must be checked after the remint; do not assume a new position is unautomated.
+For [automatic rebalance](https://docs.vfat.io/automation/rebalance/), distinguish relative buffer/range settings from fixed price bounds. The documented stop-loss suspends rebalancing; it does not liquidate or withdraw. A separate exit configuration must specify trigger, output asset, recipients, limits and authority, and be independently verified. Settings copied to a replacement NFT must be checked after the remint; do not assume a new position is unautomated. Funding a [prepaid Gas Account](https://docs.vfat.io/automation/gas-account/) with a non-zero per-operation cap lets keepers debit that balance for gas; treat the deposit and cap as separate decisions.
 
 Return an unsigned plan with all costs, ownership effects, permission changes, expected residue and recovery steps. Missing live fee, custody, quote or simulation evidence blocks execution, while public comparison can continue.

@@ -12,7 +12,7 @@ Optional Revert planning starts with `get_protocol_capabilities` and `get_chain_
 
 For Curve, preserve factory family, coin order and wrapped/underlying units; documented SDK slippage is a percentage, not bps or a fraction. For Balancer, query the exact amount vector and sender using the right V2/V3 vault, then bound BPT or exit output and inspect permits, hooks and boosted assets. SDK methods can execute if supplied a signer: use reads/query/unsigned construction only here.
 
-VFAT/Sickle planning must resolve strategy contracts, owner and automation authority. Enrollment changes permissions and is not implied by choosing a farm. Old Aerodrome/Velodrome gauges no longer pay emissions after the 2026-10-22 Aero launch; current gauge and fee rights need independent evidence. Keep missing provider coverage as a specific gap and preserve direct alternatives.
+VFAT/Sickle planning must resolve strategy contracts, owner and automation authority. Enrollment changes permissions and is not implied by choosing a farm. VFAT MCP `quote_*`/`prepare_*` output, if the user selected that server, is unsigned calldata to decode and simulate like any builder. Old Aerodrome/Velodrome gauges no longer pay emissions after the 2026-10-22 Aero launch; current gauge and fee rights need independent evidence. Keep missing provider coverage as a specific gap and preserve direct alternatives.
 
 ## Official sources
 

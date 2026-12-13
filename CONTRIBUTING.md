@@ -6,7 +6,7 @@ Help improve a concrete DeFi task: unclear instructions, incorrect protocol mech
 
 ## Work locally
 
-Use Git, Bun 1.3.14 and Node.js 20+ for installed corpus CLIs. From the repository root:
+Use Git, Bun 1.4.5 and Node.js 20+ for installed corpus CLIs. From the repository root:
 
 ```bash
 git fetch origin --tags

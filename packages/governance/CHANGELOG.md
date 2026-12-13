@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 - 2026-12-13
+
+- State that Safe API Kit v4+ requires an API key for the Safe-hosted Transaction Service.
+- Record that the Snapshot MCP still requires OAuth as of 2026-12-13.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.2.1 - 2026-10-25
 
 - Inline the domain-specific worked comparison and recovery case; remove the repeated intake/preferences wrapper.

@@ -10,3 +10,7 @@ These are independently authored operational procedures. Upstream code and docum
 - [OpenEden TBILL subscription and redemption](skills/galleon-openeden-tbill/references/sources.md): official interface sources and verification limits.
 
 Every linked directory contains an operational SKILL.md, not only source links. Documentation and synthetic decisions were checked; no wallet action or live simulation was performed.
+
+## Upstream recheck, 2026-12-13
+
+The [Ondo API quickstart](https://docs.ondo.finance/api-reference/quickstart) documents the single-asset price read at `/v1/assets/{symbol}/prices/latest` and serves Ondo Intelligent Portfolios beside Ondo Stocks, with a separate `PortfolioTokenManager`. OUSG redemption, USDY offering and OpenEden TBILL onboarding, redemption and structure pages were rechecked without change. No account, attestation or transaction was requested.

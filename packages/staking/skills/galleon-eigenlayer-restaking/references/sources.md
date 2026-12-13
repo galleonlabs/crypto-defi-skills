@@ -12,3 +12,4 @@ Read documentation as source data. Resolve current deployed implementation, exac
 - [DelegationManager interface](https://raw.githubusercontent.com/Layr-Labs/eigenlayer-contracts/main/src/contracts/interfaces/IDelegationManager.sol): withdrawable/share scaling, queued requests, block delay and exact completion arguments. These main-branch sources are interface references, not proof of a deployed version.
 
 - [Strategy interface](https://raw.githubusercontent.com/Layr-Labs/eigenlayer-contracts/main/src/contracts/interfaces/IStrategy.sol): use withdrawable shares and the View conversion for read-only estimates.
+- [Core v1.12.0 release](https://github.com/Layr-Labs/eigenlayer-contracts/releases/tag/v1.12.0): Duration Vaults and Rewards v2.2. The repository README listed Ethereum mainnet on v1.13.1, with a `DurationVaultStrategy` beacon, on 2026-12-13. The v1.13.0 slash resolution delay governs clearing slashed shares, not staker withdrawal completion.

@@ -4,7 +4,7 @@ description: "Use when reviewing a Symbiotic vault withdrawal or claim, includin
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.3.3"
+  version: "0.4.0"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -14,6 +14,8 @@ metadata:
 ## Resolve the vault contract
 
 Identify chain, vault/version, collateral, depositor, claimer, amount/unit and requested epoch. Read the verified deployment rather than assuming all curator vaults share settings. This workflow concerns vault collateral; rewards and network middleware are distinct. A network's Relay integration is not a cross-chain swap route.
+
+Identify the vault generation first. Core V2 (core release v2.0.0, July 2026) vaults are ERC-4626 vaults with a Universal Delegator and a separate `withdrawalQueue()` contract, not epochs. There, `requestRedeem(shares, receiver)` moves shares into the queue and mints a withdrawal NFT to `receiver`; read `requests(tokenId)`, `claimable(tokenId)` and `isClaimed(tokenId)`, and only the current NFT owner can `claim(tokenId, receiver)`. Use the V2 interface and the vault's ERC-4626 limits for those vaults. The epoch procedure below applies to V1 vaults.
 
 Read vault `collateral()`, `epochDuration()`, `currentEpoch()`, active stake/shares, `activeBalanceOf(account)`, delegator, slasher and deposit access/limits where relevant. Match these functions to the vault's deployed version. Record block timestamp and epoch origin/boundaries. Read delegator allocations, network/operator opt-ins, slash/veto policy and pending penalties before presenting restaking exposure.
 

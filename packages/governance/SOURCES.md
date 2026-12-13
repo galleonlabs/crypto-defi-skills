@@ -11,3 +11,11 @@ Standalone protocol procedures now bundle their exact read recipes and dated pri
 - [Snapshot proposal](skills/snapshot-proposal/references/reads.md)
 - [Governor proposal](skills/governor-proposal/references/reads.md)
 - [Safe transaction](skills/safe-transaction/references/reads.md)
+
+## Recheck, 2026-12-13
+
+- Snapshot MCP: unauthenticated `initialize` to `https://mcp.snapshot.box` still returned 401 Bearer; the [MCP docs](https://docs.snapshot.box/tools/snapshot-mcp) still list `snapshot-query` and `snapshot-schema` as no-auth. Hub GraphQL answered a public proposals query.
+- Safe: [API key guide](https://docs.safe.global/core-api/how-to-use-api-keys) and the `@safe-global/api-kit@5.0.4` constructor require `apiKey` for the default Safe-hosted service. A keyless REST read at `api.safe.global/tx-service/eth/api/v1/safes/<address>/` returned 200; the legacy `safe-transaction-mainnet.safe.global` host returned 308 to it.
+- OpenZeppelin Contracts 5.x docs remain current (latest stable v5.7.0; v5.8.0-rc.0 published 2026-12-07). Cactus docs at docs.tally.xyz still document the `Api-Key` GraphQL header.
+
+No account, alias, signing or transaction was exercised.

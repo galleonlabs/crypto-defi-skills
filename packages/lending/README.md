@@ -15,7 +15,7 @@ Inspect collateral, debt and exit liquidity across Aave V3/V4, Morpho, Compound 
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position
 ```
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own. For a complete native Hermes desk, use [Boomkin](https://github.com/galleonlabs/boomkin).
+Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
 
 ## Try a first task
 
@@ -27,7 +27,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-lending
-npx --package galleon-defi-lending-skills@0.4.6 defi-lending-skills catalog
+npx --package galleon-defi-lending-skills@0.4.7 defi-lending-skills catalog
 ```
 
 Start with [the workflow](skills/galleon-defi-lending/SKILL.md), then load its provider references when needed. Installation adds guidance; it does not connect accounts or enable transaction signing. No other Galleon pack is required.
@@ -36,7 +36,7 @@ Start with [the workflow](skills/galleon-defi-lending/SKILL.md), then load its p
 
 `defi-lending-skills` provides `catalog --json`, `show galleon-defi-lending`, `validate [path] --json`, and `--version`. It reads the packaged corpus and performs no network or wallet operations. The ESM export supplies `SKILL_CATALOG` and the skill document is available through `galleon-defi-lending-skills/skills/galleon-defi-lending`.
 
-[Boomkin](https://github.com/galleonlabs/boomkin) provides Hermes onboarding and optional pack selection. [Sources](SOURCES.md) record provider provenance and verification limits.
+[Sources](SOURCES.md) record provider provenance and verification limits.
 
 ## Contribute
 

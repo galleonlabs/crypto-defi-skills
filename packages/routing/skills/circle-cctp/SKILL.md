@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.5.2"
+  version: "0.6.0"
 ---
 
 # Circle CCTP
@@ -14,7 +14,7 @@ Produce a burn-to-mint ledger for one Circle CCTP transfer. This workflow covers
 
 ## Establish version and message identity
 
-Collect source hash, source/destination chains and domains, USDC contracts, raw amount, depositor and encoded mint recipient. Domain IDs are CCTP identifiers, not EVM chain IDs. Resolve CCTP version, supported domains, contract addresses and finality from current Circle sources. Never combine a V1 burn with a V2 receive path.
+Collect source hash, source/destination chains and domains, USDC contracts, raw amount, depositor and encoded mint recipient. Domain IDs are CCTP identifiers, not EVM chain IDs. Resolve CCTP version, supported domains, contract addresses and finality from current Circle sources. Never combine a V1 burn with a V2 receive path. CCTP V1 (Legacy) `depositForBurn` has been disabled on every chain except Noble since 2026-12-01; plan new transfers on V2 and treat a V1 burn as an existing message to reconcile.
 
 For planning, inspect burn allowance, max fee, requested finality, destination caller restriction and recipient encoding. Fast-transfer fees, forwarding-service fees and destination gas are separate costs. Return unsigned terms; do not burn, sign an authorization or enable forwarding to test readiness.
 
@@ -36,4 +36,4 @@ Synthetic source burns 1,000 USDC and finality is sufficient; attestation exists
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
+Primary documentation and source reviewed 2026-12-13; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.

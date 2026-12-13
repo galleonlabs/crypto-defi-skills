@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 - 2026-12-13
+
+- Branch Symbiotic withdrawals on vault generation: Core V2 vaults use a withdrawal-queue NFT, and epochs apply only to V1.
+- Flag EigenLayer `DurationVaultStrategy` lock and maturity before estimating LST exits.
+- Remove links to the retired Boomkin project, and build with Bun 1.4.5 and TypeScript 7.
+
 ## 0.3.3 - 2026-11-17
 
 - Drop the Lido withdrawals compatibility claim about offline examples the skill does not ship.

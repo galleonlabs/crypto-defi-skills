@@ -15,7 +15,7 @@ The bundled helper is a small deterministic evidence utility, not a provider ada
 
 ## Hermes and portable skills
 
-Use native [Hermes skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) and on-demand reference loading. The selected Security pack contains this diligence skill and a separate transaction-review skill. Each skill remains self-contained when installed alone. Optional tools and helpers do not require every other Galleon pack or a custom harness runtime.
+Use native [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills) and on-demand reference loading. The selected Security pack contains this diligence skill and a separate transaction-review skill. Each skill remains self-contained when installed alone. Optional tools and helpers do not require every other Galleon pack or a custom harness runtime.
 
 ## Research credit
 

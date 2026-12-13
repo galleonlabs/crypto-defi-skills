@@ -9,4 +9,11 @@ Reviewed 2026-10-08. These procedures are original Galleon guidance based on mai
 - [Resolution](https://docs.polymarket.com/concepts/resolution): UMA proposals and disputes versus Chainlink TWAP markets.
 - [Onchain position data](https://docs.polymarket.com/resources/onchain-position-data): canonical ledger balances, version-specific events and payouts.
 
+## Recheck, 2026-12-13
+
+- [Unified SDK migration](https://docs.polymarket.com/migrate/clob-sdk-to-unified-sdk): `@polymarket/client` and `polymarket-client` replace the legacy CLOB, relayer and builder-signing clients. npm and PyPI listed 0.23.0 for both.
+- [Market feed sequencing](https://docs.polymarket.com/nex/market-feed-sequencing) and [predictions changelog](https://docs.polymarket.com/changelog/predictions): market-channel `hash` deprecated for `epoch`/`seq`, empty from 2026-12-29.
+- An unauthenticated public `GET /book` for a live Protocol V2 outcome returned `market`, `asset_id`, string epoch-millisecond `timestamp`, `hash`, `bids`, `asks`, `min_order_size`, `tick_size`, `neg_risk`, `last_trade_price` and `version`, matching the helper's accepted fields. Gamma returned `version: "v2"` with `positionIds`.
+- The CLI's latest tag remains v0.1.5 (2026-03-10); CLOB V2 commits landed on its main branch on 2026-05-26.
+
 Documentation and offline tests were reviewed. Live trading, account eligibility, wallet access and redemptions were not tested. Discover current contracts and market parameters at use time.

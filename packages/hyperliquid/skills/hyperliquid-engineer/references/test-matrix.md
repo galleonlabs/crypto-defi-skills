@@ -3,7 +3,8 @@
 ## Identity and numbers
 
 - mainnet and testnet metadata with different asset IDs
-- default perps, spot, and multiple HIP-3 DEXs
+- default perps, spot, outcomes, and multiple HIP-3 DEXs
+- HIP-3 price precision uses perp limits despite asset IDs above the spot range
 - UI name remapping and reverse-map failure
 - every supported size precision, price boundary, integer price, negative zero, trailing zeros, and scientific notation rejection
 - size rounded down below minimum notional

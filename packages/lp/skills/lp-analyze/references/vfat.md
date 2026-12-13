@@ -4,13 +4,13 @@ Use [VFAT Yield](https://vfat.io/yield) to discover candidates and compare displ
 
 ## Make the comparison reproducible
 
-Capture the view, filters, sort order, chain, protocol, pool and gauge identities, observation time and units. Inspect the row details and official pool links. Never match by ticker alone. VFAT's live page exposes multiple protocols; the yield guide's original two-protocol launch description is historical, not current coverage.
+Capture the view, filters, sort order, chain, protocol, pool and gauge identities, observation time and units. Inspect the row details and official pool links. Never match by ticker alone. VFAT's live page exposes multiple protocols; the yield guide points to [vfat.io/protocols](https://vfat.io/protocols) for current coverage.
 
 Distinguish total pool TVL, farm/staked TVL, rewarded TVL and active TVL. They describe different capital populations. A concentrated position's range and reward eligibility may differ from the displayed averages. Do not use Avg APR and Avg Range as an executable estimate for the user's proposed range. Missing tooltip definitions, windows or denominators remain explicit data gaps.
 
 ## Decompose the yield
 
-The [APR guide](https://docs.vfat.io/aprs/) describes fee APR using the previous seven days of fees against current pool capital, while reward APR derives from emissions. Treat the former as a trailing estimate and the latter as a changing incentive projection. Verify the current epoch, remaining budget, token valuation, reward eligibility and the user's denominator; neither includes a guarantee of net return.
+The [APR guide](https://docs.vfat.io/aprs/) describes fee APR as generally the previous seven days of fees over eligible liquidity (some pools use 24 hours; Uniswap v4 pools use a fee replay), while reward APR annualizes current emissions. For concentrated pools the displayed APR is an in-range rate for an average or selected range, not a whole-pool return, and is zero while out of range. Treat the former as a trailing estimate and the latter as a changing incentive projection. Verify the current epoch, remaining budget, token valuation, reward eligibility and the user's denominator; neither includes a guarantee of net return.
 
 For Aerodrome/Slipstream, establish whether the exact staked position receives fees, emissions or both. Subtract route-specific VFAT fees, swaps, gas and maintenance costs once, and compare against HOLD. Higher displayed reward APR cannot repair weak token, custody, dilution or exit evidence.
 

@@ -5,18 +5,18 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.5.2"
+  version: "0.6.0"
 ---
 
 # Across bridge
 
-Return an exact Across route plan or a transfer settlement ledger. Current API access requires a Bearer API key from the Across dashboard. The legacy `integratorId` is not sent. Installing a skill supplies neither a key nor permission to transfer.
+Return an exact Across route plan or a transfer settlement ledger. Current API access requires a Bearer API key. Keys are not self-serve: the user requests one through the form in the Across docs and the Across team reviews it. The legacy `integratorId` is not sent. Installing a skill supplies neither a key nor permission to transfer.
 
 ## Quote the requested amount semantics
 
 Collect origin and destination chain ids, token addresses, decimals, depositor, recipient, amount and objective. Current quotes are `POST /v1/quotes` on `https://api.across.to`, as described in [reads](references/reads.md). The Swap API (`/swap/*`), suggested-fees and deposit-status routes are deprecated. Discover supported chains and tokens with `GET /v1/capabilities` rather than assuming old routes remain active.
 
-For `amountType` `exact_input`, `origin.amount` is the input-token budget in base units. For `min_output` or `exact_output`, `destination.amount` is the output amount; compare the returned required input with the user's budget. Preserve `orderId`, `expiresAt`, `destination.amount`, `destination.minAmount`, `maxFee`, `nextActions` and refund fields. `maxFee.bps` is basis points of total value loss, not a fraction: `100` is 1%. Do not send legacy `slippage` (`0.005` or `auto`) or append an app fee the user did not set.
+For `amountType` `exact_input`, `origin.amount` is the input-token budget in base units. For `min_output` or `exact_output`, `destination.amount` is the output amount; compare the returned required input with the user's budget. Preserve `orderId`, `expiresAt`, `destination.amount`, `destination.minAmount`, `maxFee`, `nextActions` and refund fields. `maxFee.bps` is basis points of total value loss, not a fraction: `100` is 1%. Set `maxFee` from the user's cost limit; an omitted `bps` falls back to the integrator setting or the 5000 bps (50%) deployment default. Do not send legacy `slippage` (`0.005` or `auto`) or `slippageBps`, or append an app fee the user did not set.
 
 ## Inspect source and destination effects
 
@@ -36,4 +36,4 @@ Synthetic `min_output` request asks for 1,000 USDC on Base; returned source requ
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-11-11; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
+Primary documentation and source reviewed 2026-12-13; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.

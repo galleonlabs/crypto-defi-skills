@@ -4,7 +4,7 @@ description: "Use when reviewing sUSDS or Spark Savings Vaults V2 shares, idle l
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.4"
+  version: "0.4.5"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -13,7 +13,7 @@ metadata:
 
 ## Identify savings implementation
 
-Resolve chain, vault/token, underlying, owner and requested assets or shares. Mainnet sUSDS, Spark V2 spUSDC/spUSDT vaults, cross-chain receipt tokens and SparkLend spTokens are different. Match the exact official deployment and ABI; a similar symbol does not establish ERC-4626 redemption support on that chain.
+Resolve chain, vault/token, underlying, owner and requested assets or shares. Mainnet sUSDS, Spark V2 spUSDC/spUSDT vaults, cross-chain receipt tokens and SparkLend spTokens are different. Match the exact official deployment and ABI; a similar symbol does not establish ERC-4626 redemption support on that chain. Spark documents Savings on Optimism and Unichain, and spUSDC on Avalanche, as deprecated and withdrawal-only; follow the current deprecation guide for those routes instead of a deposit or direct-redeem recipe.
 
 Read `asset()`, decimals, `balanceOf(owner)`, `totalAssets()`, `totalSupply()`, `convertToAssets(shares)`, owner exit limits and actual underlying liquidity. For Spark V2 also inspect the rate accumulator (`vsr` and current share-value state) and role/configuration that permits liquidity deployment. Accounting growth can continue while assets are deployed outside the vault; it does not prove available cash.
 

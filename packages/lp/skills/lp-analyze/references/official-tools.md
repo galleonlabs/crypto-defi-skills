@@ -10,7 +10,7 @@ Uniswap's `liquidity-planner` can produce an interface handoff; it does not exec
 
 Curve pools require factory family, ordered coins and wrapped-versus-underlying units. Balancer analysis must distinguish V2, V3, CoW AMM and boosted assets instead of applying concentrated-range math to each. Verify fee rights, custody, hook dependencies and the actual exit claim before comparing yield.
 
-VFAT's populated public farm table proves only a dated UI observation. Separate rewarded from active TVL, fees from incentives, and owner from Sickle custody; use the accompanying VFAT reference. Never turn a farm comparison into automation enrollment. From 2026-10-22 00:00 UTC the former Aerodrome/Velodrome gauges pay no emissions; pools remain live for fees, and positions do not migrate automatically. Resolve any new Aero gauge from [official Aero sources](https://aero.xyz/aero-upgrade/) before including rewards.
+VFAT's populated public farm table, or its optional keyless MCP yield and pool reads, proves only a dated indexed observation. Separate rewarded from active TVL, fees from incentives, and owner from Sickle custody; use the accompanying VFAT reference. Never turn a farm comparison into automation enrollment. From 2026-10-22 00:00 UTC the former Aerodrome/Velodrome gauges pay no emissions; pools remain live for fees, and positions do not migrate automatically. Resolve any new Aero gauge from [official Aero sources](https://aero.xyz/aero-upgrade/) before including rewards.
 
 Report provider, observation block/time, coverage, rate basis, provider/protocol fees and custody uncertainty. A provider outage can change a read source; it does not justify fabricated zero values or a new transaction route.
 

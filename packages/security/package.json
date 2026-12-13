@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-security-skills",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Token due diligence, transaction review, permissions and simulation evidence.",
   "type": "module",
   "license": "MIT",
@@ -47,7 +47,7 @@
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "bun@1.3.14",
+  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },

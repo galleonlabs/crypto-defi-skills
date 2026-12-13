@@ -11,22 +11,22 @@ Provider access is optional. Reuse a suitable tool already configured by the use
 | Aerodrome pools or positions | Sugar CLI/SDK | Bounded read with clean diagnostics |
 | Indexed LP analytics or supported plans | Revert MCP | Tools list, capabilities, chain freshness and one read |
 | Curve/Balancer liquidity | Official SDK and existing RPC | Exact generation, pool and amount units |
-| Public farm screening | VFAT website | Dated filtered view, without wallet connection |
+| Public farm screening or VFAT positions | VFAT website or VFAT MCP | Dated filtered view or service status and one read, without wallet connection |
 
 If the user chooses upstream Uniswap skills, select only the needed one through the harness or `npx skills add Uniswap/uniswap-ai --skill liquidity-planner`. Installing it does not supply a wallet or execution service. Hosted LP construction uses `https://liquidity.api.uniswap.org` with `UNISWAP_API_KEY` as a backend `x-api-key` header. An absent key blocks that API, not RPC reads or an interface handoff. Keep keys out of URLs, bundles and evidence; check account terms, quotas and fees.
 
 For user-selected Sugar access, the reviewed invocation is:
 
 ```sh
-uvx --from git+https://github.com/velodrome-finance/sugar-sdk.git@v0.4.1 sugar pools --help
-uvx --from git+https://github.com/velodrome-finance/sugar-sdk.git@v0.4.1 sugar pools --chain=8453 --limit=3
+uvx --from git+https://github.com/velodrome-finance/sugar-sdk.git@v0.4.2 sugar pools --help
+uvx --from git+https://github.com/velodrome-finance/sugar-sdk.git@v0.4.2 sugar pools --chain=8453 --limit=3
 ```
 
-Configure `SUGAR_RPC_URI_8453` privately when needed. A prior default-RPC smoke returned one pool and exit zero alongside path-chunk RPC errors: partial output fails complete discovery. Keep stdout and stderr and rerun with a suitable RPC. No signer is needed for help or pool reads.
+Configure `SUGAR_RPC_URI_8453` privately when needed. v0.4.2 is the latest tag and predates the Aero launch, so treat it as a legacy Aerodrome/Velodrome reader. On 2026-12-13 both commands ran cleanly on the default RPC, while a v0.4.1 run printed path-chunk RPC errors (including HTTP 429) on stdout ahead of the JSON and still exited zero: partial output fails complete discovery. Keep stdout and stderr and rerun with a suitable RPC. No signer is needed for help or pool reads.
 
-If Revert is selected, register its URL using the harness's supported remote-MCP settings. Discover tools and read `get_protocol_capabilities` and `get_chain_status` before a relevant query. Reviewed public discovery was keyless (server 1.7.0, served skill 1.9); recheck current access rather than inventing credentials. Provider-side confirmation, unsigned planning and wallet submission are separate capabilities. Never enable every tool as read-only: `confirm_transaction` updates provider accounting.
+If Revert is selected, register its URL using the harness's supported remote-MCP settings. Discover tools and read `get_protocol_capabilities` and `get_chain_status` before a relevant query. Public discovery was keyless when rechecked on 2026-12-13 (server 1.10.0, served skill 1.13); recheck current access rather than inventing credentials. Provider-side confirmation, unsigned planning and wallet submission are separate capabilities. Never enable every tool as read-only: `confirm_transaction` updates provider accounting.
 
-VFAT public screening requires no wallet. No supported public VFAT MCP/API contract or wrapper-SDK distribution was verified. Record each connection as documented, discovered, read-tested or unavailable, with costs, supported custody and fallback; installing another stack is not required to complete supported reads.
+VFAT public screening requires no wallet. If VFAT is selected, its documented MCP at `https://mcp.vfat.io/mcp` was keyless on 2026-12-13 (server 0.2.0); read `get_vfat_service_status` and one bounded read first. Its `quote_*` and `prepare_*` tools return unsigned calldata, not wallet authority. No wrapper-SDK distribution was verified. Record each connection as documented, discovered, read-tested or unavailable, with costs, supported custody and fallback; installing another stack is not required to complete supported reads.
 
 ## Official sources
 

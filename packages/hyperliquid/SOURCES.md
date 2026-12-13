@@ -6,13 +6,13 @@ This corpus reorganizes public Galleon Labs operating knowledge around portable 
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [agentskill.sh](https://agentskill.sh/)
-- [Cursor Agent Skills](https://cursor.com/docs/skills)
+- [Cursor Agent Skills](https://docs.grok.com/build/agents-window/skills); the former `cursor.com/docs/skills` URL redirects there.
 - [Vercel Labs Agent Skills](https://github.com/vercel-labs/agent-skills), MIT. The discovery publisher follows its public release pattern.
 
 ## Hyperliquid
 
 - [Hyperliquid documentation](https://hyperliquid.gitbook.io/hyperliquid-docs), checked 2026-09-04. Current API, account abstraction, portfolio margin, funding, margin, liquidation, order, and WebSocket behavior.
-- [Hyperliquid Python SDK](https://github.com/hyperliquid-dex/hyperliquid-python-sdk/tree/2fdb18f9517675ea03695a0962bd19eece9c83f0) 0.24.0, MIT. Used to verify request construction and signing boundaries.
+- [Hyperliquid Python SDK](https://github.com/hyperliquid-dex/hyperliquid-python-sdk/tree/4e436273ab1bec32ca9cd78918f203daaf4fc0a5) 0.24.1, MIT, checked 2026-12-13. Used to verify request construction and signing boundaries. 0.24.1 changes only the slippage helper, which now applies perp price precision to HIP-3 asset IDs.
 - [HyperGrok Trading Desk](https://github.com/galleonlabs/hypergrok-trading-desk/tree/c256af8d45fa6acf02e42268440391c7df448030) 1.4.2, MIT. Source for stressed-stop sizing, ticketing, client order IDs, unknown-result recovery, partial-fill protection, monitoring, and review controls.
 - [DeFi Native](https://github.com/emlai/defi-native-skill), MIT. Used for funding, balance-sheet, liquidation, and market-structure decomposition.
 
@@ -50,3 +50,9 @@ The independently authored wallet-audit helper uses the [official Info endpoint]
 ## Content maintenance, 2026-10-25
 
 Remove repeated sibling-role handoff manuals, replace cloned full-stack tool guides with focused role references, and bundle the maintained standalone validator. Existing dated discovery and release receipts remain historical evidence; no live provider/account access or financial outcome is inferred from this cleanup.
+
+## Upstream recheck, 2026-12-13
+
+Rechecked the [official documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/llms.txt), [Python SDK 0.24.1](https://github.com/hyperliquid-dex/hyperliquid-python-sdk/releases/tag/0.24.1) and public Info reads. A fresh isolated SDK 0.24.1 installation called `Info(..., skip_ws=True).meta()` on mainnet and observed 235 universe entries, including ETH. The bundled market snapshot and a zero-address wallet-audit capture also succeeded. No account, signer or order was used.
+
+Added from current documentation: outcome asset IDs from `outcomeMeta` ([asset IDs](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids)), the separate `trailingStop` action with no client order ID or limit price ([exchange endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint)), agent-signable non-trading actions such as `agentSendAsset`, `cDeposit2` and `agentSetAbstraction`, and the 60-second idle WebSocket close ([timeouts and heartbeats](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/timeouts-and-heartbeats)). Account-mode values and the 50,000 daily user-action limit, the nonce window and 100-nonce set, HIP-3 and spot asset-ID formulas, Info pagination and fill limits, 20-level `l2Book`, and builder-fee units were unchanged.
