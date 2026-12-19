@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-prediction-skills",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Research prediction market order books and reconcile resolution without signing or trading.",
   "type": "module",
   "license": "MIT",

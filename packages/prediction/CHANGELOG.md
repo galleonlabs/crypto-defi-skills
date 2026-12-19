@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 - 2026-12-20
+
+- Run the order-book summary when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing and exited 0 before.
+
 ## 0.1.4 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 - 2026-12-20
+
+- Run the LI.FI settlement helper when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing before.
+
 ## 0.6.1 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

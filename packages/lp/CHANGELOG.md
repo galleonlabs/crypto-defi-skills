@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 - 2026-12-20
+
+- Run the Uniswap v3 tick helper when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing before.
+
 ## 0.8.1 - 2026-12-13
 
 - Drop the unused `yaml` dev dependency.
