@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -60,7 +61,12 @@ export function summarizeBook(book, { assetId, shares, nowMs, maxAgeMs }) {
   };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Installers symlink skill folders, so compare real paths.
+function isMain() {
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); }
+  catch { return false; }
+}
+if (isMain()) {
   try {
     const args = process.argv.slice(2), options = new Map();
     for (let i = 0; i < args.length; i += 2) {

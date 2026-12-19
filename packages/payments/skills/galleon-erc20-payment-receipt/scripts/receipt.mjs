@@ -1,5 +1,6 @@
+import { realpathSync } from "node:fs";
 import { open } from "node:fs/promises";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const transferTopic = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 const addressPattern = /^0x[0-9a-f]{40}$/i;
@@ -80,7 +81,12 @@ export function reconcile(input) {
   return state("transfer-event-matched", evidence);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Installers symlink skill folders, so compare real paths.
+function isMain() {
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); }
+  catch { return false; }
+}
+if (isMain()) {
   let file;
   try {
     if (process.argv.length !== 3) throw new Error("Supply one receipt evidence JSON file");

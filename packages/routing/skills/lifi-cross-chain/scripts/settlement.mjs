@@ -1,5 +1,8 @@
 // Copyright (c) Galleon Labs. MIT License.
 // Offline comparison of supplied observations; does not verify on-chain settlement.
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 export function settlement(input) {
   const { status, substatus, expectedChain, receivedChain, expectedToken, receivedToken, minimumRaw, receivedRaw } = input;
   if (typeof status !== 'string') throw new Error('status is required');
@@ -17,7 +20,12 @@ export function settlement(input) {
   result.state = result.minimumMet ? 'reported-delivery-awaiting-chain-proof' : 'below-minimum';
   return result;
 }
-if (import.meta.url === new URL(process.argv[1], 'file:').href) {
+// Installers symlink skill folders, so compare real paths.
+function isMain() {
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); }
+  catch { return false; }
+}
+if (isMain()) {
   if (process.argv[2] === '--help') { console.log('Usage: node scripts/settlement.mjs JSON\nJSON: status, substatus; COMPLETED also needs expectedChain, receivedChain, expectedToken, receivedToken, minimumRaw, receivedRaw. Offline EVM observations only.'); process.exit(0); }
   try { console.log(JSON.stringify(settlement(JSON.parse(process.argv[2])), null, 2)); }
   catch (error) { console.error(error instanceof SyntaxError ? 'Invalid JSON input; use --help for the expected fields' : error.message); process.exitCode = 1; }
