@@ -1,20 +1,5 @@
-# Graphic sources
+# Aave health factor example
 
-`build_graphics.py` writes the README's SVG graphics:
+The two SVGs are the editable sources for the README. They illustrate [the lending skill’s calculation](../../../packages/lending/skills/galleon-aave-position/SKILL.md) using a starting health factor of 1.84. With fixed debt and a constant weighted liquidation threshold, multiply 1.84 by the fraction of the original collateral price remaining. The line runs from 1.84 to 0.92. The marker at a 20% drop is 1.472, displayed as 1.47. No wallet is involved.
 
-| File | What it shows |
-| --- | --- |
-| `skills-hero.svg`, `skills-hero-mobile.svg` | the banner, with an illustrative agent run of `galleon-aave-position` |
-| `pack-map.svg`, `pack-map-mobile.svg` | every pack with its skill count and coverage |
-| `lifecycle.svg`, `lifecycle-mobile.svg` | read, decide, plan, you sign, verify |
-
-The README serves the mobile versions to screens up to 600px wide. Animation is plain CSS inside each SVG and stops under `prefers-reduced-motion`. Pack and skill counts are read from `packages/*/skills` at build time, and the build fails if `PACKS` does not name every pack. Text is set in subsets of Inter and JetBrains Mono (SIL Open Font License) embedded as WOFF2, so it renders the same everywhere.
-
-Rebuild after adding, removing or renaming a pack or skill. Download the static TTFs named in `FONT_FILES` into one directory, then run from the repository root:
-
-```bash
-python3 -m venv /tmp/cds-fonts && /tmp/cds-fonts/bin/pip install fonttools brotli
-/tmp/cds-fonts/bin/python docs/assets/src/build_graphics.py --fonts <font-directory>
-```
-
-The hero's figures are illustrative, not a real position. Keep the stages in `STAGES` consistent with the README's description of research, unsigned planning, wallet execution and settlement.
+Update both sizes and the README description together. Check at 390 and 1440 px in light and dark mode. Pack names and counts belong in the linked release table.
