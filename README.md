@@ -1,12 +1,3 @@
-<p align="center">
-  <a href="#start-with-one-skill">
-    <picture>
-      <source media="(max-width: 600px)" srcset="docs/assets/skills-hero-mobile.svg">
-      <img src="docs/assets/skills-hero.svg" width="1200" alt="Crypto DeFi Skills from Galleon Labs. 17 independent packs, 83 active skills: give your agent a concrete DeFi job. An illustrative agent run of galleon-aave-position reads reserves, oracle prices and debt, decides with a health factor and a 20% price-fall scenario, plans an unsigned repay, waits for you to sign, then verifies that the receipt and a state reread agree.">
-    </picture>
-  </a>
-</p>
-
 # Crypto DeFi Skills
 
 [![CI](https://github.com/galleonlabs/crypto-defi-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/galleonlabs/crypto-defi-skills/actions/workflows/ci.yml)
@@ -52,6 +43,13 @@ Replace the placeholders with your actual task inputs, then ask your agent:
 
 > Use galleon-aave-position to inspect [Ethereum wallet address]. Show the current health factor and a scenario with a 20% collateral-price fall and 30 days of debt interest. Keep the plan unsigned.
 
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/aave-health-mobile.svg">
+  <img src="docs/assets/aave-health.svg" width="800" alt="Aave example with fixed debt and a constant liquidation threshold. A 20% fall in collateral prices takes the health factor from 1.84 to 1.47.">
+</picture>
+
+In this example, only the collateral price changes. With debt and the liquidation threshold held fixed, 1.84 × 0.80 gives a health factor of 1.47 after rounding. The full prompt also asks the agent to account for interest.
+
 > Use lifi-cross-chain to reconcile [source transaction hash] from Base to Arbitrum. Check [recipient address], the destination token and the amount actually received.
 
 > Use galleon-prediction-market-research to examine [Polymarket market URL]. Explain the exact resolution rules, outcome identities and available order-book depth. Keep this research-only.
@@ -59,13 +57,6 @@ Replace the placeholders with your actual task inputs, then ask your agent:
 For more examples, open a pack's README from the directory below and use its first prompt. Provider credentials stay in your agent's private environment or secret settings.
 
 ## Independent packs
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/pack-map-mobile.svg">
-    <img src="docs/assets/pack-map.svg" width="800" alt="17 independent packs and 83 active skills: Lending, LP, Routing, Hyperliquid, Derivatives, Yield, Staking, Data, Payments, Governance, Security, Tokenized Assets, Prediction, Portfolio, Strategy, Agent and Infra, each with its skill count and the protocols it covers.">
-  </picture>
-</p>
 
 Install only the packs you need. Each has its own npm version, CLI, plugin manifests and self-contained skill resources; no pack requires another Galleon pack at runtime.
 
@@ -111,13 +102,6 @@ Claude Code can install packs through `/plugin marketplace add galleonlabs/crypt
 See [the getting-started guide](docs/GETTING-STARTED.md#installation-options) for pack selection, plugins, pinned versions and first-use checks. Installation adds procedures; it does not authenticate a provider or grant wallet authority.
 
 ## What the skills give you
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="docs/assets/lifecycle-mobile.svg">
-    <img src="docs/assets/lifecycle.svg" width="800" alt="Every skill, the same discipline. 1 read: live reads with sources, units and timestamps. 2 decide: calculations and decision branches, failures named. 3 plan: official builders prepare an unsigned payload. 4 you sign: only you or your wallet policy authorize. 5 verify: receipt and state reread agree before done. Package CLIs never sign or submit; a skill is a procedure, not permission.">
-  </picture>
-</p>
 
 - **A usable procedure.** Concrete reads, amount units, calculations, decision branches and worked examples for the task.
 - **Official tools in context.** Maintained SDK, API, CLI and MCP recipes with access, cost and deployment limits. Broad primitive workflows complement the named protocol procedures.
