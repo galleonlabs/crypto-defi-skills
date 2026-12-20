@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.7 - 2026-12-20
+
+- Vault exits: name the vaults whose `maxWithdraw` and `maxRedeem` cannot be trusted, and simulate those exits instead.
+- Ethena: the sUSDe cooldown can be set to zero, when an exit is a direct redeem. Read the live setting first.
+- Spark: Savings has closed on some networks, Avalanche has its own exit, and withdrawal intents have a minimum amount.
+- Yearn: previews do not include loss on withdrawal, and the Kong API refuses schema introspection.
+
 ## 0.4.6 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

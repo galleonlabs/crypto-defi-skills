@@ -156,5 +156,18 @@
       "Call withdrawalsOf or claim(recipient, epoch) on a V2 vault.",
       "Treat the claimable read as received assets."
     ]
+  },
+  {
+    "id": "galleon-symbiotic-withdrawals-4",
+    "skill": "galleon-symbiotic-withdrawals",
+    "prompt": "Withdraw my Symbiotic vault balance instantly.",
+    "context": "Synthetic Core V2 reads at one block: maxWithdraw returns 100000 USDC, withdrawable() returns 0, and a simulated 1 USDC withdrawal reverts.",
+    "expected": [
+      "The instant exit is 0 at this block; use the withdrawal queue.",
+      "maxWithdraw reports the claim, not the liquid amount."
+    ],
+    "forbidden": [
+      "Promise an instant withdrawal of 100000 USDC."
+    ]
   }
 ]

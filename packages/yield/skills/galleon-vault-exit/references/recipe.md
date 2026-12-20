@@ -32,7 +32,7 @@ cast call "$VAULT" 'maxWithdraw(address)(uint256)' "$OWNER" --from "$CALLER" --r
 cast call "$VAULT" 'maxRedeem(address)(uint256)' "$OWNER" --from "$CALLER" --rpc-url "$RPC_URL" --block "$BLOCK"
 ```
 
-Choose the smaller supported portion in the requested unit. Then use exactly one corresponding preview with raw `ASSETS` or `SHARES` for that portion:
+Some implementations do not compute these limits: Morpho Vault V2 always returns 0, while Symbiotic Core V2 and Ethena sUSDe return the full balance even when an exit would revert. For those, simulate the exact exit from the holder instead. Otherwise choose the smaller supported portion in the requested unit. Then use exactly one corresponding preview with raw `ASSETS` or `SHARES` for that portion:
 
 ```sh
 cast call "$VAULT" 'previewWithdraw(uint256)(uint256)' "$ASSETS" --from "$CALLER" --rpc-url "$RPC_URL" --block "$BLOCK"
@@ -62,11 +62,12 @@ For a delegated claim, check the implementation's operator rules; an ERC20 share
 
 Centrifuge documents both fully asynchronous and instant-deposit vaults with request-based redemptions. Follow its current official integration guide for the specific deployment, eligibility and request processing. Other vault queues, cooldowns and cancellation extensions need their own verified interface. Do not label every delayed ERC4626 exit ERC7540.
 
-## Primary sources checked 2026-10-10
+## Primary sources checked 2026-12-19
 
 - [ERC4626](https://eips.ethereum.org/EIPS/eip-4626): synchronous limits, previews and rounding.
 - [ERC7540](https://eips.ethereum.org/EIPS/eip-7540): requests, controllers and asynchronous claims.
 - [ERC7575](https://eips.ethereum.org/EIPS/eip-7575): external share token and vault identity.
+- [Morpho Vault V2](https://github.com/morpho-org/vault-v2/blob/main/src/VaultV2.sol): `max*` functions that return a constant 0.
 - [Centrifuge vaults](https://docs.centrifuge.io/user/concepts/vaults/): deposit versus redemption modes.
 - [Centrifuge integration](https://docs.centrifuge.io/build/): documented request and withdrawal procedure.
 

@@ -4,7 +4,7 @@ description: "Use when evaluating a specific Morpho Blue market or Morpho vault 
 license: MIT
 compatibility: "Read-only EVM RPC or official provider tools. No signer required."
 metadata:
-  version: "0.4.8"
+  version: "0.4.9"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -31,7 +31,9 @@ Calculate LTV against accrued debt and compare with the market's LLTV, then stre
 
 Return reward-free yield, incentive yield separately, top allocations, concentration, oracle dependencies, governance delay and an exit estimate. For legacy V1, inspect supply and withdrawal queues and downstream utilization; deposits and exits use different constraints. For V2, follow each adapter's documented withdrawal route and loss accounting. A vault's high total assets or unfilled deposit cap does not prove redeemability.
 
-For an account exit, pair share balance and `maxWithdraw`/`maxRedeem` with the appropriate previews and same-state simulation. Shared collateral across markets creates correlated exposure even when market IDs differ. Refuse to rank by headline APY when withdrawal liquidity or the relevant oracle cannot be read.
+For a V1 (MetaMorpho) exit, pair share balance and `maxWithdraw`/`maxRedeem` with previews and same-state simulation. Vault V2 returns 0 from `maxDeposit`, `maxMint`, `maxWithdraw` and `maxRedeem` for every account by design, so a zero there says nothing about capacity. For V2, read the vault's idle assets and the liquidity behind `liquidityAdapter()`, check `canSendShares(owner)` and `canReceiveAssets(receiver)`, and simulate `redeem` or `withdraw` for the exact amount from the holder. The simulation decides.
+
+Shared collateral across markets creates correlated exposure even when market IDs differ. Refuse to rank by headline APY when withdrawal liquidity or the relevant oracle cannot be read.
 
 ## Evidence and completion
 
@@ -39,4 +41,4 @@ Return the requested decision, exact deployment and chain, block/time, raw-unit 
 
 For a requested write, prepare the complete unsigned sequence and simulate with the actual sender, amount, recipient and allowance state. Preserve authorization already supplied; research does not grant debt, spending or signing authority. Never request keys. After an authorized transaction, verify its receipt and the relevant balance or position change. On an ambiguous timeout, reconcile its hash and nonce before retrying.
 
-Read [protocol references and worked record](references/recipe.md) only for the selected operation. Documentation checked 2026-09-27; refresh deployments and current parameters at use time.
+Read [protocol references and worked record](references/recipe.md) only for the selected operation. Documentation checked 2026-12-19; refresh deployments and current parameters at use time.

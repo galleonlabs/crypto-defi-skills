@@ -1,10 +1,10 @@
 ---
 name: galleon-aave-position
-description: "Use when checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode and isolation constraints, not Aave V4."
+description: "Use when checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode constraints, including isolated categories, not Aave V4."
 license: MIT
 compatibility: "Read-only EVM RPC or official provider tools; Bun is optional for offline examples. No signer required."
 metadata:
-  version: "0.4.8"
+  version: "0.4.9"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -19,8 +19,9 @@ For official MCP use, load [current MCP procedure](references/mcp.md) first. Its
 
 1. Resolve the pool from the official address book, then call the provider's `getPool()` and `getPriceOracle()`. Pin reads to one block and record its timestamp. Do not reuse another chain's deployment or assume USD base units.
 2. Read `getUserAccountData(account)` and `getUserEMode(account)`. Account data includes collateral/debt in the oracle base currency, weighted liquidation threshold/LTV in basis points, and health factor in 1e18 units. Read the oracle base unit and asset prices before converting values.
-3. Enumerate supplied and borrowed reserves using the deployment's documented data provider/SDK. For each, collect token decimals, aToken and variable-debt balances, collateral enablement, applicable eMode threshold, current variable rate, caps, available underlying, freeze/pause flags, isolation debt ceiling and borrowable-in-isolation status. An aggregate health factor cannot establish that a particular new borrow is permitted.
-4. Reconcile your per-reserve weighted collateral and debt with `getUserAccountData`. Stop sizing if the discrepancy cannot be explained by accrual, rounding, eMode or different blocks. Do not infer available liquidity from supply caps.
+3. Enumerate supplied and borrowed reserves using the deployment's documented data provider/SDK. For each, collect token decimals, aToken and variable-debt balances, collateral enablement, applicable eMode threshold, current variable rate, caps, available underlying and freeze/pause flags. An aggregate health factor cannot establish that a particular new borrow is permitted.
+4. Read `POOL_REVISION()`. At 11 or later (Aave V3.7, which covers most markets, including Ethereum, Arbitrum and Base), read `getIsEModeCategoryIsolated(uint8)` for the account's eMode category. In an isolated category, collateral outside it counts as LTV 0 for new borrows but still counts toward the liquidation threshold. V3.7 removed isolation mode, debt ceilings and siloed borrowing; the data provider still answers 0 or false for them, which is not a passed check. Only older pools use them: on 2026-12-19 those were Metis, Soneium and ZKsync at revision 10, and Horizon at 7.
+5. Reconcile your per-reserve weighted collateral and debt with `getUserAccountData`. Stop sizing if the discrepancy cannot be explained by accrual, rounding, eMode or different blocks. Do not infer available liquidity from supply caps.
 
 ## Decide
 
@@ -36,4 +37,4 @@ Return the requested decision, exact deployment and chain, block/time, raw-unit 
 
 For a requested write, prepare the complete unsigned sequence and simulate with the actual sender, amount, recipient and allowance state. Preserve authorization already supplied; research does not grant debt, spending or signing authority. Never request keys. After an authorized transaction, verify its receipt and the relevant balance or position change. On an ambiguous timeout, reconcile its hash and nonce before retrying.
 
-Read [protocol references and worked record](references/recipe.md) only for the selected operation. Documentation checked 2026-10-08; refresh deployments and current parameters at use time.
+Read [protocol references and worked record](references/recipe.md) only for the selected operation. Documentation checked 2026-12-19; refresh deployments and current parameters at use time.

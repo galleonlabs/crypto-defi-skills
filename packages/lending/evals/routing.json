@@ -102,12 +102,12 @@
     "reason": "Repay receipt and sequential collateral risk must be resolved before withdrawal."
   },
   {
-    "prompt": "Check Aave V3 isolation debt ceiling before preparing my borrow.",
+    "prompt": "Check whether my Aave V3 eMode category is isolated before preparing my borrow.",
     "expected": "galleon-aave-position",
     "mustNotInvoke": [
       "galleon-compound-borrow"
     ],
-    "reason": "Isolation mode is an Aave reserve constraint, not Comet minimum borrowing."
+    "reason": "Isolated eMode categories are an Aave V3.7 constraint, not Comet minimum borrowing."
   },
   {
     "prompt": "These two Morpho markets share tickers but use different oracles; identify their risks and market IDs.",

@@ -4,7 +4,7 @@ description: "Use when inspecting a Kamino Borrow obligation on Solana, its mark
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.8"
+  version: "0.4.9"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -13,7 +13,7 @@ metadata:
 
 ## Identify the obligation
 
-Resolve Solana cluster, wallet public key, lending program, market, obligation, deposit mints, debt mints and intended amount. A ticker is insufficient. Kamino Borrow, Earn vaults, fixed-term lending and Multiply have different contracts and risk. Keep this workflow scoped to the discovered Borrow obligation; do not introduce leverage or a standing order for a spot lending request.
+Resolve Solana cluster, wallet public key, lending program, market, obligation, deposit mints, debt mints and intended amount. A ticker is insufficient. Kamino Borrow, Multiply and fixed-rate loans are obligations of the same lending program and come back from the same endpoint: read `obligationTag`/`humanTag` and each reserve's term before treating one as a plain variable-rate borrow. Earn vaults are a separate program. Keep this workflow scoped to the discovered Borrow obligation; do not introduce leverage or a standing order for a spot lending request.
 
 Use the official public API to discover `GET https://api.kamino.finance/v2/kamino-market` and `GET /kamino-market/{marketPubkey}/users/{userPubkey}/obligations`. Use `GET /oracles/prices` for discovery of supported observations. Inspect current schemas from the official index rather than inventing fields. Keep response and retrieval times; API discovery is not a current-slot validity check.
 
@@ -36,4 +36,4 @@ If an oracle or reserve is stale, the elevation group rejects a mint, or simulat
 
 Return program/market/obligation identities, slots, mint scales, factors, liquidity, risk calculations and a decision with remaining reads. This is research or unsigned planning; no signer is needed. After separately authorized execution, verify signature status at the chosen commitment and reread obligation and recipient token account. A submitted signature or explorer listing alone is not a settled borrow or repayment.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-12-19; refresh live amounts, access and contract configuration at use time.

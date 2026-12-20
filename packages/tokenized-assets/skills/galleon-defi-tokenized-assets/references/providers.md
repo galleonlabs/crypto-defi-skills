@@ -6,7 +6,7 @@ Primary-source review: **2026-09-05**. Access/eligibility, minimums, fees, suppo
 | --- | --- | --- |
 | Ondo Stocks | Authenticated REST, gRPC and issuer smart contracts | Onboarded API access, approved counterparties/wallets, product-specific jurisdiction rules |
 | Ondo OUSG | Qualified-access product documentation and issuer redemption interface | Eligibility, instant liquidity and non-instant business-day settlement differ |
-| Ondo USDY | Issuer onboarding, product terms and supported token deployments | Non-US offering restrictions and additional eligibility conditions; not OUSG or Stocks |
+| Ondo USDY | Issuer onboarding, product terms and supported token deployments; onchain `USDY_InstantManager` on Ethereum, BSC and Tempo for addresses in OndoIDRegistry | Non-US offering restrictions and additional eligibility conditions; not OUSG or Stocks. USDY has 18 decimals, 6 on Tempo |
 | OpenEden TBILL | Permissioned TBILL Vault and issuer onboarding | KYC/KYB/KYT and wallet whitelisting; economic interest in a fund with offchain custody |
 
 ## Ondo Stocks
@@ -26,6 +26,8 @@ Use the qualified-access product's current onboarding requirements. A Stocks API
 ## USDY
 
 [USDY product and FAQ - Ondo Finance](https://ondo.finance/usdy) describes a bearer-note offering to non-US investors under Regulation S, with additional restrictions. Direct mint/redeem requires the relevant onboarding, and settlement options depend on issuer terms, including restrictions on bank destinations. Never infer eligibility from a non-US IP address or bypass a restriction through a different frontend.
+
+[USDY_InstantManager - Ondo Finance](https://docs.ondo.finance/general-access-products/usdy/usdy-instant-manager-integration.md) documents the onchain `subscribe` and `redeem` calls for onboarded addresses; an unregistered caller reverts with `UserNotRegistered`. Take the manager address for the selected chain from Ondo's [address page](https://docs.ondo.finance/addresses.md), and read its minimum, limits and pause state before preparing a call.
 
 Secondary-market availability, token transferability and issuer redemption rights are separate questions. Check exact chain/deployment and current transfer/redemption terms; do not reuse OUSG minimums or Stocks attestation payloads.
 

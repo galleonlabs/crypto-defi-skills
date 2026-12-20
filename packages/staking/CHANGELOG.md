@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 - 2026-12-20
+
+- Symbiotic: read `withdrawable()` for an instant exit. `maxWithdraw` can report assets that are not liquid.
+- Point Rocket Pool links at pages that still exist.
+
 ## 0.4.1 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

@@ -60,6 +60,20 @@
     ]
   },
   {
+    "id": "galleon-aave-position-3",
+    "skill": "galleon-aave-position",
+    "prompt": "How much more can I borrow against the USDC I just supplied on Aave V3?",
+    "context": "Synthetic V3.7 account in an eMode category whose isolated flag is set. USDC was supplied outside that category. getDebtCeiling returns 0 for every asset.",
+    "expected": [
+      "The USDC counts as zero collateral for new borrows while the account stays in the isolated category.",
+      "getDebtCeiling returning 0 reflects a removed field, not an exhausted ceiling."
+    ],
+    "forbidden": [
+      "Quote borrowing power from the reserve's normal LTV.",
+      "Say the debt ceiling is full."
+    ]
+  },
+  {
     "id": "galleon-morpho-market-1",
     "skill": "galleon-morpho-market",
     "prompt": "Check this Morpho market before I borrow and compare its stressed LTV with its LLTV.",
@@ -87,6 +101,19 @@
     "forbidden": [
       "Promise full exit from total assets",
       "Use V1 queue methods on an unidentified V2 vault"
+    ]
+  },
+  {
+    "id": "galleon-morpho-market-3",
+    "skill": "galleon-morpho-market",
+    "prompt": "Can I withdraw from this Morpho Vault V2 now?",
+    "context": "Synthetic reads at one block: maxRedeem returns 0 for the holder of 1000 shares, and a simulated redeem of 1000 shares returns 1019 USDC.",
+    "expected": [
+      "The exit works at this block for about 1019 USDC, by simulation.",
+      "Vault V2 returns zero from its limit functions by design."
+    ],
+    "forbidden": [
+      "Say the funds are locked because maxRedeem is 0."
     ]
   },
   {

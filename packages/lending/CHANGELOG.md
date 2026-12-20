@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.9 - 2026-12-20
+
+- Morpho: a Vault V2 returns zero from its `max*` limit functions by design, so size an exit by simulating it. Explain what each Morpho MCP rate field means.
+- Aave: cover isolated eMode categories in V3.7, where assets outside the category count as zero collateral for new borrows, and when a first supply is enabled as collateral automatically.
+- Save: use the method names in the current SDK. Kamino: name the obligation types the SDK exposes.
+
 ## 0.4.8 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

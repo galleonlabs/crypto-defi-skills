@@ -5,7 +5,7 @@ export const SKILL_CATALOG = [
   },
   {
     name: "galleon-aave-position",
-    purpose: "Use when checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode and isolation constraints, not Aave V4.",
+    purpose: "Use when checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode constraints, including isolated categories, not Aave V4.",
   },
   {
     name: "galleon-morpho-market",

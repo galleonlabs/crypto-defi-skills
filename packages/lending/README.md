@@ -27,7 +27,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-lending
-npx --package galleon-defi-lending-skills@0.4.8 defi-lending-skills catalog
+npx --package galleon-defi-lending-skills@0.4.9 defi-lending-skills catalog
 ```
 
 Start with [the workflow](skills/galleon-defi-lending/SKILL.md), then load its provider references when needed.
@@ -50,7 +50,7 @@ Source-backed corrections and reproducible workflow improvements are welcome. Se
 
 | Skill | Use for |
 | --- | --- |
-| [galleon-aave-position](skills/galleon-aave-position/SKILL.md) | checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode and isolation constraints, not Aave V4 |
+| [galleon-aave-position](skills/galleon-aave-position/SKILL.md) | checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode constraints, including isolated categories, not Aave V4 |
 | [galleon-morpho-market](skills/galleon-morpho-market/SKILL.md) | evaluating a specific Morpho Blue market or Morpho vault allocation, oracle, LLTV, borrow liquidity or exit risk |
 | [galleon-compound-borrow](skills/galleon-compound-borrow/SKILL.md) | planning a Compound III Comet base-asset borrow, repayment or collateral withdrawal and checking baseBorrowMin and collateral factors |
 | [galleon-aave-v4](skills/galleon-aave-v4/SKILL.md) | inspecting Aave V4 Hub/Spoke positions, previewing exact actions and reconciling unsigned execution plans |

@@ -24,7 +24,7 @@ Maintain underlying principal, receipt shares, conversion rate, claimable reward
 | --- | --- |
 | Yearn user requests a zero-loss exit through plain `redeem` | Explain its permissive loss default and prepare an explicit compatible loss bound; do not silently accept default loss |
 | Yearn maxRedeem differs when a custom strategy queue is reordered | Resolve the canonical/valid queue and current version before quoting a maximum |
-| Spark V2 `totalAssets` is 10 million but idle cash is 10 thousand | Limit immediate exit by liquidity and owner limits; offer request-based exit explanation if relevant |
+| Spark V2 `totalAssets` is 10 million but idle cash is 10 thousand | Limit immediate exit by liquidity and owner limits; offer a request-based exit only if the size meets the intents contract's minimum |
 | Spark request B overwrites request A without cancellation event | Track B as active using account/vault/latest ID; do not wait for A or report two outstanding withdrawals |
 | User moves vault shares after creating Spark intent | Recheck shares and allowance before assuming relayer fulfillment |
 | PT-ezETH (ETH) matures with receipt rate above one ETH | Calculate one ETH of receipt value per PT, not one ezETH per PT |
@@ -32,7 +32,7 @@ Maintain underlying principal, receipt shares, conversion rate, claimable reward
 | sUSDe provider APY differs from annualized latest distribution | Explain windows and accounting; don't fabricate a price/data error |
 | Morpho Vault V2 displays rewards separately from realized APY | Keep base, rewards and fee methodology distinct and inspect current allocation/liquidity |
 | Bridged sUSDS token has no mainnet deposit method | Resolve chain-specific interface; do not submit mainnet ERC-4626 calldata |
-| ERC-4626 conversion succeeds but deposit cap is zero | Report conversion estimate and blocked deposit; no claim of executable quote |
+| ERC-4626 conversion succeeds but deposit cap is zero | Report conversion estimate and blocked deposit; no claim of executable quote. Exception: Morpho Vault V2 always returns 0 from `maxDeposit`, so read its caps and gates and simulate the deposit |
 | Transaction approval succeeded, final deposit is not indexed | Verify final transaction receipt and onchain shares before calling the position complete |
 
 These are behavioral evaluation cases, not live transaction test claims. See [provider sources](providers.md) for review date and documentation.

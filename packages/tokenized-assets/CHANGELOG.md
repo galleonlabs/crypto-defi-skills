@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4 - 2026-12-20
+
+- Ondo: document the `USDY_InstantManager` route and where it is deployed.
+
 ## 0.2.3 - 2026-12-13
 
 - Use the pack's published name, Galleon DeFi Tokenized-Assets Skills, in attribution notices.

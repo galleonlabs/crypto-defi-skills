@@ -31,6 +31,15 @@ Each linked file records official interface sources and verification limits; doc
 Registry, repository, documentation and unauthenticated read-only API checks.
 
 - [Morpho skills repository](https://github.com/morpho-org/morpho-skills): `morpho-integration` replaced `earn-integration` on 2026-11-17; [GraphQL migration](https://docs.morpho.org/developers/api/migrate-from-graphql/) gives a January 31, 2027 shutdown.
-- [Spark Savings deprecations](https://docs.spark.finance/products/spark-savings/guides/op-unichain-withdrawal): Optimism and Unichain savings, and Avalanche spUSDC, are withdrawal-only.
+- Spark Savings deprecations: the [withdrawal guide](https://docs.spark.finance/products/spark-savings/guides/op-unichain-withdrawal) covers Optimism and Unichain; the [vault page](https://docs.spark.finance/dev/savings/spark-vaults-v2) marks Avalanche spUSDC deprecated and withdrawal-only.
 - Pendle: `POST /v3/sdk/{chainId}/convert` remains the documented builder in the [live schema](https://api-v2.pendle.finance/core/docs); the hosted MCP at `https://api-v2.pendle.finance/core/mcp` answered `initialize`; npm `@pendle/boros-mcp` 0.3.0 and `@pendle/boros-sdk-public` 0.4.1.
 - Yearn Kong GraphQL answered a schema probe; `yearn/ydaemon` remains archived. Ethena `StakedUSDeV2` cooldown and `unstake` signatures are unchanged.
+
+## Contract recheck, 2026-12-19
+
+Read-only contract calls and simulated calls from real holders. Nothing was signed or sent.
+
+- Ethena sUSDe: `cooldownDuration()` went from 86400 to 0 on 2026-11-26 (block 26498715). `redeem` simulates successfully and `cooldownShares` reverts with `OperationNotAllowed`. [Ethena's docs](https://docs.ethena.fi/technical-design/staking-usde/staking-key-functions) still describe a cooldown of days.
+- [Morpho Vault V2 source](https://github.com/morpho-org/vault-v2/blob/main/src/VaultV2.sol): all four `max*` functions return the constant 0.
+- [Spark Savings Vault Intents](https://docs.spark.finance/dev/savings/savings-vault-intents): `vaultConfig` on Ethereum matched the documented minimums, and a 10,000 USDC request reverted with `IntentAssetsBelowMin`. Avalanche spUSDC `redeem` still simulated successfully.
+- Yearn Kong GraphQL now refuses introspection. [VaultV3 source](https://github.com/yearn/yearn-vaults-v3/blob/master/contracts/VaultV3.vy): `previewWithdraw` and `previewRedeem` take no loss argument.
