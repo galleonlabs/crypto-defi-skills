@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 - 2026-12-20
+
+- Wallet audit: finish the report for accounts that hold outcome tokens, borrow under portfolio margin or had a losing outcome settle at zero. Each of these stopped it before. Outcome-market orders are labelled `outcome`.
+- Wallet audit: check the output folder before any read, and reject times given in seconds.
+- Position sizing finishes for very large size decimals. `hl-skills validate --json <path>` checks that path instead of the installed skills. The market snapshot says why it failed.
+- Outcome deployer actions are live on mainnet although the docs still say testnet-only. Page sizes are stated per read: 500, 2000 for fills and 5000 for candles.
+- Ship CONTRIBUTING.md and SECURITY.md, which the README links to, and drop unused source maps, which halves the package.
+
 ## 0.5.0 - 2026-12-13
 
 - Cover every documented `/exchange` action in a new execution allowlist (`hyperliquid-execute/references/action-catalog.md`) with its signer, reconciliation identity and verification reads. Anything not listed is denied.

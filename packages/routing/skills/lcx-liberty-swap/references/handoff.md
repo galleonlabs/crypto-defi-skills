@@ -40,6 +40,8 @@ Call `GET /v1/chains` at handoff time and take the requested chain's row: `route
 
 Checked 2026-11-27 on [Ethereum](https://eth.blockscout.com/address/0x0000000000b1ae06c96aB73FF4360d7AeAaB56F0) at block 26505809 and [Polygon](https://polygonscan.com/address/0x0000000000654902B6Ed6cC240cc81CB4c4a3dff) at block 98045465. Read the EIP-1967 implementation slot and `crossChainModule()` through the proxy, then checked selector dispatch in the implementation and the module's delegate targets. `swapSplit`, `swapSplitAllowance` and `permitBatchAndSwap` dispatch in the implementation. `makerSwap` dispatches in the maker module. The other seven dispatch in the cross-chain module. On [OP Mainnet](https://explorer.optimism.io/address/0x0000000000b1ae06c96aB73FF4360d7AeAaB56F0) at block 160087560, the router implementation delegates unmatched calls directly to the cross-chain module and has no maker module. Stop and re-quote if an OP Mainnet build uses `makerSwap`.
 
+Rechecked 2026-12-19: `crossChainModule()` now returns a dispatcher with an inner module and a fee module. The OP Mainnet inner module still has no `makerSwap`, so stop and re-quote. The fee module adds selector `0x5e98574a`, which is not in this table; stop on it.
+
 [LCX's deployment table](https://dex.lcx.com/docs/introduction) lists the following deployments.
 
 | Router | Chains |

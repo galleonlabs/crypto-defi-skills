@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.2.6"
+  version: "0.2.7"
 ---
 
 # GMX position
@@ -24,9 +24,9 @@ For a proposed change show size delta, collateral delta, acceptable price, execu
 
 ## Track original identity
 
-Preserve API `requestId` and the reviewed idempotency key, then any order key and transaction hashes. Query status for that original request. Relay accepted is not keeper filled; an order can remain pending, cancel or fail. Reconcile final order events, actual position size/collateral and fees. A stop order is contingent execution, not a guaranteed loss cap.
+Preserve the API `requestId` and the signed payload, then any order key and transaction hashes. Query status for that original request. Relay accepted is not keeper filled; an order can remain pending, cancel or fail. Reconcile final order events, actual position size/collateral and fees. A stop order is contingent execution, not a guaranteed loss cap.
 
-On timeout, rate limits or ambiguous acknowledgement inspect the original request and onchain order before resubmitting. Do not generate a fresh idempotency key to bypass uncertainty. Report partial fills or missing position evidence explicitly.
+On timeout, rate limits or ambiguous acknowledgement inspect the original request and onchain order before resubmitting. GMX deduplicates express orders by the EIP-712 digest of the signed payload: resending the same signed body is safe, while a newly prepared or signed request is a new order. Do not send `idempotencyKey`; the API rejects it with a 400. Report partial fills or missing position evidence explicitly.
 
 ## Worked result
 

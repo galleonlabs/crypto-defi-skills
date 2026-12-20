@@ -48,6 +48,9 @@ test("setup works from an independently copied skill without repository dependen
     const text = await new Response(child.stdout).text();
     expect(await child.exited).toBe(0);
     expect(JSON.parse(text).source).toBe("fixture");
+    const unknown = Bun.spawnSync(["node", join(directory, "skill/scripts/market-snapshot.mjs"), "--coin", "NOPE", "--fixture", join(root, "test/fixtures/market.json")], { cwd: directory });
+    expect(unknown.exitCode).toBe(1);
+    expect(unknown.stderr.toString()).toMatch(/^Market snapshot unavailable: .+ No trading request was made\.\n$/);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 test("every installed skill's local markdown links resolve inside that skill", async () => {

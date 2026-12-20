@@ -33,7 +33,7 @@ The helper never increments the boundary by one millisecond to escape a saturate
 
 `dex: ""` selects validator-operated perpetuals. Snapshot positions and outcome accounting cover that DEX only. Fills/funding can include other markets: spot names begin with `@` or contain `/`, outcome coins begin with `#`, and HIP-3 names contain `:`. These are captured and counted as excluded activity, not mixed into default-perp accounting. Other DEX exposure, subaccounts, vaults, staking and lending are not enumerated.
 
-Account abstraction mode is read independently. Under unified/portfolio-margin modes, spot token balances are the authoritative trading-balance endpoint; perpetual margin summary must not be added to them. The helper reports observed balances by token, without a USD conversion or portfolio-equity estimate.
+Account abstraction mode is read independently. Under unified/portfolio-margin modes, spot token balances are the authoritative trading-balance endpoint; perpetual margin summary must not be added to them. The helper reports observed balances by token, without a USD conversion or portfolio-equity estimate. A borrow shows as a negative `total` or `hold`, with `borrowed` when the API returns it. Outcome-token balances carry no token index, so `token` is `null`.
 
 Position state and open orders are current at their sequential read times. They are not historical state at the window end. Open-order flags describe those records only. They do not prove protection between reads or for a matching position size and trigger price.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.3 - 2026-12-20
+
+- Across: compare `origin.maxAmount`, the most that can be charged, with the budget, and ask for an `exact` approval because the default is unlimited.
+- CoW: read fills from `v2/trades` with a `limit`, because the `v1` path is being removed and the new one returns ten rows by default.
+- CCTP: give the full message and fee paths. LI.FI: two of the 30 MCP tools are not read-only. LCX: the router now dispatches through an inner module and a fee module.
+- The LI.FI settlement helper rejects a minimum of zero, which counted an empty delivery as met.
+
 ## 0.6.2 - 2026-12-20
 
 - Run the LI.FI settlement helper when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing before.

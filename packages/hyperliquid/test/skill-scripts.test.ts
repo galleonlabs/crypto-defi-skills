@@ -37,6 +37,31 @@ describe("portable skill scripts", () => {
     expect(result.stressedRiskUsd as number).toBeLessThanOrEqual(result.riskBudgetUsd as number);
   });
 
+  test("a short stop fills above its trigger in the script and the package", () => {
+    const known = { stressedStopFill: 103.25, size: 3.7408 };
+    expect(run("skills/hyperliquid-plan/scripts/risk.mjs", [
+      "--side", "short", "--equity", "2500", "--risk-percent", "0.5", "--entry", "100", "--stop", "103",
+      "--stop-slippage-bps", "25", "--entry-fee-bps", "4.5", "--exit-fee-bps", "4.5", "--size-decimals", "4",
+    ])).toMatchObject(known);
+    expect(sizeRisk({
+      side: "short", equityUsd: 2500, riskPercent: 0.5, entryPrice: 100, stopPrice: 103,
+      stopSlippageBps: 25, entryFeeBps: 4.5, exitFeeBps: 4.5, sizeDecimals: 4,
+    })).toMatchObject(known);
+  });
+
+  test("sixteen size decimals finish inside the budget", () => {
+    const result = run("skills/hyperliquid-plan/scripts/risk.mjs", [
+      "--side", "long", "--equity", "2500", "--risk-percent", "0.5", "--entry", "100", "--stop", "97",
+      "--stop-slippage-bps", "25", "--entry-fee-bps", "4.5", "--exit-fee-bps", "4.5", "--size-decimals", "16",
+    ]);
+    expect(result.size).toBeCloseTo(3.7441, 3);
+    expect(result.size as number).toBeLessThanOrEqual(result.rawSize as number);
+    expect(sizeRisk({
+      side: "long", equityUsd: 2500, riskPercent: 0.5, entryPrice: 100, stopPrice: 97,
+      stopSlippageBps: 25, entryFeeBps: 4.5, exitFeeBps: 4.5, sizeDecimals: 16,
+    }).size).toBe(result.size as number);
+  });
+
   test("risk rejects a duplicate option before sizing", () => {
     const result = spawnSync(process.execPath, [
       resolve(root, "skills/hyperliquid-plan/scripts/risk.mjs"),

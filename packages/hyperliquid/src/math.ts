@@ -114,7 +114,8 @@ export function roundDown(value: number, decimals: number): number {
   let scaled = Math.floor(value * factor);
   let result = scaled / factor;
   while (result > value && scaled > 0) {
-    scaled -= 1;
+    // Above 2^53 a step of 1 is lost to rounding and the loop would never end.
+    scaled -= Math.max(1, scaled * Number.EPSILON / 2);
     result = scaled / factor;
   }
   return result;

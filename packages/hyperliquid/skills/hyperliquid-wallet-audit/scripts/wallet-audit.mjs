@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import { realpathSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, realpathSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyzeCapture, captureWallet, renderReport } from "./audit-engine.mjs";
 
@@ -22,6 +22,7 @@ function required(flags, name) { const value = flags.get(name); if (typeof value
 function time(value, label) {
   const parsed = /^\d+$/.test(value) ? Number(value) : /^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/.test(value) ? Date.parse(value) : NaN;
   if (!Number.isSafeInteger(parsed) || parsed < 0) throw new Error(`${label} requires epoch milliseconds or ISO time with a timezone`);
+  if (parsed < 1e12) throw new Error(`${label} is before 2001; give epoch milliseconds, not seconds`);
   return parsed;
 }
 function positiveInteger(flags, name, fallback) {
@@ -67,6 +68,9 @@ Exit 0: report produced, including explicit partial coverage. Exit 1: invalid in
   const allowed = command === "capture" ? ["address", "network", "start", "end", "out", "max-pages", "timeout-ms", "json"] : command === "analyze" ? ["input", "out", "json"] : ["out", "json"];
   for (const key of flags.keys()) if (!allowed.includes(key)) throw new Error(`unknown option: --${key}`);
   const out = resolve(required(flags, "out"));
+  // Fail before the network reads, not after them.
+  if (existsSync(out)) throw new Error("--out must be a new directory");
+  if (!existsSync(dirname(out))) throw new Error("the parent of --out does not exist");
   let capture;
   if (command === "capture") {
     capture = await captureWallet({ address: required(flags, "address"), network: required(flags, "network"), startTime: time(required(flags, "start"), "--start"), endTime: time(required(flags, "end"), "--end") }, { maxPages: positiveInteger(flags, "max-pages", 10), timeoutMs: positiveInteger(flags, "timeout-ms", 15000) });

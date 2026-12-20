@@ -1,6 +1,6 @@
 # Read recipes and sources
 
-Reviewed 2026-10-25. These recipes establish documented interfaces, not a live account or executed outcome.
+Reviewed 2026-12-02. These recipes establish documented interfaces, not a live account or executed outcome.
 
 API base `https://api.0x.org`; headers `0x-api-key` from private configuration and `0x-version: v2`.
 

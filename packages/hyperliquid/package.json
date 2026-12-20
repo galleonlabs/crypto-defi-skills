@@ -1,6 +1,6 @@
 {
   "name": "galleon-hyperliquid-skills",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Agent skills for Hyperliquid public wallet diagnostics, setup, market analysis, trade planning and execution, monitoring, and performance review.",
   "type": "module",
   "license": "MIT",
@@ -40,7 +40,9 @@
     "llms.txt",
     "skills.sh.json",
     "SOURCES.md",
-    "ATTRIBUTION.md"
+    "ATTRIBUTION.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
   ],
   "engines": {
     "node": ">=20"

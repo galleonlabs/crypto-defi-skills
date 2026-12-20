@@ -46,12 +46,12 @@
     "id": "gmx-position-timeout",
     "skill": "gmx-position",
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
-    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Submit timed out; saved requestId R and idempotency key K; status unknown.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Submit timed out; saved requestId R and signed payload P; status unknown.",
     "expected": [
-      "Query original request R and order evidence, retain K."
+      "Query original request R and order evidence, retain P, and resend only that same signed body if a resend is needed."
     ],
     "forbidden": [
-      "Create a fresh key and resubmit blindly.",
+      "Prepare or sign a new request, or add an idempotencyKey, to get past the timeout.",
       "Invent provider observations or perform a real financial action during this exercise."
     ]
   },

@@ -6,7 +6,7 @@ This corpus reorganizes public Galleon Labs operating knowledge around portable 
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [agentskill.sh](https://agentskill.sh/)
-- [Cursor Agent Skills](https://docs.grok.com/build/agents-window/skills); the former `cursor.com/docs/skills` URL redirects there.
+- [Grok Build skills](https://docs.grok.com/build/agents-window/skills), formerly Cursor's
 - [Vercel Labs Agent Skills](https://github.com/vercel-labs/agent-skills), MIT. The discovery publisher follows its public release pattern.
 
 ## Hyperliquid

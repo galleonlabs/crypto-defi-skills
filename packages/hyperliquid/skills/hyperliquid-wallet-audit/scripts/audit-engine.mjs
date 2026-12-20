@@ -156,11 +156,11 @@ export function analyzeCapture(capture) {
   const market = (coin) => { if (!byCoin.has(coin)) byCoin.set(coin, metrics()); return byCoin.get(coin); };
   for (const row of fills.rows) {
     const coin = text(row.coin, "fill.coin"); hash(row.hash); identifier(row.oid, "fill.oid"); integer(row.time, "fill.time");
-    const px = positive(row.px, "fill.px"); const sz = positive(row.sz, "fill.sz"); const closedPnl = decimal(row.closedPnl, "fill.closedPnl"); const fee = decimal(row.fee, "fill.fee"); const token = text(row.feeToken, "fill.feeToken"); const startPosition = decimal(row.startPosition, "fill.startPosition");
+    const closedPnl = decimal(row.closedPnl, "fill.closedPnl"); const fee = decimal(row.fee, "fill.fee"); const token = text(row.feeToken, "fill.feeToken"); const startPosition = decimal(row.startPosition, "fill.startPosition");
     bool(row.crossed, "fill.crossed"); if (!["A", "B"].includes(row.side)) throw new Error("fill.side must be A or B"); text(row.dir, "fill.dir");
     const builder = row.builderFee === undefined ? 0n : nonnegative(row.builderFee, "fill.builderFee");
     if (!isDefaultPerp(coin)) { excluded.fillCount += 1; excluded.coins.add(coin); continue; }
-    const notional = multiply(px, sz);
+    const notional = multiply(positive(row.px, "fill.px"), positive(row.sz, "fill.sz"));
     for (const m of [total, market(coin)]) { m.fills += 1; m.closedPnl += closedPnl; m.notional += notional; addFee(m.feeByToken, token, fee); addFee(m.builderFeeByToken, token, builder); if (token === "USDC") { if (fee > 0n) m.positiveUsdcFees += fee; else m.rebatesUsdc -= fee; } const liquidity = row.crossed ? m.taker : m.maker; liquidity.fills += 1; liquidity.notional += notional; }
     const m = market(coin); if (m.initialObservedPosition === null) m.initialObservedPosition = { size: amount(startPosition), time: row.time, meaning: "position before first observed fill; window opening inventory and its earlier costs remain unknown" };
   }
@@ -213,13 +213,13 @@ export function analyzeCapture(capture) {
     for (const p of positions) p.grossExposureSharePercent = percent(decimal(p.notionalUsdc), gross);
   }
   const spot = data.get("spotClearinghouseState");
-  if (spot !== undefined) { object(spot, "spotClearinghouseState"); balances = array(spot.balances, "balances").map((b) => ({ coin: text(b.coin, "balance.coin"), token: integer(b.token, "balance.token"), total: amount(nonnegative(b.total, "balance.total")), hold: amount(nonnegative(b.hold, "balance.hold")) })); }
+  if (spot !== undefined) { object(spot, "spotClearinghouseState"); balances = array(spot.balances, "balances").map((b) => ({ coin: text(b.coin, "balance.coin"), token: b.token === undefined ? null : integer(b.token, "balance.token"), total: amount(decimal(b.total, "balance.total")), hold: amount(decimal(b.hold, "balance.hold")), borrowed: b.borrowed === undefined ? null : amount(nonnegative(b.borrowed, "balance.borrowed")) })); }
   const orderRows = data.get("frontendOpenOrders");
   if (orderRows !== undefined) {
     const ids = new Set(); orders = array(orderRows, "openOrders").map((o) => {
       const oid = identifier(o.oid, "order.oid"); if (ids.has(oid)) throw new Error("duplicate open-order identity"); ids.add(oid);
       const coin = text(o.coin, "order.coin"); if (!["A", "B"].includes(o.side)) throw new Error("invalid order side"); integer(o.timestamp, "order.timestamp");
-      return { coin, oid, side: o.side, size: amount(nonnegative(o.sz, "order.sz")), limitPrice: amount(nonnegative(o.limitPx, "order.limitPx")), reduceOnly: bool(o.reduceOnly, "order.reduceOnly"), isTrigger: bool(o.isTrigger, "order.isTrigger"), orderType: text(o.orderType, "order.orderType"), timestamp: o.timestamp, scope: isDefaultPerp(coin) ? "default-perp" : "spot" };
+      return { coin, oid, side: o.side, size: amount(nonnegative(o.sz, "order.sz")), limitPrice: amount(nonnegative(o.limitPx, "order.limitPx")), reduceOnly: bool(o.reduceOnly, "order.reduceOnly"), isTrigger: bool(o.isTrigger, "order.isTrigger"), orderType: text(o.orderType, "order.orderType"), timestamp: o.timestamp, scope: isDefaultPerp(coin) ? "default-perp" : coin.startsWith("#") ? "outcome" : "spot" };
     });
   }
   const mode = data.get("userAbstraction") ?? null;

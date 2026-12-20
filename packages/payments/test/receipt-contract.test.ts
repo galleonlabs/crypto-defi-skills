@@ -26,6 +26,7 @@ test("receipt CLI preserves evidence boundaries for a submitted payment", () => 
     const transfer = receipt.logs[0];
     const withLogs = (...logs: typeof receipt.logs) => run({ ...example, receipt: { ...receipt, logs } });
     expect(withLogs({ ...transfer, address: example.expected.sender }).status).toBe("no-matching-transfer");
+    expect(withLogs({ ...transfer, topics: [transfer.topics[0], transfer.topics[1], `0x${"9".repeat(40).padStart(64, "0")}`] }).status).toBe("no-matching-transfer");
     expect(withLogs({ ...transfer, removed: true }).status).toBe("conflicting-log");
     expect(withLogs(transfer, transfer).status).toBe("conflicting-log");
     expect(withLogs({ ...transfer, data: "0x" + "0".repeat(63) + "1" }).status).toBe("amount-mismatch");

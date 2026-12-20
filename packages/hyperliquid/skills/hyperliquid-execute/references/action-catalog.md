@@ -88,7 +88,7 @@ Each variant is its own ticket. Field rules come from the [HIP-1 and HIP-2](http
 | `spotDeploy` variants | token or spot index | `spotDeployState`, `tokenDetails`, `spotMeta`, `spotPairDeployAuctionStatus` | Documented step order; gas auction price observed |
 | `perpDeploy` variants | DEX and coin | `perpDexs`, `meta` with `dex`, `perpDexLimits`, `perpDexStatus`, `perpDeployAuctionStatus`, `perpAnnotation` | Caller is the deployer or a sub-deployer granted that variant; `maxGas` 0 consumes a reserve deployment |
 | `perpDeploy` star operations | DEX, operation, target user | `userStarState` | Testnet-only per docs |
-| `activateOutcomeDeployer`, `outcomeDeploy` | venue, outcome or question index | `outcomeMeta`, `outcomeTemplates`, `outcomeDeployerLimits`, `settledOutcome` | Testnet-only per docs; Standard mode; staking requirement; deactivation is permanent |
+| `activateOutcomeDeployer`, `outcomeDeploy` | venue, outcome or question index | `outcomeMeta`, `outcomeTemplates`, `outcomeDeployerLimits`, `settledOutcome` | Docs still say testnet-only, but live on mainnet on 2026-12-19; confirm in `outcomeMeta.deployers` on the target network; Standard mode; staking requirement; deactivation is permanent |
 | `CValidatorAction`, `CSignerAction`, `validatorL1Stream`, `authorizeAqav2Role` | action digest | docs list no read; report as partially verified | Caller holds the validator, signer or token role |
 
 ## Not exchange actions
