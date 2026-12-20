@@ -4,7 +4,7 @@ description: "Use when reviewing a Symbiotic vault withdrawal or claim, includin
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -15,7 +15,7 @@ metadata:
 
 Identify chain, vault/version, collateral, depositor, claimer, amount/unit and requested epoch. Read the verified deployment rather than assuming all curator vaults share settings. This workflow concerns vault collateral; rewards and network middleware are distinct. A network's Relay integration is not a cross-chain swap route.
 
-Identify the vault generation first. Core V2 (core release v2.0.0, July 2026) vaults are ERC-4626 vaults with a Universal Delegator and a separate `withdrawalQueue()` contract, not epochs. There, `requestRedeem(shares, receiver)` moves shares into the queue and mints a withdrawal NFT to `receiver`; read `requests(tokenId)`, `claimable(tokenId)` and `isClaimed(tokenId)`, and only the current NFT owner can `claim(tokenId, receiver)`. Use the V2 interface and the vault's ERC-4626 limits for those vaults. The epoch procedure below applies to V1 vaults.
+Identify the vault generation first. Core V2 (core release v2.0.0, July 2026) vaults are ERC-4626 vaults with a Universal Delegator and a separate `withdrawalQueue()` contract, not epochs. There, `requestRedeem(shares, receiver)` moves shares into the queue and mints a withdrawal NFT to `receiver`; read `requests(tokenId)`, `claimable(tokenId)` and `isClaimed(tokenId)`, and only the current NFT owner can `claim(tokenId, receiver)`. Read the instant exit limit with `withdrawable()` and `redeemable()` through `eth_call` (they are not view functions), then simulate `redeem` from the holder. `maxWithdraw` and `maxRedeem` are the OpenZeppelin defaults: they return the holder's whole balance even when nothing can be withdrawn, and a direct exit reverts with `PendingWithdrawalQueue` while queued requests remain. The epoch procedure below applies to V1 vaults.
 
 Read vault `collateral()`, `epochDuration()`, `currentEpoch()`, active stake/shares, `activeBalanceOf(account)`, delegator, slasher and deposit access/limits where relevant. Match these functions to the vault's deployed version. Record block timestamp and epoch origin/boundaries. Read delegator allocations, network/operator opt-ins, slash/veto policy and pending penalties before presenting restaking exposure.
 
@@ -38,4 +38,4 @@ If `AlreadyClaimed`, `InvalidEpoch`, insufficient claim or an ownership mismatch
 
 Return vault/collateral identity, block/time, active and queued quantities, actual claimer, request/claim epoch, eligibility boundary, slash exposure and supported amount. This skill supplies research or unsigned calls, never financial authority. After separately authorized execution, confirm claim receipt, epoch claim state and collateral receipt at the intended recipient. Resolve an uncertain hash/nonce before retrying.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-12-19; refresh live amounts, access and contract configuration at use time.

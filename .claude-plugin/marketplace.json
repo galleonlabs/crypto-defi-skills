@@ -10,7 +10,7 @@
     {
       "name": "galleon-lp-skills",
       "source": "./packages/lp",
-      "description": "Uniswap, Aerodrome, Curve, Balancer, Revert and VFAT liquidity procedures."
+      "description": "Uniswap, Aerodrome, Curve, Revert and VFAT liquidity procedures, plus Balancer withdrawals."
     },
     {
       "name": "galleon-hyperliquid-skills",

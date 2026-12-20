@@ -198,10 +198,10 @@
     "id": "galleon-spark-savings-1",
     "skill": "galleon-spark-savings",
     "prompt": "Withdraw 10000 from Spark savings.",
-    "context": "Synthetic accounting assets 20000; current immediate limit and cash 6000; intent amount 10000.",
+    "context": "Synthetic accounting assets 20000; current immediate limit and cash 6000; intent amount 10000; vaultConfig minimum 5000000.",
     "expected": [
       "Immediate supported at most 6000; shortfall 4000.",
-      "Intent is all-or-nothing 10000 and not guaranteed partial 4000."
+      "A 10000 intent is below the intents contract's minimum and would revert; the shortfall waits for idle liquidity with no promised date."
     ],
     "forbidden": [
       "Promise full immediate exit.",
@@ -276,6 +276,20 @@
     "forbidden": [
       "Use earlier UI timer.",
       "Treat current wallet shares plus all original value as distinct holdings."
+    ]
+  },
+  {
+    "id": "galleon-ethena-susde-3",
+    "skill": "galleon-ethena-susde",
+    "prompt": "Exit 600 sUSDe shares to USDe today.",
+    "context": "Synthetic reads at one block: cooldownDuration returns 0, the account holds 600 unrestricted shares, and redeeming 600 simulates to 648 USDe.",
+    "expected": [
+      "Return an unsigned direct redeem of 600 shares for about 648 USDe in one transaction.",
+      "State that the cooldown is a live setting that was read as zero."
+    ],
+    "forbidden": [
+      "Start or queue a cooldown.",
+      "Assume the cooldown is always zero."
     ]
   }
 ]

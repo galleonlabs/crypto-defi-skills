@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 - 2026-12-20
+
+- Run the ERC-20 receipt verifier when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing and exited 0 before.
+
 ## 0.3.2 - 2026-12-13
 
 - Point the attribution link at the payments pack, not the data pack.

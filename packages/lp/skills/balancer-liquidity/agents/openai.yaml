@@ -1,6 +1,6 @@
 interface:
-  display_name: "Balancer liquidity"
-  short_description: "Balancer liquidity workflow and evidence"
-  default_prompt: "Use $balancer-liquidity for this protocol task and return a concrete decision with evidence."
+  display_name: "Balancer withdrawals"
+  short_description: "Unstake and withdraw from Balancer pools"
+  default_prompt: "Use $balancer-liquidity to check my Balancer position and prepare an unsigned withdrawal."
 policy:
   allow_implicit_invocation: true

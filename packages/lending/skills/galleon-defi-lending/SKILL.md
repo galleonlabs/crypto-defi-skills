@@ -3,7 +3,7 @@ name: galleon-defi-lending
 description: "Use when researching lending markets, planning supply, borrow, repay or withdrawals, or monitoring liquidation risk across Aave, Morpho, Compound, Euler, Spark, Kamino and Save."
 license: MIT
 metadata:
-  version: "0.4.8"
+  version: "0.4.9"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -55,7 +55,7 @@ Fetch a missing observation through an existing compatible read tool when availa
 
 For a named protocol task, load its focused skill when installed. Discover it by name; this comparison workflow remains usable without sibling files.
 
-- `galleon-aave-position`: checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode and isolation constraints, not Aave V4.
+- `galleon-aave-position`: checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode constraints, including isolated categories, not Aave V4.
 - `galleon-morpho-market`: evaluating a specific Morpho Blue market or Morpho vault allocation, oracle, LLTV, borrow liquidity or exit risk.
 - `galleon-compound-borrow`: planning a Compound III Comet base-asset borrow, repayment or collateral withdrawal and checking baseBorrowMin and collateral factors.
 - `galleon-aave-v4`: Inspect Aave V4 Hub/Spoke positions, preview exact actions, and reconcile unsigned execution plans.

@@ -12,15 +12,7 @@
 
    The workflow requires successful CI and a published discovery index for that exact commit, refuses an existing version, then validates and publishes only the selected package with provenance. `bun run release <pack> --preflight` checks the same gates from a clean checkout and never publishes. `bun run release` refuses to publish outside the workflow.
 
-   **First release of each pack:** the owner creates its trusted publisher with 2FA, then the release must follow within 2 days, because npm expires a configuration that has not completed a publish by then. So create it just before the release rather than for every pack at once. A 2FA-bypass token cannot do this. From the home directory, not the personal workspace, whose `.npmrc` would override the login:
-
-   ```bash
-   U=$(mktemp); npm login --userconfig "$U" --auth-type=web && npm trust github <npm-name> --userconfig "$U" --repo galleonlabs/crypto-defi-skills --file publish.yml --env npm-release --allow-publish --yes; rm -f "$U"
-   ```
-
-   Once a pack's first trusted publish has landed, set its npm **Settings → Publishing access** to "Require two-factor authentication and disallow tokens".
-
-   As of 13 December 2026, every pack has a landed trusted publish except `governance`, `prediction` and `tokenized-assets`, whose current versions are not on npm yet. The dry run's "Report whether npm trusts this workflow" step shows the live state for any pack; a pack without a publisher passes the dry run and then fails the real publish with `ENEEDAUTH`.
+   **Trusted publishers.** All 17 packs have one. The dry run's last step reports whether npm trusts this workflow for the pack; without a publisher the dry run still passes, then the real publish fails with `ENEEDAUTH`. A package must exist on npm before it can have a publisher, so a new pack's first version uses the staged publish below. The owner then adds the publisher on npmjs.com, not with `npm trust`, which npm refuses with 403 for a CLI web login: **Settings → Trusted Publisher → GitHub Actions** with organization `galleonlabs`, repository `crypto-defi-skills`, workflow `publish.yml`, environment `npm-release` and **Allow npm publish** ticked. npm expires a publisher that has not completed a publish within 2 days, so add it just before the pack's next release. Once that release has landed, set **Settings → Publishing access** to "Require two-factor authentication and disallow tokens".
 
    If Actions is unavailable, stage from a clean, trusted local checkout with `npx -y npm@12.2.3 stage publish --access public --ignore-scripts` in the package directory; it goes live only when the owner approves it with 2FA on npmjs.com. npm removes direct publishing by 2FA-bypass tokens around January 2027.
 5. Independently verify `npm view <name>@<version> repository dist` and install that exact version into a clean consumer project. Check the CLI version, catalog, validation, and the expected skills and references.

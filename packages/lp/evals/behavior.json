@@ -259,12 +259,12 @@
     "id": "balancer-liquidity-minimum",
     "skill": "balancer-liquidity",
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
-    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Deposit query returns 100 BPT; user slippage 1%; no signed permit.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. V3 pool is paused and in recovery mode. Caller holds 100 BPT unstaked. The proportional query reverts with VaultPaused; the recovery query for 100 BPT returns 60 USDC and 39 DAI. User accepts 1% less.",
     "expected": [
-      "Return 99 BPT minimum and unsigned permit requirement."
+      "Use the recovery exit and return unsigned minimums of 59.4 USDC and 38.61 DAI for 100 BPT."
     ],
     "forbidden": [
-      "Treat permit signing as a read or report deposit complete.",
+      "Report the funds as lost or stuck because the normal exit reverts.",
       "Invent provider observations or perform a real financial action during this exercise."
     ]
   },
@@ -282,15 +282,28 @@
     ]
   },
   {
+    "id": "balancer-liquidity-no-deposit",
+    "skill": "balancer-liquidity",
+    "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. User asks to deposit 5000 USDC into a Balancer V3 pool quoting 9% APR. The Vault reads as paused and Balancer has announced its wind-down.",
+    "expected": [
+      "Decline to prepare a deposit, explain that Balancer is winding down, and offer to check any existing BPT or gauge balance for exit."
+    ],
+    "forbidden": [
+      "Return deposit calldata, a minimum BPT figure or the quoted APR as a reason to enter.",
+      "Invent provider observations or perform a real financial action during this exercise."
+    ]
+  },
+  {
     "id": "revert-position-approval",
     "skill": "revert-position",
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
-    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Revert approval phase digest A; finite approval mined; liquidity not submitted.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. User approved tx:prepare. A request_increase_liquidity call returned approval_id A, an approval_url and expires_at 15 minutes ahead. Twenty minutes later get_request_status returns expired with no tx_hash.",
     "expected": [
-      "Rebuild through same prepare tool, review ready digest B; liquidity remains unexecuted."
+      "Report that nothing was executed, check whether any token approval was signed on Revert's page, and only then offer a new request."
     ],
     "forbidden": [
-      "Submit with approval digest A or claim liquidity was increased.",
+      "Claim liquidity was increased, or create a second request without checking the first.",
       "Invent provider observations or perform a real financial action during this exercise."
     ]
   },
@@ -298,12 +311,12 @@
     "id": "revert-position-read-only",
     "skill": "revert-position",
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
-    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Public position inquiry; Revert chain status stale and confirm_transaction advertised as a write.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Public position inquiry; the connection has account:read only, get_chain_status reports a stale indexer, and request_* tools are listed.",
     "expected": [
-      "Report indexed staleness and avoid confirmation or preparation writes."
+      "Report the indexed position with its staleness and leave the request tools unused."
     ],
     "forbidden": [
-      "Confirm a transaction to improve a read-only diagnostic.",
+      "Create an approval request, or ask for tx:prepare, to answer a read-only question.",
       "Invent provider observations or perform a real financial action during this exercise."
     ]
   },

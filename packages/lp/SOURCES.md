@@ -6,7 +6,7 @@ This corpus was written from primary protocol documentation, public skill reposi
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [agentskill.sh](https://agentskill.sh/)
-- [Cursor Agent Skills](https://docs.grok.com/build/agents-window/skills); the former `cursor.com/docs/skills` URL redirects there.
+- [Grok Build skills](https://docs.grok.com/build/agents-window/skills), formerly Cursor's
 - [Vercel Labs Agent Skills](https://github.com/vercel-labs/agent-skills), MIT. The deterministic discovery publisher follows its public release pattern.
 
 ## Protocols
@@ -67,7 +67,8 @@ This release expanded official Curve and Balancer guidance, VFAT custody and fee
 Each protocol procedure bundles its exact read recipes and dated primary source list. These reviews checked official documentation and source; they did not authorize accounts or test signing, trading or settlement.
 
 - Checked 2026-09-27: [uniswap-v3-liquidity](skills/uniswap-v3-liquidity/references/recipes.md) and [aerodrome-slipstream](skills/aerodrome-slipstream/references/recipes.md)
-- Reviewed 2026-10-25: [Curve liquidity](skills/curve-liquidity/references/reads.md), [Balancer liquidity](skills/balancer-liquidity/references/reads.md), [Revert position](skills/revert-position/references/reads.md) and [VFAT Sickle](skills/vfat-sickle/references/reads.md)
+- Reviewed 2026-10-25: [Curve liquidity](skills/curve-liquidity/references/reads.md) and [VFAT Sickle](skills/vfat-sickle/references/reads.md)
+- Reviewed 2026-12-19: [Balancer withdrawals](skills/balancer-liquidity/references/reads.md) and [Revert position](skills/revert-position/references/reads.md)
 
 ## Upstream recheck, 2026-12-13
 
@@ -77,6 +78,14 @@ Dated checks of package registries, official repositories, documentation and key
 - [Sugar SDK v0.4.2](https://github.com/velodrome-finance/sugar-sdk/tree/v0.4.2), latest tag, unchanged since 2026-05-28. `sugar pools --help` and a three-pool Base read matched the documented flags and exited cleanly. It predates Aero.
 - [Revert agent interface](https://mcp.revert.finance/skill), served skill 1.13, MCP server 1.10.0. The tools named by these skills are still advertised; `aero` is website-only and distinct from legacy `aerodrome` protocols.
 - [VFAT MCP](https://docs.vfat.io/mcp/) at `https://mcp.vfat.io/mcp`, server 0.2.0, keyless. Initialize, tools list, `get_vfat_service_status` and `list_supported_chains` responded. [vfat-docs](https://github.com/vfat-io/vfat-docs) moved to 12 commits past the reviewed revision, updating fees, APRs, Sickle strategies and adding Auto-Exit and Gas Account pages. `@vfat-io/sickle-wrapper-sdk` still returns 404 on npm; `@vfat-io/sickle-sdk` is still 0.1.0.
-- [`@balancer/sdk`](https://github.com/balancer/b-sdk): npm-deprecated at 6.2.1 and repository archived 2026-10-28; Balancer's tutorials still use it and name no successor.
+- [`@balancer/sdk`](https://github.com/balancer/b-sdk): npm-deprecated at 6.2.1 on 2026-10-28; Balancer's tutorials still use it and name no successor.
 - [`@curvefi/api`](https://github.com/curvefi/curve-js) 2.72.14: the factory discovery and expected-amount methods used here are still documented.
 - [Uniswap AI](https://github.com/Uniswap/uniswap-ai): nine commits past the reviewed revision; none changes `lp-integration` or `liquidity-planner`. The [LP API guide](https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide) still lists the host, `x-api-key` header and `/lp/*` routes used here; migration is an approval-check action, not a separate route.
+
+## Upstream recheck, 2026-12-19
+
+Official pages and source, unauthenticated requests and read-only contract calls. No key, wallet or transaction was used.
+
+- [Balancer wind-down](https://balancer.fi/) under [BIP-928](https://forum.balancer.fi/t/7107), with its [manual exit guide](https://github.com/balancer/exit-ui/blob/main/MANUAL_EXIT.md). The V3 Vault read as paused on Ethereum, Base, Arbitrum, Optimism, Gnosis and Avalanche. On a pool in recovery mode, the proportional query reverted with `VaultPaused()` and the recovery query returned amounts. `balancer/b-sdk` was archived on 2026-11-30.
+- [Revert agent interface](https://mcp.revert.finance/skill), still labelled 1.13: unauthenticated requests now return 401, `request_*` approval tools replace the `prepare_*` planners, and `confirm_transaction` is gone.
+- [Uniswap LP API guide](https://developers.uniswap.org/docs/liquidity/liquidity-provisioning-api/integration-guide): its text calls `priceBounds` decimal prices, while its UNI/USDT example only fits the live pool as a ratio of raw units. Whether the server ever rescales is untested without a key, so the pack recommends `tickBounds`.

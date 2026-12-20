@@ -27,7 +27,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-tokenized-assets
-npx --package galleon-defi-tokenized-assets-skills@0.2.3 defi-tokenized-assets-skills catalog
+npx --package galleon-defi-tokenized-assets-skills@0.2.4 defi-tokenized-assets-skills catalog
 ```
 
 Start with [the workflow](skills/galleon-defi-tokenized-assets/SKILL.md), then load its provider references when needed.

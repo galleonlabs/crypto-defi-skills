@@ -13,7 +13,7 @@
 [![83 active skills](https://img.shields.io/badge/active_skills-83-0f766e)](docs/AGENT-INDEX.md)
 [![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
 
-**Installable DeFi procedures for the agent you already use.** Give Claude Code, Codex, Cursor, Gemini CLI, Hermes or OpenClaw a concrete task: inspect lending risk, review a swap, check a vault exit or trace a bridge delivery. **83 active skills across 17 independent packs.**
+**Installable DeFi procedures for the agent you already use.** Give Claude Code, Codex, Grok Build (formerly Cursor), Gemini CLI, Hermes or OpenClaw a concrete task: inspect lending risk, review a swap, check a vault exit or trace a bridge delivery. **83 active skills across 17 independent packs.**
 
 ## Start with one skill
 
@@ -69,23 +69,23 @@ Install only the packs you need. Each has its own npm version, CLI, plugin manif
 
 | Pack | npm release | Coverage |
 | --- | --- | --- |
-| [Agent](packages/agent) | [`galleon-defi-agent-skills@0.1.7`](https://www.npmjs.com/package/galleon-defi-agent-skills/v/0.1.7) | Official unsigned builders, playbooks and stateful simulation evidence |
-| [Prediction](packages/prediction) | [`galleon-defi-prediction-skills@0.1.4`](https://www.npmjs.com/package/galleon-defi-prediction-skills/v/0.1.4) | Polymarket rules, order-book depth, versioned ledgers and resolution evidence |
-| [Infra](packages/infra) | [`galleon-defi-infra-skills@0.4.9`](https://www.npmjs.com/package/galleon-defi-infra-skills/v/0.4.9) | RPC, wallet access, Alchemy, Coinbase and Hermes tool configuration |
-| [Data](packages/data) | [`galleon-defi-data-skills@0.8.2`](https://www.npmjs.com/package/galleon-defi-data-skills/v/0.8.2) | CoinGecko, DeFiLlama, Coinbase Exchange, AIXBT and source-aware cross-protocol evidence |
-| [LP](packages/lp) | [`galleon-lp-skills@0.8.1`](https://www.npmjs.com/package/galleon-lp-skills/v/0.8.1) | Uniswap, Aerodrome, Curve, Balancer, Revert and VFAT liquidity workflows |
+| [Lending](packages/lending) | [`galleon-defi-lending-skills@0.4.9`](https://www.npmjs.com/package/galleon-defi-lending-skills/v/0.4.9) | Aave, Morpho, Compound, Euler, Spark and Solana lending |
+| [LP](packages/lp) | [`galleon-lp-skills@0.8.2`](https://www.npmjs.com/package/galleon-lp-skills/v/0.8.2) | Uniswap, Aerodrome, Curve, Revert and VFAT liquidity workflows, plus Balancer withdrawals |
+| [Routing](packages/routing) | [`galleon-defi-routing-skills@0.6.2`](https://www.npmjs.com/package/galleon-defi-routing-skills/v/0.6.2) | 0x, 1inch, CoW, Jupiter, LCX Liberty DEX, LI.FI, Relay, Uniswap, Across and CCTP |
 | [Hyperliquid](packages/hyperliquid) | [`galleon-hyperliquid-skills@0.5.0`](https://www.npmjs.com/package/galleon-hyperliquid-skills/v/0.5.0) | Public wallet cost audits, spot, perps, HIP-3, account modes and review |
-| [Lending](packages/lending) | [`galleon-defi-lending-skills@0.4.8`](https://www.npmjs.com/package/galleon-defi-lending-skills/v/0.4.8) | Aave, Morpho, Compound, Euler, Spark and Solana lending |
-| [Staking](packages/staking) | [`galleon-defi-staking-skills@0.4.1`](https://www.npmjs.com/package/galleon-defi-staking-skills/v/0.4.1) | Lido, Rocket Pool, EigenLayer and Symbiotic staking and exits |
-| [Yield](packages/yield) | [`galleon-defi-yield-skills@0.4.6`](https://www.npmjs.com/package/galleon-defi-yield-skills/v/0.4.6) | Yearn, Spark/Sky savings, EulerEarn, sUSDe, vault exits and Pendle PT/YT |
-| [Tokenized Assets](packages/tokenized-assets) | [`galleon-defi-tokenized-assets-skills@0.2.3`](https://www.npmjs.com/package/galleon-defi-tokenized-assets-skills/v/0.2.3) | Ondo and OpenEden eligibility, issuer risk and settlement |
-| [Routing](packages/routing) | [`galleon-defi-routing-skills@0.6.1`](https://www.npmjs.com/package/galleon-defi-routing-skills/v/0.6.1) | 0x, 1inch, CoW, Jupiter, LCX Liberty DEX, LI.FI, Relay, Uniswap, Across and CCTP |
 | [Derivatives](packages/derivatives) | [`galleon-defi-derivatives-skills@0.2.6`](https://www.npmjs.com/package/galleon-defi-derivatives-skills/v/0.2.6) | GMX, Derive, Velocity (formerly Drift), Jupiter Perps and Pendle Boros trading lifecycles |
-| [Strategy](packages/strategy) | [`galleon-defi-strategy-skills@0.2.4`](https://www.npmjs.com/package/galleon-defi-strategy-skills/v/0.2.4) | Frozen-rule templates, held-out validation, higher-cost tests and reproducible benchmarks |
-| [Portfolio](packages/portfolio) | [`galleon-defi-portfolio-skills@0.2.5`](https://www.npmjs.com/package/galleon-defi-portfolio-skills/v/0.2.5) | Positions, liabilities, net exposure, cash flows and performance |
-| [Security](packages/security) | [`galleon-defi-security-skills@0.2.10`](https://www.npmjs.com/package/galleon-defi-security-skills/v/0.2.10) | Token diligence, transaction decoding, permissions and simulation review |
-| [Payments](packages/payments) | [`galleon-defi-payments-skills@0.3.2`](https://www.npmjs.com/package/galleon-defi-payments-skills/v/0.3.2) | Stablecoin transfers, x402, Sablier and Superfluid |
+| [Yield](packages/yield) | [`galleon-defi-yield-skills@0.4.7`](https://www.npmjs.com/package/galleon-defi-yield-skills/v/0.4.7) | Yearn, Spark/Sky savings, EulerEarn, sUSDe, vault exits and Pendle PT/YT |
+| [Staking](packages/staking) | [`galleon-defi-staking-skills@0.4.2`](https://www.npmjs.com/package/galleon-defi-staking-skills/v/0.4.2) | Lido, Rocket Pool, EigenLayer and Symbiotic staking and exits |
+| [Data](packages/data) | [`galleon-defi-data-skills@0.8.2`](https://www.npmjs.com/package/galleon-defi-data-skills/v/0.8.2) | CoinGecko, DeFiLlama, Coinbase Exchange, AIXBT and source-aware cross-protocol evidence |
+| [Payments](packages/payments) | [`galleon-defi-payments-skills@0.3.3`](https://www.npmjs.com/package/galleon-defi-payments-skills/v/0.3.3) | Stablecoin transfers, x402, Sablier and Superfluid |
 | [Governance](packages/governance) | [`galleon-defi-governance-skills@0.2.3`](https://www.npmjs.com/package/galleon-defi-governance-skills/v/0.2.3) | Snapshot, Cactus, Governor, voting and Safe execution |
+| [Security](packages/security) | [`galleon-defi-security-skills@0.2.10`](https://www.npmjs.com/package/galleon-defi-security-skills/v/0.2.10) | Token diligence, transaction decoding, permissions and simulation review |
+| [Tokenized Assets](packages/tokenized-assets) | [`galleon-defi-tokenized-assets-skills@0.2.4`](https://www.npmjs.com/package/galleon-defi-tokenized-assets-skills/v/0.2.4) | Ondo and OpenEden eligibility, issuer risk and settlement |
+| [Prediction](packages/prediction) | [`galleon-defi-prediction-skills@0.1.5`](https://www.npmjs.com/package/galleon-defi-prediction-skills/v/0.1.5) | Polymarket rules, order-book depth, versioned ledgers and resolution evidence |
+| [Portfolio](packages/portfolio) | [`galleon-defi-portfolio-skills@0.2.5`](https://www.npmjs.com/package/galleon-defi-portfolio-skills/v/0.2.5) | Positions, liabilities, net exposure, cash flows and performance |
+| [Strategy](packages/strategy) | [`galleon-defi-strategy-skills@0.2.4`](https://www.npmjs.com/package/galleon-defi-strategy-skills/v/0.2.4) | Frozen-rule templates, held-out validation, higher-cost tests and reproducible benchmarks |
+| [Agent](packages/agent) | [`galleon-defi-agent-skills@0.1.7`](https://www.npmjs.com/package/galleon-defi-agent-skills/v/0.1.7) | Official unsigned builders, playbooks and stateful simulation evidence |
+| [Infra](packages/infra) | [`galleon-defi-infra-skills@0.4.9`](https://www.npmjs.com/package/galleon-defi-infra-skills/v/0.4.9) | RPC, wallet access, Alchemy, Coinbase and Hermes tool configuration |
 
 ## Install only what you need
 
@@ -99,7 +99,7 @@ npx skills add https://github.com/galleonlabs/crypto-defi-skills/tree/main/packa
 Source commands follow `main`. For reproducible use, select a reviewed source revision or use an exact npm release. Published packages include a local corpus CLI and an ESM `SKILL_CATALOG` export:
 
 ```bash
-npx --package galleon-defi-lending-skills@0.4.8 defi-lending-skills catalog --json
+npx --package galleon-defi-lending-skills@0.4.9 defi-lending-skills catalog --json
 ```
 
 Node 20+ runs the published corpus CLIs. The CLI reads the bundled skills; the installer places them in your agent's discovery directory. Provider tools and optional helpers have their own runtime and access requirements.

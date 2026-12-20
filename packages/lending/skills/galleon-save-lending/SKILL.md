@@ -4,7 +4,7 @@ description: "Use when reviewing a Save (formerly Solend) lending market, reserv
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.8"
+  version: "0.4.9"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -19,7 +19,7 @@ Use the maintained `solendprotocol/public` repository for `@solendprotocol/solen
 
 ## Collect the lending state
 
-The official SDK documents `SolendMarket.initialize(connection, environment, marketPublicKey)`, `loadReserves()`, `refreshAll()` and `fetchObligationByWallet(wallet)`. Await the version's asynchronous methods and inspect returned failures. Retain RPC slot and API timestamps. Cross-check cached/API prices with current reserve and oracle accounts for a proposed transaction.
+`@solendprotocol/solend-sdk` 0.9 and later export functions, not the `SolendMarket` class its README still shows. Use `getReservesOfPool(...)` for reserves and `fetchObligationsOfPoolByWallet(wallet, pool, programId, connection)` for obligations, take exact signatures from the pinned version's type files, and inspect returned failures. Retain RPC slot and API timestamps. Cross-check cached/API prices with current reserve and oracle accounts for a proposed transaction.
 
 Read reserve available liquidity, borrowed amount, collateral mint supply/exchange rate, rate curve, fees, supply/borrow limits and configuration. Read obligation collateral entries, borrowed amounts, accrued interest and risk-adjusted limits. WAD-valued fields use fixed-point scaling; do not treat `borrowedAmountWads` as native token units or convert through an imprecise JavaScript Number.
 
@@ -28,7 +28,7 @@ Read reserve available liquidity, borrowed amount, collateral mint supply/exchan
 1. Convert receipt collateral to underlying with that reserve's current exchange rate. Value each asset using accepted oracle units.
 2. Compute debt after accrual and the proposed change, borrow capacity and liquidation exposure. Stress both prices and rates. Rewards are separate from borrowing cost and do not reduce liquidation debt.
 3. Compare the requested withdrawal with reserve cash and remaining collateral requirements. A large total deposit does not guarantee immediate liquidity.
-4. Use the SDK's current action builder for an unsigned sequence. Preserve setup, refresh, lending and cleanup transactions in order. Inspect token accounts, program IDs, fee payer and any delegation; do not invoke `sendTransactions` during research.
+4. Use the SDK's `SolendActionCore` builders, such as `buildDepositTxns`, `buildBorrowTxns`, `buildWithdrawTxns` and `buildRepayTxns`, for an unsigned sequence. Preserve setup, refresh, lending and cleanup transactions in order. Inspect token accounts, program IDs, fee payer and any delegation. Stop at `getTransactions(blockhash)`; do not sign or send during research.
 5. Simulate each transaction with state dependencies respected. If account setup succeeds but lending fails, report the partial state rather than calling the whole action complete.
 
 ## Worked decision and failure handling
@@ -41,4 +41,4 @@ For an uncertain Solana send, inspect the original signature, status and last-va
 
 Deliver market/reserve/obligation identity, slot, underlying and receipt units, accrued debt, caps, cash, stress and the precise unsigned sequence or missing prerequisite. Financial execution requires its own authority. Confirm actual signature outcomes and reread the obligation plus receiver balance before reporting repayment, borrowing or withdrawal complete.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.
+Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-12-19; refresh live amounts, access and contract configuration at use time.

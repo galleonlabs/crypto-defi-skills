@@ -1,19 +1,48 @@
 # Read recipes and sources
 
-Reviewed 2026-10-25. These recipes establish documented interfaces, not a live account or executed outcome.
+Reviewed 2026-12-19. These recipes establish documented interfaces, not a live account or executed outcome.
 
-Official SDK tutorial flow. Balancer deprecated `@balancer/sdk` and archived its repository on 2026-10-28 ([README](https://github.com/balancer/b-sdk#readme)); the final npm release is 6.2.1 and it is unmaintained, so pin and review any version you use and confirm results with onchain router queries. No successor package was announced.
+Resolve `VAULT`, `ROUTER` and `QUERIES` for the selected chain and generation from the registry in Balancer's exit guide. Set `POOL`, `OWNER`, `BPT_IN` and `RPC_URL` from the position.
 
-```ts
-const api = new BalancerApi('https://api-v3.balancer.fi/', chainId);
-const poolState = await api.pools.fetchPoolState(pool);
-const queryOutput = await addLiquidity.query(addLiquidityInput, poolState);
+## V3 state and recovery quote
+
+```sh
+cast call "$VAULT" 'isVaultPaused()(bool)' --rpc-url "$RPC_URL"
+cast call "$VAULT" 'isPoolPaused(address)(bool)' "$POOL" --rpc-url "$RPC_URL"
+cast call "$VAULT" 'isPoolInRecoveryMode(address)(bool)' "$POOL" --rpc-url "$RPC_URL"
+cast call "$VAULT" 'getPoolTokens(address)(address[])' "$POOL" --rpc-url "$RPC_URL"
+cast call "$ROUTER" 'queryRemoveLiquidityRecovery(address,uint256)(uint256[])' "$POOL" "$BPT_IN" \
+  --from 0x0000000000000000000000000000000000000000 --rpc-url "$RPC_URL"
 ```
 
-`BalancerApi` and `AddLiquidity` come from `@balancer/sdk`; build `addLiquidityInput` from the selected version's typed example, exact token amounts, sender and liquidity kind. Inspect `queryOutput.bptOut`. Use the matching `RemoveLiquidity` workflow for exits. The official tutorial's `Permit2Helper.signAddLiquidityApproval` signs; it is excluded from read-only preparation. Choose `buildCall` or the documented permit path only after inspecting that version's contract requirements.
+V3 queries only answer when called from the zero address. If no pool state can be read, stop; do not assume the recovery route.
+
+## V2 state and quote
+
+```sh
+POOL_ID=$(cast call "$POOL" 'getPoolId()(bytes32)' --rpc-url "$RPC_URL")
+cast call "$POOL" 'inRecoveryMode()(bool)' --rpc-url "$RPC_URL"
+cast call "$POOL" 'getPausedState()(bool,uint256,uint256)' --rpc-url "$RPC_URL"
+cast call "$VAULT" 'getPoolTokens(bytes32)(address[],uint256[],uint256)' "$POOL_ID" --rpc-url "$RPC_URL"
+```
+
+A revert on `inRecoveryMode()` means the pool predates it and has only its standard exits. For those, `QUERIES.queryExit` returns what the pool will pay. Outside the proportional and recovery kinds, exit encodings differ by pool type: composable stable, FX and Element pools each have their own section in the guide.
+
+## Gauge
+
+```sh
+cast call "$GAUGE" 'lp_token()(address)' --rpc-url "$RPC_URL"
+cast call "$GAUGE" 'balanceOf(address)(uint256)' "$OWNER" --rpc-url "$RPC_URL"
+cast call "$GAUGE" 'bal_pseudo_minter()(address)' --rpc-url "$RPC_URL"
+```
+
+## Provider state on 2026-12-19
+
+`https://api-v3.balancer.fi/` did not answer, so read pool state from the contracts. `@balancer/sdk` is deprecated on npm (final release 6.2.1) and its repository has been archived since 2026-11-30. It still encodes recovery exits; if you use it, pin that version and compare its output with the contract quote.
 
 ## Primary sources
 
-- [Balancer add-liquidity SDK tutorial](https://docs.balancer.fi/integration-guides/add-liquidity/sdk-tutorial.html)
-- [Balancer removal SDK tutorial](https://docs.balancer.fi/integration-guides/remove-liquidity/sdk-tutorial.html)
-- [Official SDK, deprecated and archived 2026-10-28](https://github.com/balancer/b-sdk)
+- [Manual exit guide](https://github.com/balancer/exit-ui/blob/main/MANUAL_EXIT.md) and [contract registry](https://github.com/balancer/exit-ui/blob/main/src/config/registry.json): exit calls by pool type, pause and recovery rules, gauges.
+- [Balancer wind-down notice](https://balancer.fi/) and the official [withdrawal app](https://legacy.balancer.fi/)
+- [BIP-928](https://forum.balancer.fi/t/7107) and its [onchain steps](https://forum.balancer.fi/t/7144)
+- [Deprecated SDK](https://github.com/balancer/b-sdk)

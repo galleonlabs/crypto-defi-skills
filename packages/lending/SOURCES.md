@@ -34,3 +34,12 @@ Registry, repository, documentation and unauthenticated read-only API checks.
 - [Euler agent skills](https://github.com/euler-xyz/agent-skills): six skills including `euler-sdk`; npm `@eulerxyz/euler-v2-sdk` 4.5.0; legacy `@eulerxyz/euler-sdk` is deprecated on npm and its repository is archived.
 - [SparkLend Gnosis deprecation](https://docs.spark.finance/products/sparklend/gnosis-deprecation): frozen, withdrawal-only.
 - Kamino public API paths, Aave MCP tool names, Compound and Save documentation links were rechecked without change.
+
+## Contract and SDK recheck, 2026-12-19
+
+Read-only contract calls, simulated calls, published type files and live schemas. Nothing was signed or sent.
+
+- [Morpho Vault V2 source](https://github.com/morpho-org/vault-v2/blob/main/src/VaultV2.sol): all four `max*` functions return the constant 0. On Base, a holder whose `maxRedeem` read 0 could still simulate a successful `redeem`.
+- Morpho MCP `tools/list`: field definitions for `supply_apy`, `borrow_apy`, `net_apy` and `net_apy_excluding_rewards`. A market's rate matched the onchain spot rate, not the REST 24-hour average.
+- [Aave V3.7 mode removal](https://github.com/aave-dao/aave-v3-origin/blob/main/docs/3.7/mode-removal.md) and [isolated eMode](https://github.com/aave-dao/aave-v3-origin/blob/main/docs/3.7/isolated-emode.md), with `POOL_REVISION()` read on each listed market. [Aave MCP tools](https://aave.com/docs/mcp/tools) separates the V3 and V4 collateral rules.
+- npm `@solendprotocol/solend-sdk` 0.14.27 type files: none of the five older method names remain. npm `@kamino-finance/klend-sdk` 14.1.1 `ObligationType`: Multiply, leverage and fixed-rate positions are tags on one obligation account type.

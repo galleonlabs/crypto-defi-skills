@@ -345,7 +345,7 @@ def pack_map(fonts, by_pack, active, mobile):
     H = round(y - gap + 26)
     css.append(REDUCED)
     desc = f"{len(PACKS)} independent packs and {active} active skills. " + " ".join(
-        f"{label}, {by_pack[slug]} skills: {blurb}." for slug, label, blurb in PACKS)
+        f"{label}, {by_pack[slug]} skill{'s' if by_pack[slug] != 1 else ''}: {blurb}." for slug, label, blurb in PACKS)
     return svg(W, H, f"{len(PACKS)} independent packs", desc, doc.style("".join(css)), frame(W, H) + "".join(parts))
 
 

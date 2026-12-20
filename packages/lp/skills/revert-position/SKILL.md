@@ -1,39 +1,47 @@
 ---
 name: revert-position
-description: "Use when inspecting a Revert-indexed LP position or preparing a Revert unsigned liquidity action, including custody, quote digests and approval-phase rebuilds."
+description: "Use when inspecting a Revert-indexed LP position or requesting a liquidity action through Revert, including custody, approval links and request status."
 license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.1"
+  version: "0.8.2"
 ---
 
 # Revert position
 
-Return a position assessment or a bounded unsigned Revert plan. Revert is an optional provider; do not move a normal LP task into Revert custody without a user-selected reason.
+Return a position assessment, or one Revert approval request the user asked for. Revert is an optional provider; do not move a normal LP task into Revert custody without a user-selected reason.
+
+## Connect with the least access
+
+Revert's MCP requires OAuth 2.1 with consent signed by the user's wallet; an unauthenticated call returns 401. Ask for `account:read` only. `tx:prepare` is a separate permission that the user must choose. Without a connection, read the position by RPC or open it on revert.finance.
 
 ## Inspect the actual capability
 
-Collect public account, network, protocol and position identity. On an existing Revert MCP connection discover the current schemas, call `get_protocol_capabilities` for the selected venue and `get_chain_status` for freshness. Then use `get_positions(account=...)` and `get_position_details` with that exact identity. Preserve pagination and observation age. A venue supported for reads may not support unsigned construction. Revert treats `aero` as a protocol distinct from legacy `aerodrome` deployments and lists it under `website_only_protocols`: its `prepare_*` tools reject Aero, so an Aero action is a website handoff, never a legacy plan.
+Collect account, network, protocol and position identity. On a connected server discover the current schemas, call `get_protocol_capabilities` for the selected venue and `get_chain_status` for freshness. Then use `get_positions` for the account and `get_position_details` with that exact identity. Preserve pagination and observation age. A venue supported for reads may not support requests.
 
-Separate directly owned NFTs, gauge custody and Revert Lend collateral. Read principal, collectible fees, debt and owner independently. If this is only a PnL question, report available cash-flow coverage and indexed/chain differences; do not call a prepare tool or `confirm_transaction` as a diagnostic.
+Revert treats `aero` as a protocol distinct from legacy `aerodrome` deployments. On Base, only `request_configure_auto_compound` and `request_configure_auto_staking` accept it; every other `request_*` tool rejects it, so other Aero actions are a website handoff, never a legacy plan.
 
-## Prepare only the requested action
+Separate directly owned NFTs, gauge custody and Revert Lend collateral. Read principal, collectible fees, debt and owner independently. If this is only a PnL question, report available cash-flow coverage and indexed/chain differences; do not create a request as a diagnostic.
 
-Use a current advertised `prepare_*` tool matching the user's action, such as `prepare_create_position`, `prepare_increase_liquidity`, `prepare_withdraw_liquidity`, `prepare_move_range` or `prepare_collect_fees`. Preserve the returned plan phase, digest, chain, owner, recipient, deadline, expiry, amount bounds, route fees and transaction list. Range moves need canonical price orientation and usable ticks from the exact pool.
+## Request only the action the user asked for
 
-An approval-phase response is not the final executable plan. After a separately authorized finite approval is mined, invoke the same prepare action again to obtain fresh balances and the ready-plan digest. Do not reuse the approval digest or manually add estimated fees to a provider's protected inventory. Consolidating withdrawal output can add a swap; show that extra action and its limit.
+`request_*` tools, such as `request_create_position`, `request_increase_liquidity`, `request_withdraw_liquidity`, `request_move_range` and `request_collect_fees`, never return calldata. Each one queues a 15-minute approval on revert.finance and returns `approval_id`, `approval_url`, `intent_digest` and `expires_at`. That is a write to the provider, so do not call one during read-only research.
+
+Before calling, settle network, protocol, position, amounts, slippage limits and any extra swap with the user. Range moves need canonical price orientation and usable ticks from the exact pool; `normalize_position_range` returns both. The owner is the connected wallet. `open_position_creator` and `open_position_action` return a prefilled website link instead; let the user choose between the two paths.
+
+The user reviews and signs on Revert's page, not here. Token approvals are signed first and the page rebuilds the plan after each receipt, so the final transaction shown there is the one to compare with the agreed amounts, recipient and fees.
 
 ## Reconcile custody and outcome
 
-Borrow, collateralize, leverage, automation and staking change permissions or risk. They are separate actions, not incidental prerequisites for ordinary liquidity research. Website handoff tools open a UI; they do not execute a plan.
+Borrow, collateralize, leverage, automation and staking change permissions or risk. They are separate actions, not incidental prerequisites for ordinary liquidity research.
 
-For an authorized execution, retain original transaction hash and ready digest. Revert's `confirm_transaction` changes provider accounting and belongs only after the mined receipt in an authorized flow. Independently verify resulting owner/custody, position amount, token deltas and debt. Pending or unknown execution remains unresolved; do not send again. On stale indexer, absent capability or unsupported custody, identify the gap and retain direct-RPC/UI alternatives.
+Opening `approval_url` proves nothing. Check the request with `get_request_status`: only `executed` with a `tx_hash` is done. Then verify the receipt, owner and custody, position amount, token deltas and debt onchain. `pending`, `rejected` and `expired` requests did not execute, but a token approval signed along the way may have; reconcile it before creating another request. On a stale indexer, absent capability or unsupported custody, identify the gap and keep the direct RPC or website route.
 
 ## Worked result
 
-Synthetic increase: phase `approval_required`, finite 500-USDC allowance request, digest A. Approval receipt later succeeds. Return `approval confirmed; liquidity increase not yet prepared`, re-run the prepare action and review new ready digest B before any liquidity send. A failed indexer read cannot turn that into either an empty position or permission to create another position.
+Synthetic increase: `request_increase_liquidity` returns approval A. The user signs a finite 500-USDC token approval, then leaves the page, and `get_request_status` later reports `expired`. Return `token approval confirmed; liquidity not increased`, with the allowance still open. Create request B only if the user still wants the increase. A failed indexer read cannot turn this into an empty position or permission to create another one.
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer or change account authority.
+Reviewed 2026-12-19 against Revert's served agent skill and unauthenticated responses; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer or change account authority.

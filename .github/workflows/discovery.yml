@@ -1,9 +1,10 @@
+# Validates the discovery index on pull requests and publishes it from main only.
+# GitHub-hosted runners keep this public repository's CI off self-hosted runners.
 name: Agent Skills Discovery
 on:
-  workflow_dispatch: null
+  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - packages/**
       - plugins/**
@@ -14,9 +15,8 @@ on:
       - scripts/workspaces.ts
       - scripts/build-discovery-index.ts
       - .github/workflows/discovery.yml
-  pull_request_target:
-    branches:
-      - main
+  pull_request:
+    branches: [main]
     paths:
       - packages/**
       - plugins/**
@@ -27,83 +27,49 @@ on:
       - scripts/workspaces.ts
       - scripts/build-discovery-index.ts
       - .github/workflows/discovery.yml
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   validate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 15
     steps:
-      - name: Checkout with runner git
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          CHECKOUT_SHA: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.sha || github.sha }}
-        run: |-
-          set -euo pipefail
-          export GIT_TERMINAL_PROMPT=0
-          if [[ ! -d .git ]]; then
-            git init
-            git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
-          fi
-          git remote set-url origin "https://github.com/$GITHUB_REPOSITORY.git"
-          git config --local --unset-all "http.https://github.com/.extraheader" || true
-          header=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $header" fetch --force --prune --tags origin "+refs/heads/*:refs/remotes/origin/*" "$CHECKOUT_SHA"
-          unset header
-          git checkout --force --detach "$CHECKOUT_SHA"
-          git clean -ffdx -e 'node_modules/' -e '**/node_modules/'
-          git log -1 --oneline
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the research plugin is built from a pinned earlier commit
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bun scripts/build-discovery-index.ts https://example.com/skills
       - run: bun run plugin:pack
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository
-    timeout-minutes: 15
   publish:
-    if: ((github.event_name != 'pull_request_target') && (github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository)) && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
-    concurrency:
-      group: agent-skills-discovery-publish
-      cancel-in-progress: true
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: agent-skills-${{ github.sha }}
     steps:
-      - name: Checkout with runner git
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          CHECKOUT_SHA: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.sha || github.sha }}
-        run: |-
-          set -euo pipefail
-          export GIT_TERMINAL_PROMPT=0
-          if [[ ! -d .git ]]; then
-            git init
-            git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
-          fi
-          git remote set-url origin "https://github.com/$GITHUB_REPOSITORY.git"
-          git config --local --unset-all "http.https://github.com/.extraheader" || true
-          header=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $header" fetch --force --prune --tags origin "+refs/heads/*:refs/remotes/origin/*" "$CHECKOUT_SHA"
-          unset header
-          git checkout --force --detach "$CHECKOUT_SHA"
-          git clean -ffdx -e 'node_modules/' -e '**/node_modules/'
-          git log -1 --oneline
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the research plugin is built from a pinned earlier commit
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
-      - run: bun scripts/build-discovery-index.ts "https://github.com/${{ github.repository }}/releases/download/${RELEASE_TAG}"
+      - run: bun scripts/build-discovery-index.ts "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG"
       - run: bun run plugin:pack
       - run: |
           gh release view "$RELEASE_TAG" >/dev/null 2>&1 ||
             gh release create "$RELEASE_TAG" --draft --target "$GITHUB_SHA" --title "Agent Skills $GITHUB_SHA" --notes "Immutable discovery artifacts for $GITHUB_SHA."
           gh release upload "$RELEASE_TAG" artifacts/* --clobber
           gh release edit "$RELEASE_TAG" --draft=false --latest=false
-    timeout-minutes: 15
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true

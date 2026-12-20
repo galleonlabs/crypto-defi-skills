@@ -5,7 +5,7 @@
 
 **Know what your liquidity position holds.**
 
-Inspect Uniswap, Aerodrome, Curve and Balancer liquidity, plus Revert and VFAT position custody, fees and exits. Local helpers make the repeatable arithmetic inspectable.
+Inspect Uniswap, Aerodrome and Curve liquidity, withdraw from Balancer as it winds down, and check Revert and VFAT custody, fees and exits. Local helpers make the repeatable arithmetic inspectable.
 
 [Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
 
@@ -30,8 +30,8 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 | [uniswap-v3-liquidity](skills/uniswap-v3-liquidity/SKILL.md) | NFT inventory, usable ticks, fees and range changes |
 | [aerodrome-slipstream](skills/aerodrome-slipstream/SKILL.md) | Gauge custody, fee rights, emissions and exits |
 | [curve-liquidity](skills/curve-liquidity/SKILL.md) | Ordered coins, pool deposits, balanced/single-coin exits and gauges |
-| [balancer-liquidity](skills/balancer-liquidity/SKILL.md) | V2/V3 liquidity, BPT bounds, boosted assets and hooks |
-| [revert-position](skills/revert-position/SKILL.md) | Indexed positions, unsigned actions and approval-phase rebuilds |
+| [balancer-liquidity](skills/balancer-liquidity/SKILL.md) | Withdrawals during the wind-down: gauges, paused pools and recovery exits |
+| [revert-position](skills/revert-position/SKILL.md) | Indexed positions, custody, approval requests and their status |
 | [vfat-sickle](skills/vfat-sickle/SKILL.md) | Farm economics, Sickle custody, strategy and automation permissions |
 
 Each procedure keeps its own sources, worked decision and completion evidence. Local helpers do arithmetic; they do not provide wallet authority.
@@ -50,7 +50,7 @@ Install the read-only CLI:
 npm install --global galleon-lp-skills
 ```
 
-The repository also ships Codex and Claude Code plugin manifests. Cursor discovers the same `SKILL.md` files.
+The repository also ships Codex and Claude Code plugin manifests. Grok Build (formerly Cursor) discovers the same `SKILL.md` files.
 
 ## Skills
 
@@ -63,7 +63,7 @@ The repository also ships Codex and Claude Code plugin manifests. Cursor discove
 | [lp-execute](skills/lp-execute/SKILL.md) | Carry out an explicit wallet action | Confirmed steps, receipts, state reconciliation |
 | [lp-engineer](skills/lp-engineer/SKILL.md) | Build or review LP integrations | Adapter contract, tests, security findings |
 
-The six role workflows cover Uniswap v2, v3 and v4, Aerodrome classic and Slipstream. Use the focused protocol workflows above for Curve, Balancer, Revert or VFAT tasks.
+The six role workflows cover Uniswap v2, v3 and v4, Aerodrome classic and Slipstream. Use the focused protocol workflows above for Curve, Revert or VFAT tasks and for Balancer withdrawals.
 
 The corpus also covers atomic one-token funding, range moves, automation and custody, LP backtesting, and v4 hooks that issue fungible shares against their own StableSwap-style reserves.
 
@@ -87,7 +87,7 @@ Re-run the install command to install current names. Update saved prompts/config
 
 `lp-research` and `lp-operate` remain as install-compatible rename notices so marketplace listings and saved `npx skills add ... --skill lp-research` or `--skill lp-operate` commands still resolve. They are not a second analysis or execution workflow. Canonical names stay `lp-analyze` and `lp-execute`.
 
-For reproducible npm use, install `galleon-lp-skills@0.8.1`; for a moving npm release use `npm install --global galleon-lp-skills@latest`. Pin a reviewed release when integrating this corpus into a deployer catalog, and validate the installed payload before switching versions.
+For reproducible npm use, install `galleon-lp-skills@0.8.2`; for a moving npm release use `npm install --global galleon-lp-skills@latest`. Pin a reviewed release when integrating this corpus into a deployer catalog, and validate the installed payload before switching versions.
 
 ## CLI
 

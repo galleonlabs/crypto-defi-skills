@@ -32,7 +32,7 @@ Amounts in `requested`, `available` and `remaining` use the original request uni
 | --- | --- |
 | `observed-full-limit` | The requested amount fits the supplied relevant limit. Missing preview or incomplete request inventory can still appear in evidence issues. |
 | `observed-partial-limit` | The observed portion is smaller; the remainder stays in the original requested unit. This grants no partial-exit authority. |
-| `observed-zero-limit` | A zero limit was actually observed. No candidate is returned; this is not zero position value or confirmed settlement. |
+| `observed-zero-limit` | A zero limit was actually observed. No candidate is returned; this is not zero position value or confirmed settlement. Morpho Vault V2 always returns 0, so supply `null` for it. |
 | `needs-evidence` | Mode or required limit/balance evidence is missing. Amounts are unknown and no candidate is returned. |
 | `inconsistent-evidence` | Observations conflict, for example mixed block hashes, duplicate IDs or impossible complete claimable-share coverage. No candidate is returned. Replace conflicting observations. |
 

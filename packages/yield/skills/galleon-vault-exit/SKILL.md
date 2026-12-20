@@ -4,7 +4,7 @@ description: "Use when checking how much can leave an ERC4626 vault, reconciling
 license: MIT
 compatibility: "Read-only EVM RPC or official provider tools; Node.js 20+ for the optional offline assessment. No signer required."
 metadata:
-  version: "0.4.6"
+  version: "0.4.7"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -24,6 +24,8 @@ Read [protocol recipes](references/recipe.md) for the selected interface. Use on
 ## Synchronous redemption
 
 Collect `asset()`, share and asset decimals, `balanceOf(owner)`, `maxWithdraw(owner)` and `maxRedeem(owner)`. Read total assets/supply, pause state, fees and strategy liquidity when needed to explain the limit. Total assets or a token balance alone cannot replace the owner-specific limit.
+
+`max*` is a limit only when the implementation computes one. Known exceptions: Morpho Vault V2 returns 0 for every account; Symbiotic Core V2 returns the holder's full balance even when nothing can be withdrawn; Ethena sUSDe returns the full balance while a nonzero cooldown makes `withdraw` and `redeem` revert. For these, record the limit as unread (`null` in the helper, never 0), read the protocol's own liquidity or gate functions, and let a holder-side simulation of the exact amount decide.
 
 - For exact assets, compare the request with `maxWithdraw`, then call `previewWithdraw` for the candidate amount and compare required shares with ownership.
 - For exact shares, compare the request with `maxRedeem` and ownership, then call `previewRedeem` for the candidate amount.

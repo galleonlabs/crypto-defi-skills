@@ -18,7 +18,7 @@ Then ask your agent:
 
 > Use galleon-aave-position to inspect [Ethereum wallet address]. Show current collateral, debt and health factor, then a scenario with a 20% collateral-price fall and 30 days of debt interest. Name any unavailable observations and keep the plan unsigned.
 
-The first useful answer should identify the exact market and assets, show current versus stressed position figures, explain reserve or liquidity limits, and name the next supported step. If the agent cannot read current state, it should report the missing access or evidence instead of inventing figures. The skill's [read recipe](../packages/lending/skills/galleon-aave-position/references/recipe.md) and [worked decision](../packages/lending/skills/galleon-aave-position/SKILL.md) show the expected structure.
+The first useful answer should identify the exact market and assets, show current versus stressed position figures, explain reserve or liquidity limits, and name the next supported step. If the agent cannot read current state, it should report the missing access or evidence instead of inventing figures. The skill's [read recipe and worked decision](../packages/lending/skills/galleon-aave-position/references/recipe.md) show the expected structure.
 
 For Aave V4, use [`galleon-aave-v4`](../packages/lending/skills/galleon-aave-v4/SKILL.md): Hub/Spoke identity and position reserve selectors differ from V3.
 
@@ -94,7 +94,7 @@ npx skills add galleonlabs/crypto-defi-skills --list
 npx skills add https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/payments
 ```
 
-The installer supports clients including Claude Code, Codex, Cursor, Gemini CLI, Hermes Agent and OpenClaw. These repository URLs follow `main`. For reproducibility, select a reviewed Git revision using the installer's supported source formats, or use a version-pinned package and preserve its resource files.
+The installer supports clients including Claude Code, Codex, Grok Build (formerly Cursor), Gemini CLI, Hermes Agent and OpenClaw. These repository URLs follow `main`. For reproducibility, select a reviewed Git revision using the installer's supported source formats, or use a version-pinned package and preserve its resource files.
 
 ### npm: inspect a packaged corpus
 
