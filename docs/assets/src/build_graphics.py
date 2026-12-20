@@ -33,7 +33,7 @@ FONT_FILES = {
 
 # One loop, in seconds, shared by every animated graphic.
 LOOP = 12
-RETIRED = 2  # retired LP install names kept as compatibility notices
+RETIRED = {"lp": 2}  # retired install names kept as compatibility notices, not counted as skills
 
 # Pack order and the protocols or jobs each tile names. Counts come from disk.
 PACKS = [
@@ -71,7 +71,7 @@ RUN_PROMPT_SHORT = "Use galleon-aave-position"
 # Each row: label, desktop value, mobile value.
 RUN = [
     ("READ", "reserves, oracle prices, debt", "reserves, prices, debt"),
-    ("DECIDE", "health factor 1.84 · 1.31 at -20%", "HF 1.84 · 1.31 at -20%"),
+    ("DECIDE", "health factor 1.84 · 1.47 at -20%", "HF 1.84 · 1.47 at -20%"),
     ("PLAN", "unsigned repay, 1,200 USDC", "unsigned repay 1,200"),
     ("YOU SIGN", "your wallet, your call", "your wallet, your call"),
     ("VERIFY", "receipt and reread agree", "receipt + reread agree"),
@@ -83,7 +83,7 @@ def counts():
     for pack in sorted((ROOT / "packages").iterdir()):
         skills = pack / "skills"
         if skills.is_dir():
-            by_pack[pack.name] = sum(1 for p in skills.iterdir() if p.is_dir())
+            by_pack[pack.name] = sum(1 for p in skills.iterdir() if p.is_dir()) - RETIRED.get(pack.name, 0)
     missing = set(by_pack) ^ {p[0] for p in PACKS}
     if missing:
         raise SystemExit(f"PACKS does not match packages/: {sorted(missing)}")
@@ -432,7 +432,7 @@ def main():
     args = parser.parse_args()
     fonts = Fonts(args.fonts)
     by_pack = counts()
-    active = sum(by_pack.values()) - RETIRED
+    active = sum(by_pack.values())
     outputs = {
         "skills-hero.svg": hero(fonts, active, len(by_pack), False),
         "skills-hero-mobile.svg": hero(fonts, active, len(by_pack), True),
