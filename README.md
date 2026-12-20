@@ -1,10 +1,16 @@
-# Crypto DeFi Skills
+<h1>
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/galleon-note-mobile.svg">
+  <img src="docs/assets/galleon-note.svg" width="100%" alt="Crypto DeFi Skills">
+</picture>
+</h1>
 
 [![CI](https://github.com/galleonlabs/crypto-defi-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/galleonlabs/crypto-defi-skills/actions/workflows/ci.yml)
-[![83 active skills](https://img.shields.io/badge/active_skills-83-0f766e)](docs/AGENT-INDEX.md)
 [![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
 
-**Installable DeFi procedures for the agent you already use.** Give Claude Code, Codex, Grok Build (formerly Cursor), Gemini CLI, Hermes or OpenClaw a concrete task: inspect lending risk, review a swap, check a vault exit or trace a bridge delivery. **83 active skills across 17 independent packs.**
+Check an Aave loan, compare swap quotes or trace a bridge transfer. Install one skill at a time or choose from **83 active skills across 17 independent packs.**
+
+Works with Claude Code, Codex, Grok Build (formerly Cursor), Gemini CLI, Hermes and OpenClaw.
 
 ## Start with one skill
 
@@ -43,12 +49,7 @@ Replace the placeholders with your actual task inputs, then ask your agent:
 
 > Use galleon-aave-position to inspect [Ethereum wallet address]. Show the current health factor and a scenario with a 20% collateral-price fall and 30 days of debt interest. Keep the plan unsigned.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/aave-health-mobile.svg">
-  <img src="docs/assets/aave-health.svg" width="800" alt="Aave example with fixed debt and a constant liquidation threshold. A 20% fall in collateral prices takes the health factor from 1.84 to 1.47.">
-</picture>
-
-In this example, only the collateral price changes. With debt and the liquidation threshold held fixed, 1.84 × 0.80 gives a health factor of 1.47 after rounding. The full prompt also asks the agent to account for interest.
+For example, a 20% fall in collateral prices takes a health factor of 1.84 to 1.47 before interest, assuming fixed debt and the same liquidation threshold. The full calculation also includes the cost of borrowing for 30 days.
 
 > Use lifi-cross-chain to reconcile [source transaction hash] from Base to Arbitrum. Check [recipient address], the destination token and the amount actually received.
 
