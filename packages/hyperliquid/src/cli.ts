@@ -7,8 +7,9 @@ import { readSkillFile } from "../../../scripts/content-pack/skill-file.ts";
 import { SKILL_CATALOG } from "./catalog.js";
 import { liquidationDistance, normalizeFunding, reviewTrade, sizeRisk, type PositionSide } from "./math.js";
 import { validateCorpus } from "./validation.js";
+import packageMetadata from "../package.json";
 
-const VERSION = "0.5.1";
+const VERSION = packageMetadata.version;
 type Flags = Map<string, string | true>;
 
 interface ParsedArgs {

@@ -5,8 +5,9 @@ import { fileURLToPath } from "node:url";
 import { readSkillFile } from "../../../scripts/content-pack/skill-file.ts";
 import { SKILL_CATALOG } from "./catalog.js";
 import { validateCorpus } from "../../../scripts/content-pack/validation.ts";
+import packageMetadata from "../package.json";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const version = "0.8.2";
+const version = packageMetadata.version;
 const print = (value: unknown) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
 try {
   const [command = "help", ...args] = process.argv.slice(2);

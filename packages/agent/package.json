@@ -39,7 +39,6 @@
     ".codex-plugin",
     "dist",
     "skills",
-    "!skills/**/*.test.ts",
     "llms.txt",
     "skills.sh.json",
     "SOURCES.md",
@@ -58,6 +57,6 @@
     "prepack": "bun run check",
     "validate": "bun ../../scripts/check-content-pack.ts --validate-only",
     "style": "bun ../../scripts/check-style.ts",
-    "test": "bun test skills/galleon-defi-agent-simulate/scripts/record.test.ts"
+    "test": "bun test test/record.test.ts"
   }
 }
