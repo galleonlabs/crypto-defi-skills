@@ -31,7 +31,7 @@ Check every address against the registry in Balancer's official exit guide, link
 | V3 | `Vault.isPoolInRecoveryMode(pool)` is true | Approve the BPT to the Router, then `Router.removeLiquidityRecovery(pool, exactBptAmountIn, minAmountsOut)`. Quote it with `queryRemoveLiquidityRecovery(pool, exactBptAmountIn)` as an `eth_call` from the zero address |
 | V3 | Paused, not in recovery mode | Anyone can call `Vault.enableRecoveryMode(pool)`. It goes first, as its own transaction; then use the recovery exit |
 | V2 | `pool.inRecoveryMode()` is true | `Vault.exitPool` with `userData = abi.encode(255, bptAmountIn)`. `queryExit` never works for kind 255, so compute each output as `balance × bptAmountIn / virtualSupply`, where virtual supply is `totalSupply` less any BPT the pool holds, and simulate the full call from the owner |
-| V2 | `inRecoveryMode()` is false, or reverts because the pool predates it | The pool type's normal proportional exit, quoted with `queryExit` |
+| V2 | Unpaused, with `inRecoveryMode()` either false or reverting because the pool predates it | The pool type's normal proportional exit, quoted with `queryExit` |
 | V2 | Paused, not in recovery mode | No exit until governance enables recovery mode. Say so; no other exit kind works |
 
 On the paused V3 Vault, proportional and deposit calls revert with `VaultPaused()` (`0xda9f8b34`). That rules out those calls, not the withdrawal: check the recovery route before telling anyone their funds are stuck.
