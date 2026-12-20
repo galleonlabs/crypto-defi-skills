@@ -25,7 +25,7 @@ npm install --global galleon-lp-skills
 - package: galleon-lp-skills
 - CLI: lp-skills
 - Uniswap interface link: lp-skills uniswap-link --help
-- discovery schema: https://schemas.agentskills.io/discovery/0.2.0/schema.json
+- discovery schema identifier (not a web page): https://schemas.agentskills.io/discovery/0.2.0/schema.json
 - source: https://github.com/galleonlabs/crypto-defi-skills
 
 ## Optional VFAT resource
@@ -39,6 +39,6 @@ Role-specific VFAT references live inside each canonical skill. They cover APR d
 - [uniswap-v3-liquidity](skills/uniswap-v3-liquidity/SKILL.md): NFT inventory, ticks, fees and range changes.
 - [aerodrome-slipstream](skills/aerodrome-slipstream/SKILL.md): Gauge custody, fee rights and exits.
 - [curve-liquidity](skills/curve-liquidity/SKILL.md): Ordered coin deposits, withdrawals and gauge claims.
-- [balancer-liquidity](skills/balancer-liquidity/SKILL.md): V2/V3 liquidity, BPT bounds and hooks.
-- [revert-position](skills/revert-position/SKILL.md): Indexed positions and unsigned plans.
+- [balancer-liquidity](skills/balancer-liquidity/SKILL.md): Withdrawals during the wind-down, including gauges, paused pools and recovery exits.
+- [revert-position](skills/revert-position/SKILL.md): Indexed positions, custody and approval requests.
 - [vfat-sickle](skills/vfat-sickle/SKILL.md): Farm economics, Sickle custody and automation permissions.

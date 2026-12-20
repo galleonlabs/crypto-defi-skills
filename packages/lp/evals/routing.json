@@ -551,7 +551,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "Query a Balancer V3 deposit and show my minimum BPT without signing Permit2.",
+    "prompt": "My Balancer V3 withdrawal query reverts with VaultPaused. Is my money stuck?",
     "expected": "balancer-liquidity",
     "mustNotInvoke": [
       "lp-plan"
@@ -567,7 +567,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "Explain the underlying tokens I receive when removing liquidity from a boosted Balancer pool.",
+    "prompt": "Explain which tokens I receive when I withdraw from a boosted Balancer pool.",
     "expected": "balancer-liquidity",
     "mustNotInvoke": [
       "lp-plan"
@@ -575,7 +575,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "This Balancer hook query fails; identify which liquidity plan is unsupported.",
+    "prompt": "My BPT is staked in a Balancer gauge. What do I unstake before I can withdraw?",
     "expected": "balancer-liquidity",
     "mustNotInvoke": [
       "lp-plan"
@@ -583,7 +583,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "Reconcile my Balancer deposit receipt against BPT minted and token balances.",
+    "prompt": "Reconcile my Balancer withdrawal receipt against the BPT burned and tokens received.",
     "expected": "balancer-liquidity",
     "mustNotInvoke": [
       "lp-plan"
@@ -599,7 +599,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "Revert returned an approval plan digest. Is that ready for the liquidity transaction?",
+    "prompt": "Revert gave me an approval link. Has my liquidity actually changed yet?",
     "expected": "revert-position",
     "mustNotInvoke": [
       "lp-plan"
@@ -607,7 +607,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "Prepare a Revert range move without borrowing or changing custody.",
+    "prompt": "Request a range move through Revert without borrowing or changing custody.",
     "expected": "revert-position",
     "mustNotInvoke": [
       "lp-plan"
@@ -615,7 +615,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "Revert indexes my pool but has no prepare capability. Show the supported path.",
+    "prompt": "Revert indexes my pool but offers no request tool for it. Show the supported path.",
     "expected": "revert-position",
     "mustNotInvoke": [
       "lp-plan"

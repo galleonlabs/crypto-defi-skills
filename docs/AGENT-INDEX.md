@@ -83,7 +83,7 @@ Prefer the named protocol procedure when it matches the task and deployment. Use
 | [`uniswap-v3-liquidity`](../packages/lp/skills/uniswap-v3-liquidity/SKILL.md) | Inspect or manage a Uniswap V3 NFT position | V3 manager calls, tick/fee/inventory accounting; v4 and gauge custody are separate |
 | [`aerodrome-slipstream`](../packages/lp/skills/aerodrome-slipstream/SKILL.md) | Inspect or manage Slipstream NFTs and gauge rewards | Base deployment, gauge custody, fees versus emissions and exit constraints |
 | [`curve-liquidity`](../packages/lp/skills/curve-liquidity/SKILL.md) | Inspect Curve pool accounting and an LP exit | Pool/coin identity, balances, gauge custody, expected withdrawal amounts and an unsigned exit plan |
-| [`balancer-liquidity`](../packages/lp/skills/balancer-liquidity/SKILL.md) | Inspect Balancer liquidity and pool exit limits | Pool/Vault identity, balances, recovery/paused state and version-specific exit quotation and constraints |
+| [`balancer-liquidity`](../packages/lp/skills/balancer-liquidity/SKILL.md) | Withdraw from a Balancer pool or gauge | Pool/Vault identity, gauge balance, recovery/paused state and the matching exit quotation; no deposits while Balancer winds down |
 | [`revert-position`](../packages/lp/skills/revert-position/SKILL.md) | Inspect a Revert-managed liquidity position | Underlying NFT identity, custody/automation permissions, fee/cost accounting and supported withdrawal evidence |
 | [`vfat-sickle`](../packages/lp/skills/vfat-sickle/SKILL.md) | Inspect a VFAT Sickle position and exit dependencies | Sickle ownership, strategy approvals, gauge balances, rewards and ordered unsigned exit dependencies |
 

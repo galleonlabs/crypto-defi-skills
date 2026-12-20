@@ -27,6 +27,8 @@ Preserve these current contract details:
 - Amounts are integer strings in token base units.
 - A concentrated create uses exactly one of `existingPool` or `newPool` and one of `priceBounds` or `tickBounds`.
 - `priceBounds` requires `quotedTokenAddress`. Display the returned adjusted range after tick snapping.
+- In Uniswap's own example the bounds are ratios of raw token units, not display prices: for UNI/USDT, `0.00000000000324` means 3.24 USDT per UNI. When the tokens have different decimals, send `tickBounds` from the range helper, or multiply a token1-per-token0 price by `10^(decimals1 - decimals0)`. Compare the returned `tickLower` and `tickUpper` with the plan before signing.
+- `newPool.initialPrice` is a `sqrtRatioX96` string, not a decimal price.
 - Approval responses contain `transactions[].transaction`, not a bare transaction array.
 - Approval responses can contain both onchain approvals and permit data.
 - A nonempty KYC or permission warning blocks the action; an empty transaction list alone does not prove eligibility.

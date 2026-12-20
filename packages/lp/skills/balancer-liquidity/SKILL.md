@@ -1,6 +1,6 @@
 ---
 name: balancer-liquidity
-description: "Use when adding to or exiting a Balancer V2 or V3 pool, reviewing BPT minima, Permit2, boosted assets or hook-dependent liquidity."
+description: "Use when withdrawing from a Balancer pool or gauge, or checking whether a position is staked, paused or in recovery mode. Balancer is winding down: no new deposits."
 license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
@@ -8,32 +8,46 @@ metadata:
   version: "0.8.2"
 ---
 
-# Balancer liquidity
+# Balancer withdrawals
 
-Produce a generation-specific liquidity plan with queried BPT or token limits. Balancer V2, V3 and CoW AMM pools can share SDK tooling while using different contracts and liquidity mechanics.
+Produce an unsigned withdrawal plan for one Balancer position, with minimum outputs taken from a current quote.
 
-## Identify the pool and inventory
+Balancer is winding down ([BIP-928](https://forum.balancer.fi/t/7107), approved 2026-09-29). Since 2026-10-30 every pool that can be paused is withdrawals only and bug bounty coverage has ended. The V3 Vault has been paused since 2026-11-30. Do not prepare a deposit. Some older V2 pools still accept joins onchain; that is not a reason to add liquidity.
 
-Collect chain, pool address/ID, owner, deposit or exit intent, amount vector and accepted slippage. Read the exact pool generation, token order, decimals, pool type and vault/router identities. For boosted pools identify the underlying and wrapped claim; for hooks record the actual hook and supported query behavior. Verify current deployment code, paused/recovery state and the user's BPT custody, including gauges or external wrappers.
+## Identify the position
 
-Use Balancer API pool data and onchain queries as described in [reads](references/reads.md). Balancer deprecated `@balancer/sdk` on 2026-10-28 and it receives no further updates: use it only at a pinned, reviewed version, and treat the onchain query result as authoritative when the two disagree. Keep one block/time context for the comparison. API metadata does not prove the pool is currently operable.
+Collect chain, owner, token address, amount and accepted slippage, then establish what the token is:
 
-## Query before construction
+- **Staked or not.** A gauge token answers `lp_token()` with the pool token (BPT). Unstake first; that returns BPT and does not exit the pool. Where `bal_pseudo_minter()` answers, the call is `withdraw(amount)`; other gauges take `withdraw(amount, true)`, which also claims rewards. An external wrapper has its own unstake step.
+- **Generation.** `getVault()` on the pool returns its V2 or V3 Vault; a V1 pool has no such function. A router, vault or query contract from another generation cannot exit the position.
+- **Token order.** Read it from the Vault, along with balances and any BPT the pool itself holds.
 
-For deposits choose the documented liquidity kind: unbalanced, proportional or single-token, as supported by that pool. Query exact amounts and sender/recipient context, not an arbitrary address. Record returned BPT and price impact. For exits use the corresponding removal query and preserve which tokens are actually returned.
+Check every address against the registry in Balancer's official exit guide, linked in [reads](references/reads.md).
 
-Derive minimum BPT or minimum token outputs from the user's limit with the SDK's `Slippage` utility. `Slippage.fromPercentage('1')` means one percent. For a query of 100 BPT and 1% limit, the floor is 99 BPT, before any different gas currency. Do not subtract fees already incorporated in the query twice.
+## Let the pool's state choose the call
 
-## Inspect the unsigned handoff
+| Pool | State | Exit |
+| --- | --- | --- |
+| V3 | `Vault.isPoolInRecoveryMode(pool)` is true | Approve the BPT to the Router, then `Router.removeLiquidityRecovery(pool, exactBptAmountIn, minAmountsOut)`. Quote it with `queryRemoveLiquidityRecovery(pool, exactBptAmountIn)` as an `eth_call` from the zero address |
+| V3 | Paused, not in recovery mode | Anyone can call `Vault.enableRecoveryMode(pool)`. It goes first, as its own transaction; then use the recovery exit |
+| V2 | `pool.inRecoveryMode()` is true | `Vault.exitPool` with `userData = abi.encode(255, bptAmountIn)`. `queryExit` never works for kind 255, so compute each output as `balance × bptAmountIn / virtualSupply`, where virtual supply is `totalSupply` less any BPT the pool holds, and simulate the full call from the owner |
+| V2 | `inRecoveryMode()` is false, or reverts because the pool predates it | The pool type's normal proportional exit, quoted with `queryExit` |
+| V2 | Paused, not in recovery mode | No exit until governance enables recovery mode. Say so; no other exit kind works |
 
-Return router, calldata, native value, token allowances, permit terms, recipient and calculated minima. Permit2 signing is an authorization action; do not call signing helpers merely to obtain a quote. Check that generation, hook data, token order and all addresses agree with the query. A V2 pool cannot use a V3 vault because the latter is newer.
+On the paused V3 Vault, proportional and deposit calls revert with `VaultPaused()` (`0xda9f8b34`). That rules out those calls, not the withdrawal: check the recovery route before telling anyone their funds are stuck.
 
-If hook queries fail, wrapper rates are stale, the selected kind is unsupported or assets are held by another contract, return the specific unresolved dependency. Never approximate missing support with a different pool's ABI. Re-query after approvals or changed balances. A mined liquidity receipt plus BPT/token deltas establishes the result; an SDK call object or a gauge deposit alone does not.
+## Set minimums and hand off
+
+Take the user's slippage off each quoted output. A 1% limit on 60 tokens gives a minimum of 59.4. Zero minimums need the user's explicit choice.
+
+Return the target contract, calldata, token order, minimums, recipient and any approval. V3 needs the BPT approved to the Router; a V2 exit burns BPT through the Vault and needs no approval. Boosted pools pay wrapper shares or inner pool tokens, not the underlying asset, so add each redemption as its own step.
+
+If a token's own contract blocks transfers, or the position sits in a wrapper you cannot read, return that specific dependency. Requote after any approval, unstake or changed balance. A mined receipt plus the BPT burned and token deltas establishes the withdrawal; an unstake alone does not.
 
 ## Worked result
 
-Synthetic deposit quote: 1,000 USDC and 1,000 DAI produce 100 BPT; user accepts 1% slippage and has approved token spending but has not signed Permit2. Return a 99-BPT minimum, the exact two-token order and unsigned permit/call requirements. Status is prepared, awaiting the user's existing wallet boundary. If current pool metadata says V2 but the proposed target is a V3 router, block that handoff and resolve the correct construction path.
+Synthetic V3 recovery exit: 100 BPT quotes 60 wrapped USDC and 39 wrapped USDT. The user accepts 1%, so the minimums are 59.4 and 38.61. The plan is three steps: approve 100 BPT to the Router, call `removeLiquidityRecovery`, then redeem the wrapper shares. Status is prepared. An earlier proportional query that reverted with `VaultPaused()` does not change this plan.
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer or change account authority.
+Reviewed 2026-12-19 against Balancer's exit guide and read-only calls to deployed contracts; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck pool state at the block you quote. Research adds no permission to trade, transfer or change account authority.

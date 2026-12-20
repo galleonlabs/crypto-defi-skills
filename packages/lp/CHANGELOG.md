@@ -2,6 +2,9 @@
 
 ## 0.8.2 - 2026-12-20
 
+- Balancer is winding down, so its skill now covers withdrawals only: gauge balances, paused pools and recovery exits. It no longer prepares deposits.
+- Revert now needs OAuth, and its tools queue an approval on revert.finance instead of returning a transaction. The skills ask for read access first and follow the request to its receipt.
+- Uniswap: send `tickBounds` from the range helper, because the API reads `priceBounds` as a ratio of raw token units.
 - Run the Uniswap v3 tick helper when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing before.
 
 ## 0.8.1 - 2026-12-13
