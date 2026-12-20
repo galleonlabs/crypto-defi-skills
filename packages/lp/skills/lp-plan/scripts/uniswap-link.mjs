@@ -162,7 +162,7 @@ function build(flags) {
       "exact-field",
     ].filter((key) => flags.has(key));
     if (forbidden.length > 0) throw new Error(`v2 does not accept --${forbidden[0]}`);
-    parts.push("version=v2");
+    parts.push("protocolVersion=v2");
     return `https://app.uniswap.org/positions/create?${parts.join("&")}`;
   }
 
@@ -217,7 +217,7 @@ function build(flags) {
     parts.push(`depositState=${queryJson({ exactField, exactAmounts: { [exactField]: amount } })}`);
   }
   if (hook !== undefined) parts.push(`hook=${encodeURIComponent(hook)}`);
-  parts.push("step=1");
+  parts.push(`protocolVersion=${version}`, "step=1");
   return `https://app.uniswap.org/positions/create?${parts.join("&")}`;
 }
 

@@ -87,7 +87,7 @@ Re-run the install command to install current names. Update saved prompts/config
 
 `lp-research` and `lp-operate` remain as install-compatible rename notices so marketplace listings and saved `npx skills add ... --skill lp-research` or `--skill lp-operate` commands still resolve. They are not a second analysis or execution workflow. Canonical names stay `lp-analyze` and `lp-execute`.
 
-For reproducible npm use, install `galleon-lp-skills@0.8.2`; for a moving npm release use `npm install --global galleon-lp-skills@latest`. Pin a reviewed release when integrating this corpus into a deployer catalog, and validate the installed payload before switching versions.
+For reproducible npm use, install `galleon-lp-skills@0.8.3`; for a moving npm release use `npm install --global galleon-lp-skills@latest`. Pin a reviewed release when integrating this corpus into a deployer catalog, and validate the installed payload before switching versions.
 
 ## CLI
 
@@ -95,7 +95,7 @@ For reproducible npm use, install `galleon-lp-skills@0.8.2`; for a moving npm re
 lp-skills catalog
 lp-skills validate .
 lp-skills uniswap-link --help
-lp-skills range --price 1.25 --width 10 --tick-spacing 60 --json
+lp-skills range --price 1.25 --width 10 --tick-spacing 60 --decimals0 18 --decimals1 18 --json
 lp-skills status --tick-current 100 --tick-lower 0 --tick-upper 200 --edge-buffer 20 --json
 lp-skills economics --capital 10000 --fees 120 --incentives 40 --costs 25 --days 30 --json
 ```

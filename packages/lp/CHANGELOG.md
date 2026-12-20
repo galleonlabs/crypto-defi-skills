@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.3 - 2026-12-20
+
+- The Uniswap link helper now opens the protocol version you asked for. Uniswap ignores the old parameter and opened v4 for a v3 or v2 position.
+- The position helper rejects a `null` or misspelled amount instead of counting it as zero, and lists the amounts it assumed were zero. An unknown cost could turn a loss into a gain.
+- The range helper and `lp-skills range` need both token decimals. Leaving them out used to assume 18 and give a wrong range for a USDC pair without a warning.
+- `lp-skills validate --json <path>` checks that path; it used to check its own files and pass.
+- The connection check names the chain it found when it does not match the one you asked for.
+- Leave unused source maps out of the npm package, which halves its size.
+
 ## 0.8.2 - 2026-12-20
 
 - Balancer is winding down, so its skill now covers withdrawals only: gauge balances, paused pools and recovery exits. It no longer prepares deposits.

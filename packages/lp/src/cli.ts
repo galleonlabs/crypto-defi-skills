@@ -35,7 +35,8 @@ function parseArgs(args: string[]): ParsedArgs {
     }
     const key = token.slice(2);
     const next = args[index + 1];
-    if (next !== undefined && !next.startsWith("--")) {
+    // --json takes no value, so a path after it stays a positional argument.
+    if (key !== "json" && next !== undefined && !next.startsWith("--")) {
       flags.set(key, next);
       index += 1;
     } else {
@@ -76,7 +77,7 @@ Usage:
   lp-skills show <skill>
   lp-skills validate [path] [--json]
   lp-skills uniswap-link --help
-  lp-skills range --price <n> --width <pct> --tick-spacing <n> [--decimals0 <n>] [--decimals1 <n>] [--json]
+  lp-skills range --price <n> --width <pct> --tick-spacing <n> --decimals0 <n> --decimals1 <n> [--json]
   lp-skills status --tick-current <n> --tick-lower <n> --tick-upper <n> [--edge-buffer <n>] [--json]
   lp-skills economics --capital <usd> --fees <usd> --days <n> [--incentives <usd>] [--costs <usd>] [--json]
 
@@ -155,8 +156,8 @@ async function main(): Promise<void> {
       price: numberFlag(parsed.flags, "price"),
       widthPercent: numberFlag(parsed.flags, "width"),
       tickSpacing: numberFlag(parsed.flags, "tick-spacing"),
-      decimals0: numberFlag(parsed.flags, "decimals0", 18),
-      decimals1: numberFlag(parsed.flags, "decimals1", 18),
+      decimals0: numberFlag(parsed.flags, "decimals0"),
+      decimals1: numberFlag(parsed.flags, "decimals1"),
     });
     if (json) printJson({ ok: true, result });
     else formatRecord(result);

@@ -2,8 +2,12 @@
 
 import { readFile } from "node:fs/promises";
 
+const REQUIRED = ["tickCurrent", "tickLower", "tickUpper", "positionAssetsUsd", "holdValueUsd"];
+const DEFAULT_ZERO = ["edgeBufferTicks", "claimableFeesUsd", "claimableIncentivesUsd", "realizedProceedsUsd", "looseResidueUsd", "costsUsd"];
+
+// Only an absent key takes the default. A null is an unknown value, not zero.
 function finite(input, key, fallback) {
-  const raw = input[key] ?? fallback;
+  const raw = Object.hasOwn(input, key) ? input[key] : fallback;
   if (typeof raw !== "number" || !Number.isFinite(raw)) throw new Error(`${key} must be a finite number`);
   return raw;
 }
@@ -24,6 +28,7 @@ async function main() {
   }
   const input = JSON.parse(source);
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("input must be a JSON object");
+  for (const key of Object.keys(input)) if (!REQUIRED.includes(key) && !DEFAULT_ZERO.includes(key)) throw new Error(`unknown field: ${key}`);
   const tickCurrent = finite(input, "tickCurrent");
   const tickLower = finite(input, "tickLower");
   const tickUpper = finite(input, "tickUpper");
@@ -57,6 +62,7 @@ async function main() {
       percentThroughRange: inRange ? ((tickCurrent - tickLower) / (tickUpper - tickLower)) * 100 : null,
     },
     accounting: {
+      assumedZero: DEFAULT_ZERO.filter((key) => key.endsWith("Usd") && !Object.hasOwn(input, key)),
       lpNetValueUsd,
       holdValueUsd,
       inventoryDivergencePercent: (positionAssetsUsd / holdValueUsd - 1) * 100,

@@ -37,6 +37,14 @@ function validate(root: string): { status: number | null; ok: boolean; issues: {
   return { status: result.exitCode, ...parsed };
 }
 
+test("a path after --json is still the corpus to check", async () => {
+  const root = await corpus("json-first");
+  await writeFile(resolve(root, "skills/fixture/SKILL.md"), "no frontmatter\n");
+  const result = Bun.spawnSync(["node", cli, "validate", "--json", root], { stdout: "pipe", stderr: "pipe" });
+  expect(result.exitCode).toBe(1);
+  expect(JSON.parse(result.stdout.toString())).toMatchObject({ ok: false, skillCount: 1 });
+});
+
 test("bundled CLI accepts a complete independent skill", async () => {
   const root = await corpus("valid");
   await writeFile(resolve(root, "skills/fixture/references/guide.md"), "[Detail](detail.md \"Local detail\")\n");

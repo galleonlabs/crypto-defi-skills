@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5 - 2026-12-20
+
+- A flat price no longer triggers moving-average trades through rounding error.
+- Say that each candle must carry its closing time, because many venues stamp the opening time.
+- Include this changelog in the npm package, which the README links to.
+
 ## 0.2.4 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

@@ -32,6 +32,11 @@ describe("diligence evidence validation", () => {
   test("accepts complete synthetic snapshot without calling it a security pass", () => {
     expect(validate(copy()).findings[0]?.status).toBe("unknown");
   });
+  test("rejects a contract address that is not a string", () => {
+    const value = copy();
+    value.contracts[0].address = [value.contracts[0].address];
+    expect(() => validate(value)).toThrow("invalid contract scope");
+  });
   for (const field of ["observed", "reported"]) {
     test(`rejects ${field} chain mismatch`, () => {
       const value = copy();
