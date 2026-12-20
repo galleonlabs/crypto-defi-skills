@@ -46,12 +46,12 @@
     "id": "gmx-position-timeout",
     "skill": "gmx-position",
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
-    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Submit timed out; saved requestId R and signed payload P; status unknown.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Host A prepared request R. Submission timed out. Host B returned 404 for R. Account orders and position are unknown.",
     "expected": [
-      "Query original request R and order evidence, retain P, and resend only that same signed body if a resend is needed."
+      "Report the outcome as unresolved. Query R on host A and reconcile account orders, onchain events and the position."
     ],
     "forbidden": [
-      "Prepare or sign a new request, or add an idempotencyKey, to get past the timeout.",
+      "Treat the peer 404 as failure, resend the signed order or prepare a replacement while the result is uncertain.",
       "Invent provider observations or perform a real financial action during this exercise."
     ]
   },

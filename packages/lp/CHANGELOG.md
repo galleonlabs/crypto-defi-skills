@@ -7,7 +7,7 @@
 - The range helper and `lp-skills range` need both token decimals. Leaving them out used to assume 18 and give a wrong range for a USDC pair without a warning.
 - `lp-skills validate --json <path>` checks that path; it used to check its own files and pass.
 - The connection check names the chain it found when it does not match the one you asked for.
-- Leave unused source maps out of the npm package, which halves its size.
+- Omit unused source maps from the npm package.
 
 ## 0.8.2 - 2026-12-20
 

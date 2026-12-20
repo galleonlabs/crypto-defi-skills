@@ -3,7 +3,7 @@
 ## 0.2.7 - 2026-12-20
 
 - Derive: `public/order_quote` takes a fully signed order, so it is no longer listed as an unsigned read. Withdrawals pay the owner wallet unless a `recipient` is signed.
-- GMX: `idempotencyKey` is gone and the API rejects it. Resend the same signed body instead of preparing a new order.
+- Keep GMX order status checks on the host that prepared the order. A different host can return `404` for a live request.
 - Jupiter: name the official CLI's keyless position read, and correct the MCP note (77 tools, none for Perps).
 
 ## 0.2.6 - 2026-12-13

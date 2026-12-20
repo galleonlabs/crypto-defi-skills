@@ -6,7 +6,7 @@
 - Wallet audit: check the output folder before any read, and reject times given in seconds.
 - Position sizing finishes for very large size decimals. `hl-skills validate --json <path>` checks that path instead of the installed skills. The market snapshot says why it failed.
 - Outcome deployer actions are live on mainnet although the docs still say testnet-only. Page sizes are stated per read: 500, 2000 for fills and 5000 for candles.
-- Ship CONTRIBUTING.md and SECURITY.md, which the README links to, and drop unused source maps, which halves the package.
+- Include the CONTRIBUTING.md and SECURITY.md files linked from the README. Omit unused source maps from the npm package.
 
 ## 0.5.0 - 2026-12-13
 

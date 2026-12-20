@@ -7,7 +7,7 @@
 - `doctor` reports the chain it found when it does not match the one you asked for.
 - `presence` no longer lists `ALCHEMY_NETWORK`, which the Alchemy CLI does not read.
 - Correct the Hermes `mcp test` exit codes, its access to Coinbase's remote server, and Morpho's production route.
-- Leave unused source maps out of the npm package, which halves its size.
+- Omit unused source maps from the npm package.
 
 ## 0.4.9 - 2026-12-13
 
