@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 - 2026-12-20
+
+- The order-book summary reports an order covered exactly by the visible levels as complete, instead of missing a rounding remainder.
+- Say that Polymarket's `fee-rate` is a flag, not a fee, and how to compute the real one.
+- Say that streamed book hashes have been empty since 18 December, and that from 29 December Polymarket accepts only the maximum pUSD allowance.
+
 ## 0.1.5 - 2026-12-20
 
 - Run the order-book summary when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing and exited 0 before.

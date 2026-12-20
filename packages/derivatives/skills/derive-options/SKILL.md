@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.2.6"
+  version: "0.2.7"
 ---
 
 # Derive options
@@ -16,13 +16,13 @@ Produce an option-specific Derive v3 decision with premium, Greeks, margin and e
 
 Collect exact instrument_name, side, quantity, public/subaccount identity, collateral and objective. Resolve the market's risk universe, option strike/type, exact expiry timestamp and settlement asset. Names encode an eight-digit expiry date, but the actual expiry time can vary by market; read `option_details.expiry` rather than applying a universal UTC hour.
 
-Use the current public ticker and dry-run APIs in [reads](references/reads.md), or existing properly scoped account reads. Record mark/index, bid/ask sizes, Greeks, fee quote and observation time. A mark is a valuation input, not executable depth. Keep decimal strings until calculation boundaries.
+Use the current public ticker API in [reads](references/reads.md), or existing properly scoped account reads. Record mark/index, bid/ask sizes, Greeks, fee quote and observation time. A mark is a valuation input, not executable depth. Keep decimal strings until calculation boundaries.
 
 ## Model premium and margin
 
 Separate premium paid/received, fees and notional. A fully paid long option's premium exposure differs from a short option's collateral and potentially large loss. Evaluate spot/volatility/time scenarios with the venue's matched margin manager and risk universe. The public margin simulation returns net margin; positive is headroom. It excludes open-order margin, so include pending-order obligations from account evidence before claiming account readiness.
 
-A dry-run `public/order_quote` is an estimate, not a trade. For a requested unsigned order, show subaccount, exact instrument, amount, direction, limit, max fee, reduce-only/time-in-force and expiry. Session creation or Trade/Admin scope changes are distinct authority actions; never create keys for research.
+A dry-run `public/order_quote` is an estimate, but it takes a fully signed order that could also be submitted, so leave it out of research and treat it as a signing step. For a requested unsigned order, show subaccount, exact instrument, amount, direction, limit, max fee, reduce-only/time-in-force and expiry. Session creation or Trade/Admin scope changes are distinct authority actions; never create keys for research.
 
 ## Reconcile lifecycle
 
@@ -36,4 +36,4 @@ Synthetic long call: quantity 2, premium 120 each, fee 3 total. Initial premium 
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
+Primary documentation and source reviewed 2026-12-19; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.

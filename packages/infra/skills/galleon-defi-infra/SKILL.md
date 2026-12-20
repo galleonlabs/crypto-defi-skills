@@ -2,9 +2,9 @@
 name: galleon-defi-infra
 description: Set up and diagnose DeFi agent infrastructure, RPC access, managed wallets, payment permissions and Hermes tool connections. Use when onboarding or resolving connection failures before protocol-specific activity; market-data methodology belongs to the data workflow.
 license: MIT
-compatibility: Portable instructions; optional diagnostics require Node.js 20+ and public network access.
+compatibility: Portable instructions. The optional diagnostic needs public network access and Bun, or Node.js 20+ through the npm CLI.
 metadata:
-  version: "0.4.9"
+  version: "0.4.10"
   author: Galleon Labs
 ---
 

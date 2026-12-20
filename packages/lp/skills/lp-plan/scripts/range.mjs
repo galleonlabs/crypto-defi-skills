@@ -83,15 +83,16 @@ function parse(args) {
     if (key === "--help") return new Map([["help", true]]);
     const value = args[index + 1];
     if (value === undefined || value.startsWith("--")) throw new Error(`${key} requires a value`);
+    if (flags.has(key.slice(2))) throw new Error(`${key} was given twice`);
     flags.set(key.slice(2), value);
     index += 1;
   }
   return flags;
 }
 
-function readNumber(flags, key, fallback) {
+function readNumber(flags, key) {
   const raw = flags.get(key);
-  if (raw === undefined && fallback !== undefined) return fallback;
+  if (raw === undefined || raw.trim() === "") throw new Error(`--${key} is required`);
   const value = Number(raw);
   if (!Number.isFinite(value)) throw new Error(`--${key} must be a finite number`);
   return value;
@@ -100,7 +101,7 @@ function readNumber(flags, key, fallback) {
 function main() {
   const flags = parse(process.argv.slice(2));
   if (flags.has("help")) {
-    process.stdout.write("Usage: node scripts/range.mjs --price <token1-per-token0> --width <percent-per-side> --tick-spacing <integer> [--decimals0 <integer>] [--decimals1 <integer>]\n");
+    process.stdout.write("Usage: node scripts/range.mjs --price <token1-per-token0> --width <percent-per-side> --tick-spacing <integer> --decimals0 <integer> --decimals1 <integer>\n");
     return;
   }
   const allowed = new Set(["price", "width", "tick-spacing", "decimals0", "decimals1"]);
@@ -108,8 +109,8 @@ function main() {
   const price = readNumber(flags, "price");
   const width = readNumber(flags, "width");
   const spacing = readNumber(flags, "tick-spacing");
-  const decimals0 = readNumber(flags, "decimals0", 18);
-  const decimals1 = readNumber(flags, "decimals1", 18);
+  const decimals0 = readNumber(flags, "decimals0");
+  const decimals1 = readNumber(flags, "decimals1");
   if (price <= 0) throw new Error("price must be greater than 0");
   if (width <= 0 || width >= 100) throw new Error("width must be greater than 0 and less than 100");
   if (!Number.isInteger(spacing) || spacing <= 0) throw new Error("tick-spacing must be a positive integer");

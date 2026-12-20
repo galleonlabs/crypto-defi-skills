@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { readSkillFile } from "../../../scripts/content-pack/skill-file.ts";
 import { credentialPresence, diagnoseRpc, SKILL_CATALOG } from "./index.js";
 import { validate } from "./validate.js";
-const VERSION = "0.4.9";
+import packageMetadata from "../package.json";
+const VERSION = packageMetadata.version;
 const HELP = `defi-infra-skills ${VERSION}
   catalog [--json]
   show <skill-name>

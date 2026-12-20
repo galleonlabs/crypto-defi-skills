@@ -1,11 +1,11 @@
 # Read recipes and sources
 
-Reviewed 2026-10-25. These recipes establish documented interfaces, not a live account or executed outcome.
+Reviewed 2026-12-19. These recipes establish documented interfaces, not a live account or executed outcome.
 
 Current HTTP base `https://api.derive.xyz/v3`, with documented JSON-RPC/HTTP POST method schemas:
 
 - `public/get_ticker`: exact `instrument_name`; returns mark/index/book/Greeks.
-- `public/order_quote`: unsigned prospective-order estimate; no account authentication required by the documented public path.
+- `public/order_quote`: dry-run estimate. It needs no login, but its payload is the same fully signed order that `private/order` accepts until `signature_expiry_sec`, so it is not an unsigned read. For research use the ticker, the order book, the instrument's fee fields and `public/get_margin`. `max_fee` is per unit of volume, not a total.
 - `public/get_margin`: fully simulated portfolio with chosen margin manager/type; excludes open-order margin.
 - Existing scoped `private/get_subaccount`, `private/get_order`, positions and history corroborate account outcomes.
 

@@ -11,6 +11,7 @@ import {
   partitionChanges,
   publishedRoots,
   unpublishedDirectories,
+  unpublishedFiles,
   unpublishedPrefixes,
 } from "./drift.ts";
 import { packages } from "../workspaces.ts";
@@ -48,9 +49,10 @@ describe("published surface", () => {
     expect(unpublishedPrefixes("packages/yield", ["dist", "skills", "llms.txt"])).toEqual([
       "packages/yield/evals/",
       "packages/yield/test/",
+      ...unpublishedFiles.map((name) => `packages/yield/${name}`),
     ]);
-    expect(unpublishedPrefixes("packages/yield", ["dist", "skills", "evals/"])).toEqual(["packages/yield/test/"]);
-    expect(unpublishedPrefixes("packages/yield", ["dist", "./evals/**", "test/*.json"])).toEqual([]);
+    expect(unpublishedPrefixes("packages/yield", ["dist", "skills", "evals/", "AGENTS.md"])).not.toContain("packages/yield/AGENTS.md");
+    expect(unpublishedPrefixes("packages/yield", ["dist", "./evals/**", "test/*.json", ...unpublishedFiles])).toEqual([]);
   });
 
   test("splits a diff into published and unpublished paths", () => {

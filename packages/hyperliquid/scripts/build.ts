@@ -18,7 +18,6 @@ run(process.execPath, [
   "--target=node",
   "--format=esm",
   "--outdir=dist",
-  "--sourcemap=external",
 ]);
 run("bunx", ["tsc", "-p", "tsconfig.build.json"]);
 

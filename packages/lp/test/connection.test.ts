@@ -30,8 +30,20 @@ test("RPC diagnostic performs only the two allowed reads and returns limited evi
 test("RPC diagnostic refuses missing configuration and wrong chain before further reads", async () => {
   await expect(diagnose({ ...base, url: undefined })).rejects.toThrow("MISSING_RPC_URL");
   const mock = fixture("0x1");
-  await expect(diagnose({ ...base, fetcher: mock.fetcher })).rejects.toThrow("CHAIN_MISMATCH");
+  await expect(diagnose({ ...base, fetcher: mock.fetcher })).rejects.toMatchObject({ message: "CHAIN_MISMATCH", observedChainId: "1" });
   expect(mock.methods).toEqual(["eth_chainId"]);
+});
+
+test("the command names the chain it found without printing the endpoint", async () => {
+  const server = Bun.serve({ port: 0, hostname: "127.0.0.1", fetch: async (request) => Response.json({ jsonrpc: "2.0", id: (await request.json()).id, result: "0x2105" }) });
+  try {
+    const child = Bun.spawn(["node", resolve(import.meta.dirname, "../skills/lp-setup/scripts/connection.mjs"), "--chain-id", "1"], { env: { PATH: process.env.PATH ?? "", LP_RPC_URL: `${server.url}private-token` }, stdout: "pipe" });
+    const output = await new Response(child.stdout).text();
+    expect(await child.exited).toBe(1);
+    expect(JSON.parse(output)).toEqual({ ok: false, error: { code: "CHAIN_MISMATCH" }, observedChainId: "8453", walletReadiness: "not-tested" });
+  } finally {
+    server.stop(true);
+  }
 });
 
 test("RPC diagnostic rejects stale/future/malformed blocks and remote errors", async () => {

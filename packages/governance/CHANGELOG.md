@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 - 2026-12-20
+
+- Say that npm's default OpenZeppelin Contracts release is the audited 5.6.1; 5.7.0 is unaudited and tagged `dev`.
+- Note that the Cactus (formerly Tally) docs carry an out-of-date warning.
+
 ## 0.2.3 - 2026-12-13
 
 - Point the attribution link at the governance pack, not the data pack.

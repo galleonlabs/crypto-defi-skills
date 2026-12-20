@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 - 2026-12-20
+
+- The evidence validator rejects a contract address given as a list.
+
 ## 0.2.10 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

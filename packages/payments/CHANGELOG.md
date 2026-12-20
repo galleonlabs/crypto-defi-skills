@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 - 2026-12-20
+
+- Warn that Coinbase is retiring Agentic Wallet and the `awal` CLI, with a 15 January 2027 deadline to withdraw funds.
+- Link the x402 specification at its home, `x402-foundation/x402`, and correct when `auth-capture` was added.
+
 ## 0.3.3 - 2026-12-20
 
 - Run the ERC-20 receipt verifier when its skill folder is a symlink, as `npx skills add` installs it for Claude Code. It printed nothing and exited 0 before.

@@ -52,7 +52,7 @@ Reviewed 2026-09-27. Public yields REST has no pinned semantic API version; reta
 - [DefiLlama API index](https://api-docs.defillama.com/): free and Pro endpoint separation, pools and history.
 - [Yield adapter schema and methodology](https://github.com/DefiLlama/yield-server): APY units, optional decomposition, underlying tokens and lending TVL.
 - [Provider update cadence](https://docs.llama.fi/faqs/frequently-asked-questions): nominal frequency, not per-row freshness proof.
-- [Public yields API](https://yields.llama.fi/pools): live snapshot surface used by the recipe.
+- [Public yields API](https://yields.llama.fi/pools): live snapshot surface used by the recipe; free, marked deprecated by the provider (checked 2026-12-20).
 
 ## Release verification 2026-09-27
 
@@ -83,3 +83,8 @@ Verified 2026-11-22. The public product ticker supplies the last USD trade price
 - DefiLlama MCP still returns 401 without OAuth. The official setup skill at `11d6839d3601` changed only its tool count (23 to 28); `resolve_entity`, `get_protocol_metrics`, `get_yield_pools` and `get_token_prices` remain documented.
 - AIXBT v3 OpenAPI (`3.0.0-draft.1`) still uses `x-api-key`, `{data, meta}` envelopes, `meta.nextCursor` and deprecated `occurredAt`; MCP initialize still works without signing in.
 - Yearn and GoldRush docs links now carry the trailing slash their servers redirect to.
+
+## Upstream recheck, 2026-12-20
+
+- DefiLlama's [free API reference](https://api-docs.defillama.com/llms-free.txt) marks `/pools` and `/chart/{pool}` as deprecated; both still answered. Its [full reference](https://api-docs.defillama.com/llms.txt) puts the paid key in the `x-api-key` header.
+- CoinGecko without a key rejected two contract addresses in one token-price request (HTTP 400, error 10012) and every `/onchain` request (HTTP 401).

@@ -70,7 +70,7 @@
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   },
   {
-    "prompt": "Diagnose a GMX submit timeout using the original requestId and idempotency key.",
+    "prompt": "Diagnose a GMX submit timeout using the original requestId and signed payload.",
     "expected": "gmx-position",
     "mustNotInvoke": [
       "galleon-defi-derivatives"

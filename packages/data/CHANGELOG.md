@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.3 - 2026-12-20
+
+- The yield screen rejects an empty or non-plain minimum TVL. An unset shell variable used to remove the size floor without a word. Its output now shows the chain, token and minimum it used.
+- Say that DefiLlama has deprecated its free yields endpoints, and where the paid ones are. Its paid key belongs in the `x-api-key` header.
+- Say that CoinGecko without a key accepts one contract address per request and refuses its onchain endpoints.
+- Omit unused source maps from the npm package.
+
 ## 0.8.2 - 2026-12-13
 
 - Drop the duplicate corpus-validator shim; the CLI imports the shared validator directly.

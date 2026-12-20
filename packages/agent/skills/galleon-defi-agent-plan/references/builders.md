@@ -24,7 +24,7 @@ For operation-specific V3/V4 details, use the dedicated installed lending skill 
 
 ## Broad platform CLIs
 
-[Alchemy CLI](https://www.alchemy.com/docs/alchemy-cli) combines public data, simulations, wallet signing and administration. Inspect version, JSON schemas and actual available flags. Limit a planning request to data/build/simulation operations; do not use a swap, bridge, send, wallet-creation or app-management command as a lookup. `alchemy evm contract call` is state-changing despite its name. Generic `evm rpc` also permits write methods; schema inspection and a method allowlist are required. CLI availability alone proves none of its permissions.
+[Alchemy CLI](https://www.alchemy.com/docs/alchemy-cli) combines public data, wallet signing and administration. Inspect version, JSON schemas and actual available flags. Limit a planning request to data and build operations; its `evm simulate` commands call methods Alchemy retired on 2026-09-30. Do not use a swap, bridge, send, wallet-creation or app-management command as a lookup. `alchemy evm contract call` is state-changing despite its name. Generic `evm rpc` also permits write methods; schema inspection and a method allowlist are required. CLI availability alone proves none of its permissions.
 
 [WalletConnect Agent SDK](https://github.com/WalletConnect/agent-sdk) is marked beta. Its documented pipe/agent `send-transaction` route may automatically bridge when destination ETH is insufficient. A send-only budget does not authorize that extra transfer. Preflight gas and use a reviewed path with no implicit funding, or report the absent supported mode rather than inventing a disabling flag. Sessions persist; `whoami --json` is inspection, while connection and signing establish different rights.
 

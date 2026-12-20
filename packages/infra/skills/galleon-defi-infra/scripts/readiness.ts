@@ -8,6 +8,8 @@ export type ReadinessReport = {
   ok: boolean;
   code: "ready" | "missing_rpc" | "invalid_config" | "http_error" | "rpc_error" | "invalid_response" | "request_failed" | "chain_mismatch" | "stale_block" | "future_block";
   chainId?: number;
+  /** The chain the endpoint reported, as a decimal string. Present only on `chain_mismatch`. */
+  observedChainId?: string;
   blockNumber?: string;
   blockAgeSeconds?: number;
   requests: number;
@@ -93,7 +95,7 @@ export async function diagnoseRpc(
   };
   try {
     const chain = quantity(await rpc("eth_chainId", []));
-    if (chain !== BigInt(input.chainId)) return fail("chain_mismatch");
+    if (chain !== BigInt(input.chainId)) return { ...fail("chain_mismatch"), observedChainId: chain.toString() };
     const block = object(await rpc("eth_getBlockByNumber", ["latest", false]));
     const height = quantity(block.number);
     const timestamp = quantity(block.timestamp);
@@ -106,7 +108,7 @@ export async function diagnoseRpc(
   }
 }
 
-const PRESENCE_KEYS = ["DEFI_RPC_URL", "ALCHEMY_API_KEY", "ALCHEMY_NETWORK"] as const;
+const PRESENCE_KEYS = ["DEFI_RPC_URL", "ALCHEMY_API_KEY"] as const;
 /** Values, names supplied by callers, filesystem paths and provider errors never enter this output. */
 export function credentialPresence(environment: Record<string, string | undefined>): Record<string, boolean> {
   return Object.fromEntries(PRESENCE_KEYS.map((key) => [key, Boolean(environment[key]?.trim())]));

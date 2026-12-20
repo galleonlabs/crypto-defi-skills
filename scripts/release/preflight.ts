@@ -2,12 +2,13 @@ import { spawnSync } from "node:child_process";
 
 export type ReleaseRun = { headSha: string; status: string; conclusion: string | null };
 
-export function requireSuccessfulRun(runs: readonly ReleaseRun[], revision: string): void {
+export function requireSuccessfulRun(runs: readonly ReleaseRun[], revision: string, workflow: string): void {
   const current = runs.filter((run) => run.headSha === revision);
   // gh returns newest first. A previous success cannot authorize a failing rerun.
   const latest = current[0];
   if (!latest || latest.status !== "completed" || latest.conclusion !== "success") {
-    throw new Error(`Release requires successful CI for ${revision}; wait for the latest exact-commit run`);
+    const next = latest ? "wait for or fix the latest run" : `none has started; run: gh workflow run ${workflow} --ref main`;
+    throw new Error(`Release requires a successful ${workflow} run for ${revision}; ${next}`);
   }
 }
 
@@ -51,8 +52,8 @@ export function preflight(root: string, name: string, version: string, { allowEx
   if (capture("git", ["status", "--porcelain"], root)) throw new Error("Release requires a clean Git checkout");
   const revision = capture("git", ["rev-parse", "HEAD"], root);
   const release = `${name}@${version}`;
-  requireSuccessfulRun(JSON.parse(capture("gh", ["run", "list", "--workflow", "ci.yml", "--commit", revision, "--limit", "10", "--json", "headSha,status,conclusion"], root)), revision);
-  requireSuccessfulRun(JSON.parse(capture("gh", ["run", "list", "--workflow", "discovery.yml", "--commit", revision, "--limit", "10", "--json", "headSha,status,conclusion"], root)), revision);
+  requireSuccessfulRun(JSON.parse(capture("gh", ["run", "list", "--workflow", "ci.yml", "--commit", revision, "--limit", "10", "--json", "headSha,status,conclusion"], root)), revision, "ci.yml");
+  requireSuccessfulRun(JSON.parse(capture("gh", ["run", "list", "--workflow", "discovery.yml", "--commit", revision, "--limit", "10", "--json", "headSha,status,conclusion"], root)), revision, "discovery.yml");
   requireDiscovery(JSON.parse(capture("gh", ["release", "view", `agent-skills-${revision}`, "--json", "isDraft,tagName,assets"], root)), revision);
   requireDiscoveryTag(capture("git", ["ls-remote", "--tags", "origin", `refs/tags/agent-skills-${revision}`, `refs/tags/agent-skills-${revision}^{}`], root), revision);
   const lookup = spawnSync("npm", ["view", release, "version", "--json", "--registry=https://registry.npmjs.org"], { cwd: root, encoding: "utf8", timeout: 120_000 });

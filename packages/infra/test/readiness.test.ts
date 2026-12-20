@@ -21,7 +21,7 @@ test("only two read methods, redirect refusal, redacted output", async () => {
 });
 test("wrong chain stops immediately", async () => {
   const { transport, calls } = fake(["0x1"]);
-  expect((await diagnoseRpc({ rpcUrl: url, chainId: 8453 }, transport, now)).code).toBe("chain_mismatch");
+  expect(await diagnoseRpc({ rpcUrl: url, chainId: 8453 }, transport, now)).toEqual({ ok: false, code: "chain_mismatch", observedChainId: "1", requests: 1 });
   expect(calls).toHaveLength(1);
 });
 test("bad configuration cannot hit network; loopback supports local nodes", async () => {
@@ -68,8 +68,8 @@ test("oversized response rejected without echo", async () => {
   expect((await diagnoseRpc({ rpcUrl: url, chainId: 1 }, transport, now)).code).toBe("invalid_response");
 });
 test("presence emits fixed names and booleans only", () => {
-  const report = credentialPresence({ DEFI_RPC_URL: url, ALCHEMY_API_KEY: "private-secret", ALCHEMY_NETWORK: " ", PRIVATE_KEY: "private-secret", "private-secret": "secret" });
-  expect(report).toEqual({ DEFI_RPC_URL: true, ALCHEMY_API_KEY: true, ALCHEMY_NETWORK: false });
+  const report = credentialPresence({ DEFI_RPC_URL: url, ALCHEMY_API_KEY: " ", PRIVATE_KEY: "private-secret", "private-secret": "secret" });
+  expect(report).toEqual({ DEFI_RPC_URL: true, ALCHEMY_API_KEY: false });
   expect(JSON.stringify(report)).not.toContain("private-secret");
 });
 test("unresponsive transport times out without another request", async () => {

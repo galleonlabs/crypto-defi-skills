@@ -55,7 +55,7 @@ export function summarizeBook(book, { assetId, shares, nowMs, maxAgeMs }) {
     assetId, observedAtMs, comparedAtMs: nowMs, ageMs, maxAgeMs, freshness,
     bestBid, bestAsk, spread: bestBid === null || bestAsk === null ? null : bestAsk - bestBid,
     crossed, hash: typeof book.hash === "string" ? book.hash : null,
-    hypotheticalBuy: { requestedShares: shares, filledShares, remainingShares, grossCost, vwap: filledShares ? grossCost / filledShares : null, complete: remainingShares === 0 },
+    hypotheticalBuy: { requestedShares: shares, filledShares, remainingShares, grossCost, vwap: filledShares ? grossCost / filledShares : null, complete: remainingShares <= shares * 1e-12 },
     usableForCurrentResearch: freshness === "fresh" && !crossed && bestAsk !== null && bestBid !== null,
     limitations: ["Approximate research arithmetic; not executable amounts", "Excludes fees and later book changes", "Does not establish eligibility, probability, resolution or execution"],
   };

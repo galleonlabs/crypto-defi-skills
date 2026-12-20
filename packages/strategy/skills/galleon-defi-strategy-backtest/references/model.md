@@ -24,7 +24,7 @@ The engine accepts one asset's consecutive daily USD observations. The CLI also 
 }
 ```
 
-Values above illustrate shape; they are not live Bitcoin evidence. Use exact ISO UTC midnight dates, 2 to 10,000 rows in ascending consecutive-day order, and finite prices from `1e-12` to `1e12`. No observation may be later than the retrieval time. Identity uses lowercase provider namespace and an opaque ID. Non-synthetic sources must be HTTPS without URL credentials, query strings or fragments; retain safe normalized parameters separately in the research record. Optional `rawSha256` identifies original response bytes. A synthetic dataset must explicitly set `synthetic: true` and a `fixture:<name>` source.
+Values above illustrate shape; they are not live Bitcoin evidence. Stamp each candle with the time it closed. Many venues stamp a daily candle with its opening time: move those one day later and drop the unfinished day, or the rule acts on a close nobody knew yet. The engine cannot tell the two apart. Use exact ISO UTC midnight dates, 2 to 10,000 rows in ascending consecutive-day order, and finite prices from `1e-12` to `1e12`. No observation may be later than the retrieval time. Identity uses lowercase provider namespace and an opaque ID. Non-synthetic sources must be HTTPS without URL credentials, query strings or fragments; retain safe normalized parameters separately in the research record. Optional `rawSha256` identifies original response bytes. A synthetic dataset must explicitly set `synthetic: true` and a `fixture:<name>` source.
 
 ## Strategy specification
 
@@ -55,7 +55,7 @@ Contributions are optional positive cash deposits at unique observation dates. W
 
 Buy fill = mark × (1 + slippage rate). Sell fill = mark × (1 - slippage rate). Fee = traded notional × fee rate. An all-cash buy uses notional = available cash / (1 + fee rate); quantity = notional / buy fill. An all-unit sale returns quantity × sell fill minus its fee. Fractional spot units are allowed; there is no shorting or leverage.
 
-SMA includes the current observation in its trailing average; equality targets cash. Warmup observations remain cash. DCA decisions occur on indices 0, N, 2N and so forth, with fills on indices 1, N+1, 2N+1. The benchmark uses the same dates, costs and deposits and invests available cash at the next observation under its standing buy rule.
+SMA includes the current observation in its trailing average. The close must exceed that average by more than rounding error (a relative 1e-12); equality targets cash. Warmup observations remain cash. DCA decisions occur on indices 0, N, 2N and so forth, with fills on indices 1, N+1, 2N+1. The benchmark uses the same dates, costs and deposits and invests available cash at the next observation under its standing buy rule.
 
 ## Returns and drawdown
 

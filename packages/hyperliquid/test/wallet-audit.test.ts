@@ -197,3 +197,33 @@ test("standalone options reject missing network, duplicate flags and non-zoned t
     ["example", "--private-key", "not-a-key", "--out", "/tmp/unused"],
   ]) { const r = spawnSync("node", [script, ...args, "--json"], { encoding: "utf8" }); expect(r.status).toBe(1); expect(JSON.parse(r.stdout).ok).toBe(false); }
 });
+
+test("outcome, borrowed and zero-price settlement rows do not stop the report", () => {
+  const c = copy();
+  change(c, "userFillsByTime", (rows) => { rows.push({ ...rows[0], coin: "#10", px: "0", tid: 999001, oid: 999002, hash: `0x${"9".repeat(64)}` }); });
+  change(c, "spotClearinghouseState", (state) => {
+    state.balances.push({ coin: "#10", total: "5", hold: "0" });
+    state.balances.push({ coin: "USDC", token: 0, total: "-12.5", hold: "-1", borrowed: "12.5" });
+  });
+  change(c, "frontendOpenOrders", (rows) => { rows.push({ ...rows[0], coin: "#10", oid: 999003 }); });
+  const r = analyzeCapture(c);
+  expect(r.outcome.fillCount).toBe(3); expect(r.outcome.observedNetUsdc).toBe("34.75");
+  expect(r.exposure.spotTokenBalances).toContainEqual({ coin: "#10", token: null, total: "5", hold: "0", borrowed: null });
+  expect(r.exposure.spotTokenBalances).toContainEqual({ coin: "USDC", token: 0, total: "-12.5", hold: "-1", borrowed: "12.5" });
+  expect(r.openOrders.orders.find((o: any) => o.coin === "#10").scope).toBe("outcome");
+  expect(renderReport(r)).toContain("34.75");
+});
+
+test("capture rejects an unusable output folder and times in seconds before any read", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "hl-audit-args-"));
+  try {
+    const script = join(root, "skills/hyperliquid-wallet-audit/scripts/wallet-audit.mjs");
+    const capture = (out: string, start: string) => {
+      const r = spawnSync("node", [script, "capture", "--address", fixture.scope.address, "--network", "mainnet", "--start", start, "--end", "2026-10-02T00:00:00Z", "--out", out, "--json"], { encoding: "utf8" });
+      expect(r.status).toBe(1); return JSON.parse(r.stdout).error.message;
+    };
+    expect(capture(directory, "2026-10-01T00:00:00Z")).toBe("--out must be a new directory");
+    expect(capture(join(directory, "missing/out"), "2026-10-01T00:00:00Z")).toBe("the parent of --out does not exist");
+    expect(capture(join(directory, "out"), "1790812800")).toContain("milliseconds, not seconds");
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});

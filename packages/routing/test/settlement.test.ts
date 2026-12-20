@@ -15,6 +15,11 @@ test("rejects floating point raw amounts and invalid token identities", () => {
   expect(run({ ...base, receivedRaw: 1 }).status).not.toBe(0);
   expect(run({ ...base, expectedToken: "USDC" }).status).not.toBe(0);
 });
+test("a zero minimum cannot turn an empty delivery into a met one", () => {
+  const result = run({ ...base, minimumRaw: "0", receivedRaw: "0" });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toContain("minimumRaw must be above zero");
+});
 
 test("standalone CLI supports relative path and help without exposing malformed input", () => {
   const cwd = `${import.meta.dirname}/../skills/lifi-cross-chain`;

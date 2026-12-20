@@ -4,7 +4,7 @@ description: "Reconcile a Hyperliquid account, position, order, TWAP, fill, fund
 license: MIT
 compatibility: "Requires read-only Hyperliquid API access and the user account address. The bundled funding script needs Node.js 20 or newer."
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
   protocol: "hyperliquid"
 ---
 

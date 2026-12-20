@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-agent-skills",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Construct unsigned DeFi plans and verify exact transaction simulation evidence.",
   "type": "module",
   "license": "MIT",
@@ -57,6 +57,6 @@
     "prepack": "bun run check",
     "validate": "bun ../../scripts/check-content-pack.ts --validate-only",
     "style": "bun ../../scripts/check-style.ts",
-    "test": "bun test skills/galleon-defi-agent-simulate/scripts/record.test.ts"
+    "test": "bun test test/record.test.ts"
   }
 }

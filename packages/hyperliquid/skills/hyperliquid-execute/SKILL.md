@@ -4,7 +4,7 @@ description: "Carry out one user-requested Hyperliquid exchange action through t
 license: MIT
 compatibility: "Requires current read access and a trusted signer boundary that supports the action: an approved API wallet for trading, the account owner's wallet for user-signed actions. Never imports or stores a private key."
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
   protocol: "hyperliquid"
 ---
 

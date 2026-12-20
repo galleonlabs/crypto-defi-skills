@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { assessSimulationRecord, type SimulationRecord } from "./record.ts";
+import { assessSimulationRecord, type SimulationRecord } from "../skills/galleon-defi-agent-simulate/scripts/record.ts";
 
 function record(): SimulationRecord {
   const tx = { from: `0x${"1".repeat(40)}`, to: `0x${"2".repeat(40)}`, value: "0", data: "0x12345678" };
@@ -79,7 +79,7 @@ test("malformed JSON diagnostic never echoes private input", async () => {
   const privateMarker = "private-example-value-must-not-leak";
   try {
     await writeFile(file, `{ "secret": "${privateMarker}", invalid-json }`);
-    const processResult = Bun.spawnSync([process.execPath, new URL("./record.ts", import.meta.url).pathname, file]);
+    const processResult = Bun.spawnSync([process.execPath, new URL("../skills/galleon-defi-agent-simulate/scripts/record.ts", import.meta.url).pathname, file]);
     expect(processResult.exitCode).toBe(1);
     const output = `${processResult.stdout.toString()}${processResult.stderr.toString()}`;
     expect(output).toContain("Invalid record JSON");

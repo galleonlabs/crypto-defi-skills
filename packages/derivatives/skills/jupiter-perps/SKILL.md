@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.2.6"
+  version: "0.2.7"
 ---
 
 # Jupiter perps
@@ -26,7 +26,7 @@ Read active trigger requests separately from current position exposure. For incr
 
 ## Return the unsigned decision
 
-Show position/account identities, slot, leverage assumptions, cost sources, pending requests and missing evidence. Preparation must use the currently supported official UI or a verified program integration; the linked third-party IDL parsing example is community code, not a guaranteed maintained signing service. Keep signing and instruction submission outside research.
+Show position/account identities, slot, leverage assumptions, cost sources, pending requests and missing evidence. The official `@jup-ag/cli` (pre-v1) reads positions without a key, and its `--dry-run` returns an unsigned preview. Otherwise preparation uses the supported official UI or a verified program integration; the linked third-party IDL parsing example is community code, not a guaranteed maintained signing service. Keep signing and instruction submission outside research.
 
 If a request disappears, distinguish executed/rejected/closed using its transaction and current Position/ATA balances; do not infer fill from disappearance alone. On timeout reconcile the original signature before retrying. Unsupported API, stale custody data or unknown program version remains a named capability gap.
 

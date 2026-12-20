@@ -8,10 +8,59 @@ function run(script: string, args: string[], input?: string) {
 
 test("portable range script returns snapped ticks", () => {
   const script = resolve(import.meta.dirname, "../skills/lp-plan/scripts/range.mjs");
-  const result = run(script, ["--price", "1", "--width", "10", "--tick-spacing", "60"]);
+  const result = run(script, ["--price", "1", "--width", "10", "--tick-spacing", "60", "--decimals0", "18", "--decimals1", "18"]);
   expect(result.status).toBe(0);
   const output = JSON.parse(result.stdout) as { ok: boolean; tickLower: number; tickUpper: number };
   expect(output).toEqual(expect.objectContaining({ ok: true, tickLower: -1080, tickUpper: 960 }));
+});
+
+test("range script and library agree on a known 18/6-decimal range", async () => {
+  // Worked separately: price 3000 with 18/6 decimals is 3e-9 raw, and log(3e-9) / log(1.0001) is about -196256.4.
+  const script = resolve(import.meta.dirname, "../skills/lp-plan/scripts/range.mjs");
+  const expected = { tickCurrent: -196257, tickLower: -197340, tickUpper: -195300 };
+  const result = run(script, ["--price", "3000", "--width", "10", "--tick-spacing", "60", "--decimals0", "18", "--decimals1", "6"]);
+  expect(result.status).toBe(0);
+  const output = JSON.parse(result.stdout);
+  expect(output).toMatchObject(expected);
+  expect(output.snappedPriceLower).toBeCloseTo(2691.914, 3);
+  expect(output.snappedPriceUpper).toBeCloseTo(3301.0555, 3);
+  const { buildRange } = await import("../src/math.ts");
+  expect(buildRange({ price: 3000, widthPercent: 10, tickSpacing: 60, decimals0: 18, decimals1: 6 })).toMatchObject(expected);
+});
+
+test("range script needs both token decimals, once each", () => {
+  const script = resolve(import.meta.dirname, "../skills/lp-plan/scripts/range.mjs");
+  const base = ["--price", "3000", "--width", "10", "--tick-spacing", "60"];
+  for (const [args, message] of [
+    [[], "--decimals0 is required"],
+    [["--decimals0", "18"], "--decimals1 is required"],
+    [["--decimals0", "", "--decimals1", "6"], "--decimals0 is required"],
+    [["--decimals0", "18", "--decimals0", "6", "--decimals1", "6"], "--decimals0 was given twice"],
+  ] as const) {
+    const result = run(script, [...base, ...args]);
+    expect(result.status).toBe(1);
+    expect(JSON.parse(result.stdout).error).toBe(message);
+  }
+});
+
+test("position script adds every income line, subtracts costs and names what it assumed", () => {
+  const script = resolve(import.meta.dirname, "../skills/lp-monitor/scripts/position.mjs");
+  const range = { tickCurrent: 10, tickLower: 0, tickUpper: 100 };
+  const full = { ...range, positionAssetsUsd: 950, holdValueUsd: 1000, claimableFeesUsd: 80, claimableIncentivesUsd: 5, realizedProceedsUsd: 7, looseResidueUsd: 3, costsUsd: 60 };
+  const result = run(script, ["--input", "-"], JSON.stringify(full));
+  expect(result.status).toBe(0);
+  const { accounting } = JSON.parse(result.stdout);
+  expect(accounting).toMatchObject({ lpNetValueUsd: 985, assumedZero: [] });
+  expect(accounting.netResultVsHoldPercent).toBeCloseTo(-1.5, 10);
+
+  const partial = run(script, ["--input", "-"], JSON.stringify({ ...range, positionAssetsUsd: 950, holdValueUsd: 1000, claimableFeesUsd: 80 }));
+  expect(JSON.parse(partial.stdout).accounting.assumedZero).toEqual(["claimableIncentivesUsd", "realizedProceedsUsd", "looseResidueUsd", "costsUsd"]);
+
+  for (const [change, message] of [[{ costsUsd: null }, "costsUsd must be a finite number"], [{ costUsd: 60 }, "unknown field: costUsd"]] as const) {
+    const rejected = run(script, ["--input", "-"], JSON.stringify({ ...full, ...change }));
+    expect(rejected.status).toBe(1);
+    expect(JSON.parse(rejected.stdout).error).toBe(message);
+  }
 });
 
 test("portable position script keeps the upper tick exclusive", () => {
@@ -39,7 +88,7 @@ test("portable position script keeps the upper tick exclusive", () => {
 test("portable range script floors a boundary price to its protocol tick", () => {
   const script = resolve(import.meta.dirname, "../skills/lp-plan/scripts/range.mjs");
   for (const [price, tick] of [["0.6065458221578348", -5000], ["1.0005001000100004", 4]] as const) {
-    const result = run(script, ["--price", price, "--width", "10", "--tick-spacing", "1"]);
+    const result = run(script, ["--price", price, "--width", "10", "--tick-spacing", "1", "--decimals0", "18", "--decimals1", "18"]);
     expect(result.status).toBe(0);
     const output = JSON.parse(result.stdout) as { tickCurrent: number; tickLower: number; tickUpper: number };
     expect(output.tickCurrent).toBe(tick);
@@ -188,7 +237,7 @@ test("portable Uniswap link script builds the documented v2 route", () => {
   ]);
   expect(result.status).toBe(0);
   expect(result.stdout.trim()).toBe(
-    "https://app.uniswap.org/positions/create?currencyA=0x1111111111111111111111111111111111111111&currencyB=0x2222222222222222222222222222222222222222&chain=ethereum&version=v2",
+    "https://app.uniswap.org/positions/create?currencyA=0x1111111111111111111111111111111111111111&currencyB=0x2222222222222222222222222222222222222222&chain=ethereum&protocolVersion=v2",
   );
 });
 
@@ -223,6 +272,16 @@ test("portable Uniswap link script preserves v4 hook and dynamic-fee terms", () 
     tickSpacing: 60,
     isDynamic: true,
   });
+});
+
+test("portable Uniswap link script opens the version it was asked for", () => {
+  // Uniswap opens v4 when the link carries no protocolVersion, so every link must name it.
+  const script = resolve(import.meta.dirname, "../skills/lp-plan/scripts/uniswap-link.mjs");
+  for (const version of ["v3", "v4"]) {
+    const result = run(script, ["--version", version, "--chain", "base", "--currency-a", "NATIVE", "--currency-b", "0x2222222222222222222222222222222222222222", "--fee", "500", "--tick-spacing", "10", "--full-range"]);
+    expect(result.status).toBe(0);
+    expect(new URL(result.stdout.trim()).searchParams.get("protocolVersion")).toBe(version);
+  }
 });
 
 test("portable Uniswap link script rejects reversed or equal range bounds", () => {

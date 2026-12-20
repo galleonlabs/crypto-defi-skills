@@ -25,7 +25,7 @@ Network bounds: at most two sequential requests; five seconds each including bod
 | --- | --- |
 | `ready` | Endpoint reports the intended chain and a sufficiently recent latest block |
 | `missing_rpc` / `invalid_config` | Supply or correct private endpoint/chain/threshold configuration |
-| `chain_mismatch` | Wrong network; no second RPC call is made |
+| `chain_mismatch` | Wrong network, named in `observedChainId`; no second RPC call is made |
 | `stale_block` / `future_block` | Investigate provider lag, local clock, sequencer state or threshold |
 | `http_error` / `rpc_error` | Check account access, quota and provider health without exposing response details |
 | `invalid_response` / `request_failed` | Unsupported response, oversized body, transport failure or timeout |

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.2.6"
+  version: "0.2.7"
 ---
 
 # GMX position
@@ -24,9 +24,11 @@ For a proposed change show size delta, collateral delta, acceptable price, execu
 
 ## Track original identity
 
-Preserve API `requestId` and the reviewed idempotency key, then any order key and transaction hashes. Query status for that original request. Relay accepted is not keeper filled; an order can remain pending, cancel or fail. Reconcile final order events, actual position size/collateral and fees. A stop order is contingent execution, not a guaranteed loss cap.
+Record the API host that prepared the order, its `requestId`, any order key and transaction hashes. Use that host for submission and status checks. A peer can return `404` because it has no record of the request.
 
-On timeout, rate limits or ambiguous acknowledgement inspect the original request and onchain order before resubmitting. Do not generate a fresh idempotency key to bypass uncertainty. Report partial fills or missing position evidence explicitly.
+After a timeout, query `fetchOrderStatus({ requestId })` on the original host. Check the account’s orders, onchain events and current position before considering a replacement. If the outcome is unclear, report it as unresolved and stop. Do not resend the signed order or prepare another while the first could still execute.
+
+Relay acceptance alone cannot confirm a fill. Reconcile keeper execution with the change in position size, collateral and fees. Report partial fills or missing evidence. A stop order can fail to execute.
 
 ## Worked result
 
@@ -34,4 +36,4 @@ Synthetic request to reduce a $10,000 long by $4,000 is accepted by relay, but t
 
 ## Sources and limits
 
-Primary documentation and source reviewed 2026-10-25; no account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.
+Order status guidance rechecked against the GMX API documentation on 2026-12-20. No account authorization, signing or financial action was tested. [Read recipes and current primary sources](references/reads.md) ship with this skill. Recheck supported deployments and schemas before a consequential handoff. Research adds no permission to trade, transfer, vote or change account authority.

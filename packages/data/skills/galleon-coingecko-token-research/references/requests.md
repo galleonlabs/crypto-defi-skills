@@ -10,7 +10,7 @@ GET /coins/{platform}/contract/{address}
 GET /simple/token_price/{platform}?contract_addresses={address}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true
 ```
 
-Use a cached platform map if available. The contract route resolves provider identity; the price route returns an address-keyed object. Request at most ten addresses for an ordinary comparison, with a 15-second timeout, no redirects, and no automatic retries. The endpoint's provider limit is not a reason to fetch unrelated assets.
+Use a cached platform map if available. The contract route resolves provider identity; the price route returns an address-keyed object. Without a key, send one address per request; CoinGecko rejects more with HTTP 400 (error 10012). With a Demo or Pro key, request at most ten for an ordinary comparison. Use a 15-second timeout, no redirects, and no automatic retries. The endpoint's provider limit is not a reason to fetch unrelated assets.
 
 A keyless public connectivity example, if the provider currently permits public access:
 
@@ -21,7 +21,7 @@ curl --fail --silent --show-error --max-time 15 --max-redirs 0 \
 
 This is Ethereum USDC, chain 1, and does not identify an arbitrary user token. Public access can be rejected or throttled; do not claim Demo authentication was tested by this request. For key-bearing requests use a maintained SDK or existing protected HTTP tool.
 
-For unlisted assets use the official onchain token/pool endpoints only after resolving the separate network ID via `/onchain/networks`. Inspect contract identity, reserve USD, per-pool volume and observation timestamps. Record whether price comes from an aggregate or a particular pool; a token with one thin pool cannot support a large exit estimate.
+For unlisted assets use the official onchain token/pool endpoints only after resolving the separate network ID via `/onchain/networks`. These endpoints need a Demo or Pro key; requests without one return 401. Inspect contract identity, reserve USD, per-pool volume and observation timestamps. Record whether price comes from an aggregate or a particular pool; a token with one thin pool cannot support a large exit estimate.
 
 Freshness: compute retrieval UNIX seconds minus `last_updated_at`. A missing, non-finite, future or overly old timestamp fails a strict freshness request; don't silently substitute retrieval time. CoinGecko historical chart sampling also differs by range and plan, so a sampled point is not an exact transaction-time valuation.
 

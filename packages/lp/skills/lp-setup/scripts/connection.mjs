@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { realpathSync } from "node:fs";
 
 const quantity = (value) => typeof value === "string" && /^0x(?:0|[1-9a-f][0-9a-f]*)$/i.test(value);
-const failure = (code) => { throw new Error(code); };
+const failure = (code, evidence = {}) => { throw Object.assign(new Error(code), evidence); };
 
 export async function diagnose({ url, expectedChainId, maxAgeSeconds = 180, timeoutMs = 10000, fetcher = fetch, now = Date.now() }) {
   if (!/^[1-9][0-9]*$/.test(String(expectedChainId)) || !Number.isFinite(maxAgeSeconds) || maxAgeSeconds < 1) failure("INVALID_INPUT");
@@ -24,7 +24,7 @@ export async function diagnose({ url, expectedChainId, maxAgeSeconds = 180, time
   }
   const chain = await read("eth_chainId", [], 1);
   if (!quantity(chain)) failure("MALFORMED_CHAIN_ID");
-  if (BigInt(chain) !== BigInt(expectedChainId)) failure("CHAIN_MISMATCH");
+  if (BigInt(chain) !== BigInt(expectedChainId)) failure("CHAIN_MISMATCH", { observedChainId: BigInt(chain).toString() });
   const block = await read("eth_getBlockByNumber", ["latest", false], 2);
   if (!block || !quantity(block.number) || !quantity(block.timestamp) || !/^0x[0-9a-f]{64}$/i.test(block.hash ?? "")) failure("MALFORMED_BLOCK");
   const seconds = Number(BigInt(block.timestamp));
@@ -52,7 +52,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
     }
   } catch (error) {
     const allowed = new Set(["INVALID_INPUT", "MISSING_RPC_URL", "INVALID_RPC_URL", "RPC_UNAVAILABLE", "RPC_HTTP_ERROR", "MALFORMED_RPC_RESPONSE", "INVALID_RPC_RESPONSE", "MALFORMED_CHAIN_ID", "CHAIN_MISMATCH", "MALFORMED_BLOCK", "FUTURE_BLOCK", "STALE_BLOCK"]);
-    process.stdout.write(`${JSON.stringify({ ok: false, error: { code: allowed.has(error.message) ? error.message : "DIAGNOSTIC_FAILED" }, walletReadiness: "not-tested" })}\n`);
+    process.stdout.write(`${JSON.stringify({ ok: false, error: { code: allowed.has(error.message) ? error.message : "DIAGNOSTIC_FAILED" }, observedChainId: error.observedChainId, walletReadiness: "not-tested" })}\n`);
     process.exitCode = 1;
   }
 }

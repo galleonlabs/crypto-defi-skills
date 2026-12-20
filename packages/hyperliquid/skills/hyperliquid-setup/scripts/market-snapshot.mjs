@@ -68,4 +68,4 @@ async function main() {
   const result = summarize(meta, book, values.coin, values.fixture ? "fixture" : "live");
   console.log(JSON.stringify({ network: values.network, endpoint: endpoints[values.network], requests, ...result }, null, 2));
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) main().catch(() => { console.error("Market snapshot unavailable. Check network, exact coin/DEX, response shape, and freshness; no trading request was made."); process.exitCode = 1; });
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) main().catch((error) => { console.error(`Market snapshot unavailable: ${error instanceof SyntaxError ? "invalid JSON" : error.message}. No trading request was made.`); process.exitCode = 1; });

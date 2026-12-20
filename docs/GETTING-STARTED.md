@@ -12,7 +12,13 @@ This example installs the Aave V3 position workflow using the [Agent Skills inst
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position
 ```
 
-Choose your receiving agent when prompted. Keep the skill's references and scripts with its `SKILL.md`; they supply the mechanics and examples the procedure needs. Installing a skill does not connect a wallet or provider.
+Choose your receiving agent when prompted. The installer needs Node.js 22.20 or later. When an agent runs it without a terminal, name the client and skip the prompts:
+
+```bash
+npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position --agent codex -y
+```
+
+Keep the skill's references and scripts with its `SKILL.md`; they supply the mechanics and examples the procedure needs. Installing a skill does not connect a wallet or provider.
 
 Then ask your agent:
 

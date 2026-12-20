@@ -27,6 +27,11 @@ test("missing liquidity stays unknown and partial depth stays partial", () => {
   expect(empty.hypotheticalBuy.vwap).toBeNull();
   expect(empty.hypotheticalBuy.complete).toBe(false);
 });
+test("an order covered exactly by two levels is complete despite float rounding", () => {
+  const asks = [{ price: "0.50", size: "0.7" }, { price: "0.55", size: "0.1" }];
+  expect(summarizeBook({ ...book, bids: [], asks }, { ...options, shares: 0.8 }).hypotheticalBuy.complete).toBe(true);
+  expect(summarizeBook({ ...book, bids: [], asks }, { ...options, shares: 0.9 }).hypotheticalBuy.complete).toBe(false);
+});
 test("stale, missing, future and crossed evidence cannot be a current quote", () => {
   for (const [timestamp, expected] of [["1791446300000", "stale"], [undefined, "unknown"], ["1791446500000", "future"]]) {
     const result = summarizeBook({ ...book, timestamp }, options);

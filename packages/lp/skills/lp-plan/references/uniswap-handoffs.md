@@ -41,7 +41,7 @@ Do not hardcode the API host, chain list, or endpoint contract as timeless. Load
 
 For a manual wallet handoff, the planner may generate a link to the Uniswap position creation interface. The link prefills terms; it does not approve, sign, submit, or prove a position was created.
 
-At the reviewed source version, the create route is `https://app.uniswap.org/positions/create` and accepts chain, ordered currencies, fee data, range state, deposit state, and an optional v4 hook. Treat this query contract as mutable and verify it against the current official skill before use.
+At the reviewed source version, the create route is `https://app.uniswap.org/positions/create` and accepts the protocol version (`protocolVersion`, default v4), chain, ordered currencies, fee data, range state, deposit state, and an optional v4 hook. Treat this query contract as mutable and verify it against the current official skill before use.
 
 Use the bundled helper to avoid malformed JSON query values:
 

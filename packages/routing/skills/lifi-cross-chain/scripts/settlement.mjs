@@ -16,6 +16,7 @@ export function settlement(input) {
   if (!addr.test(expectedToken) || !addr.test(receivedToken)) throw new Error('EVM token addresses required');
   if (expectedChain !== receivedChain || expectedToken.toLowerCase() !== receivedToken.toLowerCase()) { result.state = 'asset-mismatch'; return result; }
   if (typeof minimumRaw !== 'string' || typeof receivedRaw !== 'string' || !/^\d+$/.test(minimumRaw) || !/^\d+$/.test(receivedRaw)) throw new Error('Raw amounts must be unsigned integer strings');
+  if (BigInt(minimumRaw) === 0n) throw new Error('minimumRaw must be above zero');
   result.minimumMet = BigInt(receivedRaw) >= BigInt(minimumRaw);
   result.state = result.minimumMet ? 'reported-delivery-awaiting-chain-proof' : 'below-minimum';
   return result;

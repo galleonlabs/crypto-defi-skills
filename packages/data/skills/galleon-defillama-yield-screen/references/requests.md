@@ -1,6 +1,8 @@
 # Bounded yield retrieval
 
-Use an existing official DefiLlama tool with current schema first. Public REST is separate from paid MCP/Pro credentials. The public yields service serves `/pools` and `/chart/{pool}`; it needs no key. GET one snapshot with a 20-second timeout and 25MB cap:
+Use an existing official DefiLlama tool with current schema first. Public REST is separate from paid MCP/Pro credentials. The free `https://yields.llama.fi/pools` and `/chart/{pool}` need no key, but [DefiLlama marks both as deprecated](https://api-docs.defillama.com/llms-free.txt) and says they will shut down soon (checked 2026-12-20). With a DefiLlama API key, use `https://pro-api.llama.fi/yields/v1/pools` and `/yields/v1/chart/{pool}` with the key in the `x-api-key` header. If the free host stops answering, report the gap; do not switch to paid access automatically.
+
+GET one snapshot with a 20-second timeout and 25MB cap:
 
 ```sh
 curl --fail --silent --show-error --max-time 20 --max-redirs 0 --max-filesize 25000000 \
@@ -8,7 +10,7 @@ curl --fail --silent --show-error --max-time 20 --max-redirs 0 --max-filesize 25
 bun scripts/screen.ts pools.json Base 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 1000000 base aave-v3
 ```
 
-Run from this skill directory. The helper reads only the supplied JSON; it never fetches or loads credentials. It caps input size and returns at most five rows; a longer shortlist needs your own transparent filter. The final optional argument restricts the exact project slug (`aave-v3` here); omit it for a cross-protocol screen. It does not infer a lending category from a token. Inspect its JSON summary, including exclusions. The example address is Base native USDC; confirm it against the issuer before consequential use.
+Run from this skill directory. The helper reads only the supplied JSON; it never fetches or loads credentials. It caps input size and returns at most five rows; a longer shortlist needs your own transparent filter. The final optional argument restricts the exact project slug (`aave-v3` here); omit it for a cross-protocol screen. It does not infer a lending category from a token. Write the minimum TVL as a plain number: `1000000`, not an empty value, `1e6` or `$1m`. Inspect its JSON summary, including the filters it applied and the exclusions. The example address is Base native USDC; confirm it against the issuer before consequential use.
 
 For native USDC on Solana, run this against the same snapshot:
 

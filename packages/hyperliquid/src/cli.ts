@@ -7,8 +7,9 @@ import { readSkillFile } from "../../../scripts/content-pack/skill-file.ts";
 import { SKILL_CATALOG } from "./catalog.js";
 import { liquidationDistance, normalizeFunding, reviewTrade, sizeRisk, type PositionSide } from "./math.js";
 import { validateCorpus } from "./validation.js";
+import packageMetadata from "../package.json";
 
-const VERSION = "0.5.0";
+const VERSION = packageMetadata.version;
 type Flags = Map<string, string | true>;
 
 interface ParsedArgs {
@@ -33,7 +34,8 @@ function parseArgs(args: string[]): ParsedArgs {
     }
     const key = token.slice(2);
     const next = args[index + 1];
-    if (next !== undefined && !next.startsWith("--")) {
+    // --json takes no value, so a path after it stays a positional argument.
+    if (key !== "json" && next !== undefined && !next.startsWith("--")) {
       flags.set(key, next);
       index += 1;
     } else {

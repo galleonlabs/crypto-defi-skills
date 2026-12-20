@@ -26,7 +26,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 ## Browse the npm corpus
 
 ```bash
-npx --package galleon-defi-strategy-skills@0.2.4 defi-strategy-skills catalog --json
+npx --package galleon-defi-strategy-skills@0.2.5 defi-strategy-skills catalog --json
 ```
 
 The [skill](skills/galleon-defi-strategy-backtest/SKILL.md) turns an idea into a supported strategy specification, validates evidence and reports the limitations of the result. It includes a deterministic executable and a clearly labeled synthetic example.

@@ -107,7 +107,8 @@ function simulate(dataset, spec, strategy) {
     else if (strategy.type === 'sma' && i >= strategy.period - 1) {
       let sum = 0;
       for (let j = i - strategy.period + 1; j <= i; j++) sum += dataset.candles[j].close;
-      const bullish = row.close > sum / strategy.period;
+      // The sum carries rounding error, so a flat price can sit just above its own average.
+      const bullish = row.close > (sum / strategy.period) * (1 + 1e-12);
       if (bullish) pending = { side: 'buy', decisionAt: row.timestamp };
       else pending = { side: 'sell', decisionAt: row.timestamp };
     }

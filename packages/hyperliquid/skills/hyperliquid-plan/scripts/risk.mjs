@@ -84,7 +84,8 @@ function main() {
   let scaled = Math.floor(rawSize * factor);
   let size = scaled / factor;
   while (size > rawSize && scaled > 0) {
-    scaled -= 1;
+    // Above 2^53 a step of 1 is lost to rounding and the loop would never end.
+    scaled -= Math.max(1, scaled * Number.EPSILON / 2);
     size = scaled / factor;
   }
   const entryNotionalUsd = size * entryPrice;

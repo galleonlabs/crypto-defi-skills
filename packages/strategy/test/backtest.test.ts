@@ -60,6 +60,19 @@ test('SMA waits for warmup, makes next-bar buy and sell, and has no future leaka
   const prefix = runBacktest(series([100, 120, 80, 60]), input);
   expect(prefix.equityCurve).toEqual(report.equityCurve.slice(0, 4));
 });
+test('a flat price never trades, whatever its rounding error', () => {
+  for (const price of [0.1, 0.3, 1.1, 100.1]) for (const period of [3, 7, 10]) {
+    const report = runBacktest(series(Array(12).fill(price)), { ...spec(), feeBps: 10, strategy: { type: 'sma', period } });
+    expect(report.trades).toHaveLength(0);
+    expect(report.metrics.timeWeightedReturnPct).toBe(0);
+  }
+});
+test('without deposits the time-weighted return is the plain return on the starting cash', () => {
+  const input = load('sma'), { metrics } = runBacktest(load('synthetic-daily'), input);
+  expect(input.contributions ?? []).toEqual([]);
+  expect(metrics.tradeCount).toBeGreaterThan(0);
+  expect(metrics.timeWeightedReturnPct).toBeCloseTo((metrics.endingEquityUsd / input.initialCashUsd - 1) * 100, 10);
+});
 test('final bullish signal is not executed without a next observation', () => {
   const report = runBacktest(series([100, 90, 100]), { ...spec(), strategy: { type: 'sma', period: 2 } });
   expect(report.trades).toHaveLength(0);

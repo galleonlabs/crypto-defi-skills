@@ -19,7 +19,7 @@ bun run pack
 
 Read the affected package's `AGENTS.md`. The required CI gate is `bun run check`, `bun run evals` and `bun run smoke`. `check` runs type checks, standalone corpus validation, builds, discovery, package-qualified release drift and only the tests named in `gateTests` in `scripts/workspaces.ts` (release integrity, validation boundaries and security), each with its reason. `evals` validates the offline routing and behavior fixtures. `bun run test` is the optional full suite, and each pack's own `check` still runs its full tests before `npm pack`/publish. Fetch tags before using the drift gate. Preserve unrelated work and record the exact source revision when reporting a result.
 
-After skill edits, run `validate-agent-skills packages/<pack>/skills`. It is a separate contributor tool, not an npm dependency. `bun run smoke` installs every packed tarball in a clean consumer and runs its CLI. `bun run smoke:registry <pack>` compares an already published exact release with source, so run it after publication or against an unchanged release checkout.
+After skill edits, run the `skills-ref` validator [linked below](#reusable-cloud-development-setup) on each changed skill folder. Maintainers also run `validate-agent-skills`, a local tool that is not published. `bun run smoke` installs every packed tarball in a clean consumer and runs its CLI. `bun run smoke:registry <pack>` compares an already published exact release with source, so run it after publication or against an unchanged release checkout.
 
 `bun run link-health` checks reference URLs separately from ordinary offline tests. A protected or rate-limited URL is not proof of a dead provider; investigate its actual response and owning source.
 

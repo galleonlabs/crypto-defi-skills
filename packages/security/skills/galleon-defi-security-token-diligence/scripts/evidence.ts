@@ -333,7 +333,8 @@ export function validate(value: unknown): Report {
       "contract",
     );
     assert(
-      ADDRESS.test(contract.address) &&
+      typeof contract.address === "string" &&
+        ADDRESS.test(contract.address) &&
         [
           "token",
           "implementation",

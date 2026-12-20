@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires read-only chain access for current position state. The bundled position script needs Node.js 20 or newer."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.2"
+  version: "0.8.3"
   protocols: "uniswap-v2,uniswap-v3,uniswap-v4,aerodrome,slipstream"
 ---
 
@@ -42,7 +42,7 @@ Reuse the requested account or position identity, then verify it from current re
 7. Quote each candidate action and apply [action policy](references/action-policy.md). Do not rebalance because a threshold fired without an economic case.
 8. Emit [monitor output](references/output-contract.md).
 
-Use `node scripts/position.mjs --help` for range state and balance-sheet arithmetic. It does not fetch chain data and does not choose an action.
+Use `node scripts/position.mjs --help` for range state and balance-sheet arithmetic. It does not fetch chain data and does not choose an action. It rejects `null` and unknown fields, and lists every amount you left out under `assumedZero`: if one of those is unknown rather than zero, report the net result as unknown.
 
 ## Hard rules
 

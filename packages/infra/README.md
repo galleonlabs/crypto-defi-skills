@@ -21,12 +21,12 @@ Choose the receiving agent in the installer. Keep the skill's references and scr
 
 > Use galleon-defi-infra to check my existing DeFi tool setup for Base reads. Identify missing capabilities, runtime requirements and the smallest next setup step. Keep credentials private.
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
+Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
 
 ## Install
 
 ```bash
-npm install -g galleon-defi-infra-skills@0.4.9
+npm install -g galleon-defi-infra-skills@0.4.10
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-infra
 ```
 
@@ -45,7 +45,9 @@ defi-infra-skills doctor --chain-id 8453 --rpc-env DEFI_RPC_URL --json
 
 Supply `DEFI_RPC_URL` through your private environment. The doctor checks chain ID and latest-block freshness with two bounded read-only RPC requests. It prints no endpoint, key or provider error body. `presence` checks whether known variables are set; it does not authenticate. A non-ready doctor exits nonzero.
 
-No wallet creation, login, funding, signing or payment occurs when installing or validating this pack. The references explain operator-driven onboarding through upstream tools, including current availability limits. Coinbase for Agents' remote MCP uses an allowlist that now includes Hermes; custom clients outside it can use the official CLI. Current wallet setup uses hosted Wallet MCP with OAuth and separate write approvals. Legacy `awal` and payments-MCP installations remain a compatibility path with unavailable primary quickstarts; do not migrate accounts during diagnosis.
+No wallet creation, login, funding, signing or payment occurs when installing or validating this pack. The references explain operator-driven onboarding through upstream tools, including current availability limits. Coinbase for Agents' remote MCP uses an allowlist that now includes Hermes; custom clients outside it can use the official CLI. Current wallet setup uses hosted Wallet MCP; whether a write waits for the user's approval depends on the session's mode.
+
+Coinbase is retiring Agentic Wallet (also called Payments MCP) and the `awal` CLI. If you still hold funds in one, [withdraw them by 15 January 2027](https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp#migrate-from-payments-mcp); connecting Wallet MCP does not move them.
 
 See [sources and versions](SOURCES.md), [release notes](CHANGELOG.md), and [readiness details](skills/galleon-defi-infra/references/readiness.md). For development run `bun run check`; for the whole monorepo use its root release instructions.
 
