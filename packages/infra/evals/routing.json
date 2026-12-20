@@ -78,7 +78,7 @@
     "reason": "Missing connector and provider selection belong to general infrastructure setup."
   },
   {
-    "prompt": "Inspect an existing legacy awal installation with missing primary docs; verify only its installed read capability.",
+    "prompt": "Inspect an existing awal installation that Coinbase is retiring; verify only its installed read capability.",
     "expected": "galleon-coinbase-agentkit-readiness",
     "mustNotInvoke": [
       "galleon-defi-infra"

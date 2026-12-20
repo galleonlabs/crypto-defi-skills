@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable instructions for official Superfluid contracts, @sfpro/sdk, metadata and existing read-only EVM tools. No signer or adapter runtime is included.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.3.3"
+  version: "0.3.4"
 ---
 
 # Superfluid flows and distribution
@@ -26,7 +26,7 @@ Resolve user rate, unit/time period, proposed end or monitoring obligation, maxi
 
 Calculate projected exhaustion from spendable real-time funding and aggregate outgoing obligations. Do not spend the liquidation/deposit buffer twice or subtract it twice from a balance already reported as available. Use actual contract read semantics, current required buffer and conservative incoming assumptions. Show missing buffer/rate reads rather than inferring a deadline from an ERC20 `balanceOf` snapshot.
 
-Inspect old and proposed operator permissions: permitted create/update/delete operations, token/sender scope, rate allowance, caller and expiry if the chosen permission layer supports it. A CFA operator permission is different from ERC20 allowance and smart-wallet session limits. A unlimited flow allowance or automatic replenishment can outlive the user's one-time budget.
+Inspect old and proposed operator permissions: permitted create/update/delete operations, token/sender scope, rate allowance, caller and expiry if the chosen permission layer supports it. A CFA operator permission is different from ERC20 allowance and smart-wallet session limits. An unlimited flow allowance or automatic replenishment can outlive the user's one-time budget.
 
 ## Prepare and verify the complete action
 

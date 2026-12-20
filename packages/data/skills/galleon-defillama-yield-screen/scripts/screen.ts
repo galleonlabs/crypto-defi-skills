@@ -37,13 +37,15 @@ export function screen(snapshot: unknown, chain: string, token: string, minimumT
     rows.push({ pool: p.pool, project: p.project, chain: p.chain, underlyingTokens: [p.underlyingTokens[0]], tvlUsd: p.tvlUsd, apyBase: finite(p.apyBase) ? p.apyBase : null, apyReward: finite(p.apyReward) ? p.apyReward : null, apy: finite(p.apy) ? p.apy : null, rankValue });
   }
   rows.sort((a, b) => b.rankValue - a.rankValue || a.pool.localeCompare(b.pool));
-  return { basis, project: project ?? null, inputRows: envelope.data.length, matchedRows: rows.length, excluded, rows: rows.slice(0, 5), providerObservationTime: null };
+  return { chain, token, minimumTvlUsd: minimumTvl, basis, project: project ?? null, inputRows: envelope.data.length, matchedRows: rows.length, excluded, rows: rows.slice(0, 5), providerObservationTime: null };
 }
 
 if (import.meta.main) {
   try {
     const [file, chain, token, minimum, basis, project] = process.argv.slice(2);
     if (!file || !chain || !token || minimum === undefined || !basis || !["base", "total"].includes(basis) || ![7, 8].includes(process.argv.length)) throw new Error("invalid_arguments");
+    // Number("") is 0, so an unset variable would silently remove the size floor.
+    if (!/^\d+(\.\d+)?$/.test(minimum)) throw new Error("invalid_filter");
     if ((await stat(file)).size > 25_000_000) throw new Error("input_too_large");
     console.log(JSON.stringify(screen(JSON.parse(await readFile(file, "utf8")), chain, token, Number(minimum), basis as "base" | "total", project), null, 2));
   } catch (error) {

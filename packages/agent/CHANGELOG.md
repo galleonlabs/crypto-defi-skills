@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8 - 2026-12-20
+
+- Use Foresight's real field name for a tracked balance, `trackedAccount`.
+- Stop listing Alchemy as a simulation provider; it retired those methods on 30 September 2026.
+- Leave a test file out of the npm package.
+
 ## 0.1.7 - 2026-12-13
 
 - Attribute the pack and its skills to Galleon DeFi Agent Skills; they named the governance pack.

@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-agent-skills",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Construct unsigned DeFi plans and verify exact transaction simulation evidence.",
   "type": "module",
   "license": "MIT",
@@ -39,6 +39,7 @@
     ".codex-plugin",
     "dist",
     "skills",
+    "!skills/**/*.test.ts",
     "llms.txt",
     "skills.sh.json",
     "SOURCES.md",

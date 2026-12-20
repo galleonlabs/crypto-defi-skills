@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.10 - 2026-12-20
+
+- Say that Coinbase is retiring Agentic Wallet, Payments MCP and the `awal` CLI, with a 15 January 2027 deadline to withdraw funds. Earlier guidance told agents to keep those wallets and not to move anything.
+- Separate the three Wallet MCP modes. Only approval mode asks the user about each write; a headless or Local Agent Wallet session writes at once.
+- `doctor` reports the chain it found when it does not match the one you asked for.
+- `presence` no longer lists `ALCHEMY_NETWORK`, which the Alchemy CLI does not read.
+- Correct the Hermes `mcp test` exit codes, its access to Coinbase's remote server, and Morpho's production route.
+- Leave unused source maps out of the npm package, which halves its size.
+
 ## 0.4.9 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

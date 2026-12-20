@@ -1,4 +1,7 @@
 import { expect, test } from "bun:test";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { screen } from "../skills/galleon-defillama-yield-screen/scripts/screen.ts";
 const token = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const pool = (n: number, base: unknown, total: unknown = 20) => ({ pool: `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`, project: "aave-v3", chain: "Base", underlyingTokens: [token], tvlUsd: 2e6, apyBase: base, apyReward: null, apy: total });
@@ -23,6 +26,25 @@ test("fails invalid envelopes, duplicate identities and malformed filters", () =
 test("project scope excludes unrelated vault strategies before ranking", () => {
  const r = screen({status:"success",data:[pool(1,4),{...pool(2,50),project:"other-vault"}]}, "Base", token, 1e6, "base", "aave-v3");
  expect(r.rows).toHaveLength(1); expect(r.rows[0]!.project).toBe("aave-v3"); expect(r.excluded.project).toBe(1);
+});
+
+test("the command needs a plain minimum and reports the filters it used", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "yield-screen-"));
+  try {
+    const snapshot = join(directory, "pools.json");
+    await writeFile(snapshot, JSON.stringify({ status: "success", data: [{ ...pool(1, 84), tvlUsd: 312 }, pool(2, 4)] }));
+    const run = (minimum: string) => Bun.spawnSync([process.execPath, resolve(import.meta.dir, "../skills/galleon-defillama-yield-screen/scripts/screen.ts"), snapshot, "Base", token, minimum, "base"]);
+    for (const minimum of ["", " ", "0x10", "1e6", "1,000,000", "-1"]) {
+      const result = run(minimum);
+      expect(result.exitCode).toBe(1);
+      expect(JSON.parse(result.stdout.toString())).toEqual({ ok: false, error: "invalid_filter" });
+    }
+    const result = run("1000000");
+    expect(result.exitCode).toBe(0);
+    expect(JSON.parse(result.stdout.toString())).toMatchObject({ chain: "Base", token, minimumTvlUsd: 1_000_000, matchedRows: 1, excluded: { tvl: 1 } });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
 test("Solana requires an exact case-sensitive 32-byte mint", () => {

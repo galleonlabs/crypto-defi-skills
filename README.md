@@ -76,16 +76,16 @@ Install only the packs you need. Each has its own npm version, CLI, plugin manif
 | [Derivatives](packages/derivatives) | [`galleon-defi-derivatives-skills@0.2.7`](https://www.npmjs.com/package/galleon-defi-derivatives-skills/v/0.2.7) | GMX, Derive, Velocity (formerly Drift), Jupiter Perps and Pendle Boros trading lifecycles |
 | [Yield](packages/yield) | [`galleon-defi-yield-skills@0.4.7`](https://www.npmjs.com/package/galleon-defi-yield-skills/v/0.4.7) | Yearn, Spark/Sky savings, EulerEarn, sUSDe, vault exits and Pendle PT/YT |
 | [Staking](packages/staking) | [`galleon-defi-staking-skills@0.4.2`](https://www.npmjs.com/package/galleon-defi-staking-skills/v/0.4.2) | Lido, Rocket Pool, EigenLayer and Symbiotic staking and exits |
-| [Data](packages/data) | [`galleon-defi-data-skills@0.8.2`](https://www.npmjs.com/package/galleon-defi-data-skills/v/0.8.2) | CoinGecko, DeFiLlama, Coinbase Exchange, AIXBT and source-aware cross-protocol evidence |
-| [Payments](packages/payments) | [`galleon-defi-payments-skills@0.3.3`](https://www.npmjs.com/package/galleon-defi-payments-skills/v/0.3.3) | Stablecoin transfers, x402, Sablier and Superfluid |
-| [Governance](packages/governance) | [`galleon-defi-governance-skills@0.2.3`](https://www.npmjs.com/package/galleon-defi-governance-skills/v/0.2.3) | Snapshot, Cactus, Governor, voting and Safe execution |
+| [Data](packages/data) | [`galleon-defi-data-skills@0.8.3`](https://www.npmjs.com/package/galleon-defi-data-skills/v/0.8.3) | CoinGecko, DeFiLlama, Coinbase Exchange, AIXBT and source-aware cross-protocol evidence |
+| [Payments](packages/payments) | [`galleon-defi-payments-skills@0.3.4`](https://www.npmjs.com/package/galleon-defi-payments-skills/v/0.3.4) | Stablecoin transfers, x402, Sablier and Superfluid |
+| [Governance](packages/governance) | [`galleon-defi-governance-skills@0.2.4`](https://www.npmjs.com/package/galleon-defi-governance-skills/v/0.2.4) | Snapshot, Cactus, Governor, voting and Safe execution |
 | [Security](packages/security) | [`galleon-defi-security-skills@0.2.10`](https://www.npmjs.com/package/galleon-defi-security-skills/v/0.2.10) | Token diligence, transaction decoding, permissions and simulation review |
 | [Tokenized Assets](packages/tokenized-assets) | [`galleon-defi-tokenized-assets-skills@0.2.4`](https://www.npmjs.com/package/galleon-defi-tokenized-assets-skills/v/0.2.4) | Ondo and OpenEden eligibility, issuer risk and settlement |
 | [Prediction](packages/prediction) | [`galleon-defi-prediction-skills@0.1.6`](https://www.npmjs.com/package/galleon-defi-prediction-skills/v/0.1.6) | Polymarket rules, order-book depth, versioned ledgers and resolution evidence |
 | [Portfolio](packages/portfolio) | [`galleon-defi-portfolio-skills@0.2.5`](https://www.npmjs.com/package/galleon-defi-portfolio-skills/v/0.2.5) | Positions, liabilities, net exposure, cash flows and performance |
 | [Strategy](packages/strategy) | [`galleon-defi-strategy-skills@0.2.4`](https://www.npmjs.com/package/galleon-defi-strategy-skills/v/0.2.4) | Frozen-rule templates, held-out validation, higher-cost tests and reproducible benchmarks |
-| [Agent](packages/agent) | [`galleon-defi-agent-skills@0.1.7`](https://www.npmjs.com/package/galleon-defi-agent-skills/v/0.1.7) | Official unsigned builders, playbooks and stateful simulation evidence |
-| [Infra](packages/infra) | [`galleon-defi-infra-skills@0.4.9`](https://www.npmjs.com/package/galleon-defi-infra-skills/v/0.4.9) | RPC, wallet access, Alchemy, Coinbase and Hermes tool configuration |
+| [Agent](packages/agent) | [`galleon-defi-agent-skills@0.1.8`](https://www.npmjs.com/package/galleon-defi-agent-skills/v/0.1.8) | Official unsigned builders, playbooks and stateful simulation evidence |
+| [Infra](packages/infra) | [`galleon-defi-infra-skills@0.4.10`](https://www.npmjs.com/package/galleon-defi-infra-skills/v/0.4.10) | RPC, wallet access, Alchemy, Coinbase and Hermes tool configuration |
 
 ## Install only what you need
 

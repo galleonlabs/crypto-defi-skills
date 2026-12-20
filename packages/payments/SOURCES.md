@@ -16,6 +16,11 @@ Reviewed on 2026-11-22 using the [ERC-20 standard](https://eips.ethereum.org/EIP
 
 ## Upstream recheck, 2026-12-13
 
-- The [x402 v2 specification](https://github.com/coinbase/x402/blob/main/specs/x402-specification-v2.md) and [HTTP transport](https://github.com/coinbase/x402/blob/main/specs/transports-v2/http.md) still use protocol version 2, CAIP-2 networks and the `PAYMENT-REQUIRED`, `PAYMENT-SIGNATURE` and `PAYMENT-RESPONSE` headers. The [`auth-capture` scheme](https://github.com/coinbase/x402/blob/main/specs/schemes/auth-capture/scheme_auth_capture.md) was added in October 2026; the x402 reference now separates its held, captured, voided, refunded and reclaimed states.
+- The [x402 v2 specification](https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md) and [HTTP transport](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/http.md) still use protocol version 2, CAIP-2 networks and the `PAYMENT-REQUIRED`, `PAYMENT-SIGNATURE` and `PAYMENT-RESPONSE` headers. The [`auth-capture` scheme](https://github.com/x402-foundation/x402/blob/main/specs/schemes/auth-capture/scheme_auth_capture.md) was added in May 2026 and revised to v1.1 in August 2026; the x402 reference now separates its held, captured, voided, refunded and reclaimed states.
 - [Base transaction finality](https://docs.base.org/specifications/transactions/transaction-finality) moved from its former network-information path and still describes staged L2 inclusion, L1 batch inclusion and L1 batch finality.
 - Sablier skills, Flow/Lockup deployment guides and Superfluid `@sfpro/sdk` guidance were rechecked against their official repositories. No payment, stream or signature was executed.
+
+## Upstream recheck, 2026-12-20
+
+- The x402 specification lives in [x402-foundation/x402](https://github.com/x402-foundation/x402); `coinbase/x402` now describes itself as a development fork. Links here point at the specification's home.
+- Coinbase is [retiring Agentic Wallet, Payments MCP and the `awal` CLI](https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp#migrate-from-payments-mcp), with a 15 January 2027 deadline to withdraw funds.
