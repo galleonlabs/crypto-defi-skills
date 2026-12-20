@@ -12,7 +12,7 @@
 
 For a full pack in Codex, run `codex plugin marketplace add galleonlabs/crypto-defi-skills`, then `codex plugin add <pack-npm-name>@galleon-defi`.
 
-Use `npx skills add galleonlabs/crypto-defi-skills --skill <name>` for one procedure. Source installs follow main; record an exact source revision or npm version for reproducibility. Package CLIs inspect the local corpus, not provider or wallet readiness.
+Use `npx skills add galleonlabs/crypto-defi-skills --skill <name>` for one procedure. Without a terminal, name the client and skip the prompts: add `--agent <client> -y`, for example `--agent codex -y`. The installer needs Node.js 22.20 or later. Source installs follow main; record an exact source revision or npm version for reproducibility. Package CLIs inspect the local corpus, not provider or wallet readiness.
 
 ## Load only the selected procedure
 

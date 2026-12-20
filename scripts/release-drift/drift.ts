@@ -18,6 +18,7 @@ export type PackDrift = {
   state: PackState;
   changed: string[];
   unpublished: string[];
+  shared: string[];
 };
 
 export type DriftReport = {
@@ -29,6 +30,10 @@ export type DriftReport = {
 
 export const packageVersionTag = /^[^/]+@\d+\.\d+\.\d+$/;
 export const unpublishedDirectories = ["evals", "test"] as const;
+// Tracked beside a pack, absent from its tarball unless `files` lists them.
+export const unpublishedFiles = ["AGENTS.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "tsconfig.json"] as const;
+// Bundled into dist/cli.js from outside the pack directory.
+export const sharedSources = ["scripts/content-pack/cli.ts", "scripts/content-pack/skill-file.ts", "scripts/content-pack/validation.ts", "scripts/build-content-pack.ts"] as const;
 export const missingTagsCause = "no package-qualified version tags in this clone; fetch tags before running the release-drift gate";
 
 export function isPackageVersionTag(tag: string): boolean {
@@ -41,7 +46,10 @@ export function publishedRoots(files: readonly string[]): Set<string> {
 
 export function unpublishedPrefixes(directory: string, files: readonly string[]): string[] {
   const published = publishedRoots(files);
-  return unpublishedDirectories.filter((name) => !published.has(name)).map((name) => `${directory}/${name}/`);
+  return [
+    ...unpublishedDirectories.filter((name) => !published.has(name)).map((name) => `${directory}/${name}/`),
+    ...unpublishedFiles.filter((name) => !published.has(name)).map((name) => `${directory}/${name}`),
+  ];
 }
 
 export function partitionChanges(changed: readonly string[], prefixes: readonly string[]): { published: string[]; unpublished: string[] } {
@@ -80,11 +88,11 @@ export function assertPackageVersionTags(tags: readonly string[]): void {
   if (tags.length === 0) throw new Error(missingTagsCause);
 }
 
-export function changedPaths(cwd: string, tag: string, directory: string): string[] {
+export function changedPaths(cwd: string, tag: string, ...paths: string[]): string[] {
   const verify = git(cwd, ["rev-parse", "--verify", `refs/tags/${tag}`]);
   if (verify.status !== 0) throw new Error(verify.stderr || `missing git tag ${tag}`);
-  const diff = git(cwd, ["diff", "--name-only", tag, "HEAD", "--", directory]);
-  if (diff.status !== 0) throw new Error(diff.stderr || `git diff ${tag} HEAD -- ${directory} failed`);
+  const diff = git(cwd, ["diff", "--name-only", tag, "HEAD", "--", ...paths]);
+  if (diff.status !== 0) throw new Error(diff.stderr || `git diff ${tag} HEAD -- ${paths.join(" ")} failed`);
   return diff.stdout === "" ? [] : diff.stdout.split("\n");
 }
 
@@ -104,6 +112,7 @@ export function inspectPacks(cwd: string, packs: readonly PackIdentity[]): Drift
       state: classifyPack(tagSet, pack.name, pack.version, published),
       changed: published,
       unpublished,
+      shared: tagSet.has(tag) ? changedPaths(cwd, tag, ...sharedSources) : [],
     };
   });
   return { packs: inspected, ...countStates(inspected) };
@@ -112,11 +121,14 @@ export function inspectPacks(cwd: string, packs: readonly PackIdentity[]): Drift
 export function formatReport(report: DriftReport): string {
   const carrying = report.packs.filter((pack) => pack.unpublished.length > 0).length;
   const summary = `release-drift: ${report.drift} drift, ${report.clean} clean, ${report.unreleased} unreleased`;
+  const shared = report.packs.filter((pack) => pack.shared.length > 0).length;
   const lines = [carrying === 0 ? summary : `${summary} (${carrying} carrying unpublished-only changes)`];
+  if (shared > 0) lines.push(`  ${shared} published CLIs predate a change in shared sources`);
   for (const pack of report.packs) {
     lines.push(`  ${pack.state.padEnd(11)} ${pack.tag}`);
     if (pack.state === "drift") for (const file of pack.changed) lines.push(`    ${file}`);
     for (const file of pack.unpublished) lines.push(`    unpublished ${file}`);
+    for (const file of pack.shared) lines.push(`    shared ${file}`);
   }
   return `${lines.join("\n")}\n`;
 }

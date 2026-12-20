@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { checkAttribution } from "./check-attribution.ts";
+import { checkDiscoveryKeywords } from "./content-pack/keywords.ts";
 
 export const root = resolve(import.meta.dirname, "..");
 export async function packages() {
@@ -69,6 +70,9 @@ if (import.meta.main) {
       run("bun", ["run", "style"], cwd);
       run("bunx", ["tsc", "--noEmit"], cwd);
       run("bun", ["run", "validate"], cwd);
+      // Packs with their own CLI validate without this rule, so apply it to every pack here.
+      const issues = await checkDiscoveryKeywords(cwd);
+      if (issues.length > 0) throw new Error(`${pack.manifest.name}: ${issues.map((issue) => issue.message).join("; ")}`);
       run("bun", ["run", "build"], cwd);
     }
     else run("npm", ["pack", "--dry-run", "--ignore-scripts"], cwd);

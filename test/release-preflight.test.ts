@@ -3,13 +3,13 @@ import { classifyRegistryLookup, requireDiscovery, requireDiscoveryTag, requireS
 
 const revision = "a".repeat(40);
 test("a stale success or failed rerun cannot authorize publication", () => {
-  expect(() => requireSuccessfulRun([{ headSha: "b".repeat(40), status: "completed", conclusion: "success" }], revision)).toThrow();
+  expect(() => requireSuccessfulRun([{ headSha: "b".repeat(40), status: "completed", conclusion: "success" }], revision, "discovery.yml")).toThrow("none has started; run: gh workflow run discovery.yml --ref main");
   expect(() => requireSuccessfulRun([
     { headSha: revision, status: "completed", conclusion: "failure" },
     { headSha: revision, status: "completed", conclusion: "success" },
-  ], revision)).toThrow();
-  expect(() => requireSuccessfulRun([{ headSha: revision, status: "in_progress", conclusion: null }], revision)).toThrow();
-  requireSuccessfulRun([{ headSha: revision, status: "completed", conclusion: "success" }], revision);
+  ], revision, "ci.yml")).toThrow("wait for or fix the latest run");
+  expect(() => requireSuccessfulRun([{ headSha: revision, status: "in_progress", conclusion: null }], revision, "ci.yml")).toThrow();
+  requireSuccessfulRun([{ headSha: revision, status: "completed", conclusion: "success" }], revision, "ci.yml");
 });
 
 test("discovery must be public, exact and complete", () => {

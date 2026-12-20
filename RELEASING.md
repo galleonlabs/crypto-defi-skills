@@ -1,8 +1,8 @@
 # Independent package releases
 
 1. Update the selected package version in `package.json`, both plugin manifests, CLI version (content-only CLIs read the manifest), every skill's metadata, and its changelog. Other packages retain their versions.
-2. Run `bun install`, `bun run check`, `bun run pack`, and `validate-agent-skills packages/<pack>/skills` when skills changed.
-3. Commit and push the source. Wait for CI and the discovery artifact release for that exact commit.
+2. Run `bun install`, `bun run check`, `bun run pack`, and `validate-agent-skills packages/<pack>/skills` when skills changed. That last command is a local maintainer tool; contributors use [skills-ref](CONTRIBUTING.md#reusable-cloud-development-setup).
+3. Commit and push the source. Wait for CI and the discovery artifact release for that exact commit. A commit that touches only root documents starts no discovery run; start one with `gh workflow run discovery.yml --ref main`.
 4. Publish through the `publish.yml` workflow, which authenticates with npm trusted publishing; no npm token is involved. It only runs from `main`, on the exact commit from step 3. Check first with the default dry run, then publish:
 
    ```bash

@@ -66,8 +66,9 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
+      # The research plugin is released on its own, so its ZIP stays out of this upload:
+      # a second public file with the same name and version would fail its documented checksum.
       - run: bun scripts/build-discovery-index.ts "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG"
-      - run: bun run plugin:pack
       - run: |
           gh release view "$RELEASE_TAG" >/dev/null 2>&1 ||
             gh release create "$RELEASE_TAG" --draft --target "$GITHUB_SHA" --title "Agent Skills $GITHUB_SHA" --notes "Immutable discovery artifacts for $GITHUB_SHA."
