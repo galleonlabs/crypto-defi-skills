@@ -1,6 +1,6 @@
 # Request and record contract
 
-Read these endpoints with whatever HTTPS tool the agent has. Nothing needs installing and no key is used.
+Read these addresses with any tool that can fetch a public HTTPS page. No key is used.
 
 ## Snapshot
 
@@ -29,7 +29,7 @@ For paired providers, spread = absolute mark difference / arithmetic mean × 100
 
 Send one GET to `https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=180`.
 
-Use 91–365 days so that CoinGecko returns daily points automatically. The defaults are `bitcoin` and 180. Do not add an interval override, a Pro host or a paid fallback. CoinGecko documents a Demo key for this endpoint, so a keyless success proves only that one read.
+Use 91–365 days so that CoinGecko returns daily points automatically. The defaults are `bitcoin` and 180. Do not add an interval override. CoinGecko documents this address for account holders, so a public success proves only that one read.
 
 Check `prices` before using it:
 
@@ -44,6 +44,6 @@ Record the ID, USD, the daily interval, the endpoint, the retrieval time, the ra
 
 ## Failures
 
-Report each failure plainly: HTTP 401 or 403 (authentication required), 402 (payment required), 429 (rate limited, with a numeric `Retry-After` of up to an hour), any other HTTP error, a timeout, a network error, a response that is not JSON, or a failed check above. Do not retry automatically. One provider's failure does not cancel the other's usable rows.
+Report each failure plainly: HTTP 401 or 403 (not public), 402 (payment required), 429 (rate limited, with a numeric `Retry-After` of up to an hour), any other HTTP error, a timeout, a network error, a response that is not JSON, or a failed check above. Do not retry automatically. One provider's failure does not cancel the other's usable rows.
 
-Preserve useful partial evidence and original timestamps. Use the existing authorized provider path to resolve access or coverage; do not silently widen a query, enroll in a plan, lower the freshness rule or turn errors into zeros.
+Preserve useful partial evidence and original timestamps. Do not silently widen a query, lower the freshness rule or turn errors into zeros.

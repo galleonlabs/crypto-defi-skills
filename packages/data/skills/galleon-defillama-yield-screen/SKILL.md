@@ -2,10 +2,10 @@
 name: galleon-defillama-yield-screen
 description: Screen DefiLlama yield pools by exact asset exposure, chain, TVL and base versus reward APY, then investigate shortlisted pool history. Use when finding stablecoin yield, comparing lending returns, or rejecting misleading incentive-heavy APY rankings.
 license: MIT
-compatibility: Portable instructions. Live recipes require an existing official provider or public HTTPS access.
+compatibility: Needs a session that can read public HTTPS addresses. No account, key or wallet.
 metadata:
   author: Galleon Labs
-  version: "0.8.3"
+  version: "0.9.0"
 ---
 
 # DefiLlama yield screen
@@ -15,10 +15,10 @@ Produce a shortlist the user can investigate: exact exposure, base return, incen
 ## Procedure
 
 1. Extract chain, underlying asset addresses, minimum TVL, maximum result count and ranking basis. Reuse user constraints; for an exploratory request disclose provisional filters rather than blocking on a questionnaire. A reasonable starting screen is one requested chain, exact underlying token, $1m minimum TVL, base APY and five results.
-2. Follow [the API recipe](references/requests.md) to obtain one pools snapshot. Save retrieval time; do not label it the provider's observation time. Use the API pool ID as an identifier, not a transaction contract.
+2. Follow [the API recipe](references/requests.md) to obtain one pools snapshot. Save retrieval time; do not label it the provider's observation time. The pool ID is DefiLlama's own identifier, not a contract address.
 3. Preserve the case of Solana mints. Filter by chain and exact `underlyingTokens`, then project/version, TVL and single-asset exposure. `stablecoin: true` is a category flag, not proof of a peg or asset equivalence. USDC, USDC.e and a USDC-USDT LP are different exposures.
 4. Apply the filters in the order the recipe gives and keep them visible. Rank base against base or total against total; retain null decomposition. Report excluded counts/reasons so an empty shortlist is useful.
-5. Fetch history for at most three finalists. Compare latest sample time, TVL trend, APY range and reward changes over the requested horizon. Never infer 30 days of stability from today's APY. Inspect the actual protocol's caps, pause state, withdrawals and net yield after costs before an execution handoff.
+5. Fetch history for at most three finalists. Compare latest sample time, TVL trend, APY range and reward changes over the requested horizon. Never infer 30 days of stability from today's APY. List what the protocol itself would have to confirm: caps, pause state, withdrawals and net yield after costs.
 6. Return up to five rows with pool ID, project/version, chain, exact underlying, TVL USD, base/reward/total APY, source and both timestamps when available. Add incentive dependence and the specific unresolved exit/capacity check per candidate.
 
 ## Worked result
@@ -29,6 +29,6 @@ If the user changes the objective to total yield, rerun the filters and rank the
 
 ## Complete versus incomplete
 
-The screen is complete when the requested filters, ordered evidence and exclusions are returned. It does not prove available capacity, safety, realizable returns or deposit authority. A data outage can still produce a useful labeled cached shortlist, only if its age meets the user's needs. No wallet or signing access is needed.
+The screen is complete when the requested filters, ordered evidence and exclusions are returned. It does not prove available capacity, safety or realizable returns. During a data outage an earlier shortlist can still help, if it is labeled and its age meets the user's needs.
 
 Read [official sources](references/sources.md) for endpoint and methodology versions.

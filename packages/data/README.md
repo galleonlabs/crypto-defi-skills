@@ -19,16 +19,16 @@ Four skills for checking crypto prices, yields and protocol figures. Claude pins
 | `galleon-defi-market-snapshot` | Read timestamped prices or daily history, and compare two sources fairly |
 | `galleon-defillama-yield-screen` | Shortlist yield pools by exact asset, chain, size and base return |
 | `galleon-coingecko-token-research` | Tell a token from its lookalikes and bridged versions |
-| `galleon-defi-data` | Set up data access and judge whether figures are fresh and comparable |
+| `galleon-defi-data` | Judge whether figures are fresh, correctly identified and comparable |
 
 ## Where requests go
 
-Claude reads the provider directly, using the token IDs and addresses you ask about: CoinGecko (`api.coingecko.com`, `mcp.api.coingecko.com`), DefiLlama (`coins.llama.fi`, `yields.llama.fi`) and Coinbase Exchange (`api.exchange.coinbase.com`). The public routes need no account. DefiLlama's paid API and AIXBT need your own access, and the skills never sign you up or switch you to a paid route. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
+Claude reads three public services directly, using the token IDs and addresses you ask about: CoinGecko (`api.coingecko.com`), DefiLlama (`coins.llama.fi`, `api.llama.fi` and `yields.llama.fi`) and Coinbase Exchange (`api.exchange.coinbase.com`). They need no account or key. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
 
 ## Limits
 
-The skills need a Claude session that can reach the web. They read and explain; they don't trade, sign or connect a wallet. A listed price is not a quote you can trade at, and a high yield is not evidence that a pool is safe. Nothing here is financial advice.
+The skills need a Claude session that can reach the web. They only read and explain. A listed price is not a quote you can trade at, and a high yield is not evidence that a pool is safe. Public services limit how often they can be read, so a check can fail; the answer then says what is missing. DefiLlama says its free yield data will close, and the yield screen reports that gap if it does. Nothing here is financial advice.
 
-## Licence and support
+## Credit, licence and support
 
-[MIT](LICENSE), copyright Galleon Labs. Keep the licence notice when you reuse the text; [ATTRIBUTION.md](ATTRIBUTION.md) has an optional credit line. The [full pack on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/data) also has local helper scripts for repeatable checks. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.
+Made by Andrew Wilkinson and Galleon Labs. [MIT licensed](LICENSE): keep the licence notice when you reuse the text. The [full collection on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/data) covers more data services. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.

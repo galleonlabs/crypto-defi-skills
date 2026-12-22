@@ -1,54 +1,46 @@
 ---
 name: galleon-defi-data
-description: Connect official CoinGecko, DefiLlama and AIXBT data tools and evaluate prices, protocol metrics, crypto narratives and yield evidence. Use when configuring data access, researching DeFi markets, or reconciling source identity, freshness and coverage.
+description: Judge whether crypto prices, TVL, fees and yields are fresh, correctly identified and comparable, using public CoinGecko and DefiLlama data. Use when checking or reconciling DeFi figures, researching a vault or stablecoin, or explaining why two sources disagree.
 license: MIT
-compatibility: Portable agent instructions; the price diagnostic needs public HTTPS access. MCP setup requires a compatible client; paid providers require the user's own access.
+compatibility: Needs a session that can read public HTTPS addresses. No account, key or wallet.
 metadata:
   author: Galleon Labs
-  version: "0.8.3"
+  version: "0.9.0"
 ---
 
 # DeFi data
 
-Make market and protocol evidence usable without confusing an aggregator observation with an executable quote, a wallet balance, or an authorization to trade.
+Make market and protocol evidence usable without confusing an aggregator's observation with a price someone could trade at, a wallet balance or permission to act.
 
-## Connect the right source
+## Start with a public source
 
-For a first public price check, start with [the diagnostic workflow](references/diagnostic.md) and its known Bitcoin connectivity example. It validates one timestamped public price response; it does not prove MCP authentication or wider protocol coverage. For analysis, start with the user's existing official provider connection and resolve the requested identity before querying. Do not configure additional providers just because they appear below.
+For a first price check, follow [the price check](references/diagnostic.md) and its known Bitcoin example. It validates one timestamped public price and proves nothing wider.
 
-Use [provider setup](references/providers.md) when enabling access or choosing between CoinGecko market/onchain data, DefiLlama protocol/yield data, and public API fallbacks. For crypto projects, narratives and event research, use the [AIXBT workflow](references/aixbt.md). Reuse official MCP or SDK clients already present. Discover current tool schemas: advertised tool counts and names can lag the running server. Record unavailable capabilities separately from working ones.
-
-CoinGecko has a public keyless MCP path. DefiLlama's official MCP requires an API subscription and OAuth; its public REST endpoints are a distinct free surface. Credentials and plan enrollment are user-owned. Installing this skill grants neither spending authority nor permission to change an existing client's authentication.
-
-Our name is `galleon-defi-data`; DefiLlama also publishes a different skill named `defi-data`. Keep their identities distinct if the user wants both.
+For anything else, resolve the requested identity, then pick the narrowest read from [public sources](references/public-sources.md). If the user already has a data connection in this conversation, use it for the same question. Don't ask them to add a connection, a key or a paid plan, and report what public data can't answer.
 
 ## Build the evidence
 
-- Resolve names to provider IDs and, for onchain decisions, chain IDs and exact contract/pool addresses. A ticker alone is insufficient; wrapped and bridged assets can differ.
-- Select the narrowest query and period that answers the question. Batch bounded IDs; choose server-side filters/limits when offered. Do not fetch entire histories for a spot lookup.
-- Preserve source URL/tool, normalized parameters, provider and chain identity, units, observation time, retrieval time, period/block when supplied, and missing fields. Never record credentials, authenticated URL paths, OAuth callbacks or request headers.
+- Resolve names to provider IDs and, for onchain questions, chain IDs and exact contract or pool addresses. A ticker alone is insufficient; wrapped and bridged assets can differ.
+- Select the narrowest query and period that answers the question. Ask for several IDs in one read where the provider allows it. Do not fetch an entire history for a spot lookup.
+- Preserve the source address, parameters, provider and chain identity, units, observation time, retrieval time, period or block when supplied, and missing fields.
 - For vault, lending or stablecoin comparisons, use [product diligence](references/diligence.md) to identify yield payers, collateral, decision makers, oracle behavior and exit constraints.
 - Apply the [methodology checks](references/methodology.md) before comparing TVL, prices, fees or APY. State what the metric includes, what it excludes, and whether sources share an upstream feed.
-- Validate consequential pool, token, balance and position facts against an appropriate chain/RPC or protocol tool at a recorded block. A price observation is not a guaranteed fill; a listed pool is not proof of eligibility or safety.
+- Check consequential pool, token and balance facts against chain state at a recorded block when a chain reader is available. A price observation is not a guaranteed fill; a listed pool is not proof of eligibility or safety.
 
 For lending, staking, vaults, derivatives, tokenized assets and portfolio reporting, apply [primitive evidence](references/primitive-evidence.md). Keep protocol versions, accounting units and pending claims explicit.
 
 ## Handle gaps without fabricating continuity
 
-Treat null/absent data as unknown; empty search results can mean identity, coverage or permission gaps. Distinguish transport failure, rate limiting, authentication, exhausted credits, stale timestamps and genuine zero values. On 401/403 stop and resolve access. On 429 honor a bounded Retry-After/backoff policy within the task budget; do not retry indefinitely or switch to paid access automatically. Retain the previous observation only with its original timestamp and an explicit stale label.
+Treat null or absent data as unknown; empty search results can mean identity or coverage gaps. Distinguish a network failure, a refusal, rate limiting, a stale timestamp and a genuine zero. On HTTP 401, 402 or 403, stop and say that this figure isn't public. On 429, wait only as long as the reply asks and try once more at most. Retain the previous observation only with its original timestamp and an explicit stale label.
 
-If data freshness, identity or methodology cannot support the requested decision, return the usable evidence and the unresolved requirement. Hand off execution to the user's existing workflow only after it has an actual quote/state check and the required authority.
+If data freshness, identity or methodology cannot support the requested decision, return the usable evidence and the unresolved requirement.
 
 ## Deliver
 
-Return the answer with a compact provenance record and material limitations. A readiness report should identify each provider's access tier, transport, observed tool set, tested read and remaining account/coverage gaps. Never call a configured URL or successful handshake fully working until the requested bounded read succeeds.
+Return the answer with a compact source record and material limitations. Never call a source working until the requested read has returned valid data.
 
-For conflicting, stale or incomplete observations, use [worked evidence examples](references/worked-examples.md) to check the decision and output before returning it. The [offline evaluation cases](evals/evals.json) exercise these boundaries with synthetic inputs; they require no provider account.
+For conflicting, stale or incomplete observations, use [worked evidence examples](references/worked-examples.md) to check the decision and output before returning it. For a base-yield comparison and a changed-metric failure, see [worked task](references/task-examples.md).
 
-## Named provider procedures
+## Related skills
 
-For CoinGecko token research, use `galleon-coingecko-token-research` when installed; for a DefiLlama yield screen, use `galleon-defillama-yield-screen`. This generic skill remains independently usable for setup and cross-provider work.
-
-For explorer proofs, Dune query lineage, GoldRush streaming gaps or Octav sync/portfolio coverage, load [onchain agent evidence](references/onchain-agents.md). Read-only tool access does not establish complete holdings, query pagination or a fresh reconciled position.
-
-For a base-yield comparison and a changed-metric failure, see [worked task](references/task-examples.md).
+For CoinGecko token research, use `galleon-coingecko-token-research`; for a DefiLlama yield screen, `galleon-defillama-yield-screen`; for a dated price brief or daily history, `galleon-defi-market-snapshot`. This skill also works alone.

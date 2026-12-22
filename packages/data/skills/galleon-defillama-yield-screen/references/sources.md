@@ -1,8 +1,7 @@
 # Official sources
 
-Reviewed 2026-09-27. Public yields REST has no pinned semantic API version; retain observed schemas and fail clearly on changes.
+Reviewed 2026-12-22. The public yields data has no version number, so keep a note of the fields you saw and fail clearly if they change.
 
-- [DefiLlama API index](https://api-docs.defillama.com/): free and Pro endpoint separation, pools and history.
-- [Yield adapter schema and methodology](https://github.com/DefiLlama/yield-server): APY units, optional decomposition, underlying tokens and lending TVL.
-- [Provider update cadence](https://docs.llama.fi/faqs/frequently-asked-questions): nominal frequency, not per-row freshness proof.
-- [Public yields API](https://yields.llama.fi/pools): live snapshot surface used by the recipe; free, marked deprecated by the provider (checked 2026-12-20).
+- [DefiLlama API index](https://api-docs.defillama.com/): which addresses are free, and pools and history.
+- [Yield methodology](https://github.com/DefiLlama/yield-server): APY units, optional decomposition, underlying tokens and lending TVL.
+- [How often DefiLlama updates](https://docs.llama.fi/faqs/frequently-asked-questions): the usual frequency, not proof that a row is fresh.

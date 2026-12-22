@@ -1,15 +1,9 @@
-# Primary sources and verification
+# Primary sources
 
-Reviewed 2026-10-02. Current docs and public read behavior are separate evidence.
+Reviewed 2026-12-22. What a provider documents and what its public address returns are separate evidence.
 
-- [CoinGecko simple price](https://docs.coingecko.com/demo/reference/simple-price): CoinGecko-ID lookup, USD marks and requested `last_updated_at`.
-- [CoinGecko Demo daily history](https://docs.coingecko.com/demo/reference/coins-id-market-chart): timestamp/price pairs, daily UTC auto-granularity above 90 days, current Demo range and documented key requirement. This workflow sends an unauthenticated public request; a success proves only that bounded public read.
-- [CoinGecko methodology](https://www.coingecko.com/en/methodology): aggregate market metrics, not venue execution terms.
-- [DefiLlama free endpoint reference](https://api-docs.defillama.com/llms-free.txt): public current price endpoint, timestamp and ID namespaces. The CoinGecko namespace does not make provider agreement independent.
-- [DefiLlama official API SDK](https://github.com/DefiLlama/api-sdk): existing provider implementation for broader data workflows; no SDK runtime is copied here.
-
-This is a bounded research procedure, not a provider client. Research instructions do not establish a running monitor or venue capability.
-
-## Coinbase Exchange venue comparison
-
-Verified 2026-11-22. The public product ticker supplies the last USD trade price, ID and UTC trade time. One exact product can be read without an account. [Coinbase Exchange product ticker](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker)
+- [CoinGecko simple price](https://docs.coingecko.com/demo/reference/simple-price): lookup by CoinGecko ID, USD marks and `last_updated_at`.
+- [CoinGecko daily history](https://docs.coingecko.com/demo/reference/coins-id-market-chart): timestamp and price pairs, daily at midnight UTC above 90 days.
+- [CoinGecko methodology](https://www.coingecko.com/en/methodology): aggregate market metrics, not a venue's terms.
+- [DefiLlama free addresses](https://api-docs.defillama.com/): the public current price address, its timestamp and its ID namespaces. The CoinGecko namespace does not make provider agreement independent.
+- [Coinbase Exchange product ticker](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker): last USD trade price, ID and UTC time for one exact product.

@@ -1,32 +1,21 @@
 # Requests and identity
 
-Reuse an existing official MCP connection when available; discover its current input schema and request only the required identity and price fields. REST fallback uses GET only. Demo uses `https://api.coingecko.com/api/v3` and header `x-cg-demo-api-key`; Pro uses `https://pro-api.coingecko.com/api/v3` and `x-cg-pro-api-key`. Inject existing credentials through the client's protected header configuration. Do not place keys in URLs, shell history or artifacts.
+Checked 2026-12-22. These public CoinGecko addresses answer a plain GET without an account. All start with `https://api.coingecko.com/api/v3`. Send no credentials, use a 15-second limit, follow no redirects and don't retry automatically.
 
-Request sequence for an EVM token:
+| Step | Address | Use |
+| --- | --- | --- |
+| Find candidates for a name or symbol | `/search?query=usdc` | Lists matches. Never pick the first one silently |
+| Match a contract to a token | `/coins/{platform}/contract/{address}` | Gives the coin ID and every platform it is recorded on |
+| Read its price | `/simple/token_price/{platform}?contract_addresses={address}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true` | Returns one entry keyed by the address |
 
-```text
-GET /asset_platforms
-GET /coins/{platform}/contract/{address}
-GET /simple/token_price/{platform}?contract_addresses={address}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true
-```
+Send one contract address per read; CoinGecko rejects more from the public with HTTP 400 (error 10012). For example, `/simple/token_price/ethereum?contract_addresses=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&vs_currencies=usd&include_last_updated_at=true` reads Ethereum USDC, chain 1. It does not identify any other token.
 
-Use a cached platform map if available. The contract route resolves provider identity; the price route returns an address-keyed object. Without a key, send one address per request; CoinGecko rejects more with HTTP 400 (error 10012). With a Demo or Pro key, request at most ten for an ordinary comparison. Use a 15-second timeout, no redirects, and no automatic retries. The endpoint's provider limit is not a reason to fetch unrelated assets.
+## Tokens CoinGecko doesn't list
 
-A keyless public connectivity example, if the provider currently permits public access:
+CoinGecko's pool-by-pool data isn't public. For an unlisted token, report that there is no aggregate price, then look at its pools on the exchange or a block explorer: contract identity, reserves, volume per pool and time. Record whether a price comes from one pool or an aggregate. A token with one thin pool cannot support a large exit estimate.
 
-```sh
-curl --fail --silent --show-error --max-time 15 --max-redirs 0 \
- 'https://api.coingecko.com/api/v3/simple/token_price/ethereum?contract_addresses=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&vs_currencies=usd&include_last_updated_at=true'
-```
+## Time and missing fields
 
-This is Ethereum USDC, chain 1, and does not identify an arbitrary user token. Public access can be rejected or throttled; do not claim Demo authentication was tested by this request. For key-bearing requests use a maintained SDK or existing protected HTTP tool.
+Freshness is retrieval time minus `last_updated_at`, both in seconds. A missing, non-finite, future or overly old timestamp fails a strict freshness request; don't silently substitute retrieval time. Historical points are sampled at different intervals depending on the range, so a sampled point is not the price at an exact transaction time.
 
-For unlisted assets use the official onchain token/pool endpoints only after resolving the separate network ID via `/onchain/networks`. These endpoints need a Demo or Pro key; requests without one return 401. Inspect contract identity, reserve USD, per-pool volume and observation timestamps. Record whether price comes from an aggregate or a particular pool; a token with one thin pool cannot support a large exit estimate.
-
-Freshness: compute retrieval UNIX seconds minus `last_updated_at`. A missing, non-finite, future or overly old timestamp fails a strict freshness request; don't silently substitute retrieval time. CoinGecko historical chart sampling also differs by range and plan, so a sampled point is not an exact transaction-time valuation.
-
-## Schema and entitlement changes, checked 2026-10-08
-
-[Official changelog](https://docs.coingecko.com/changelog) documents removed optional `community_data` and `developer_data` fields. Do not dereference missing fields, substitute zero scores or claim absent development/community activity from the removal. Keep the public/default request scope and report unsupported observations explicitly.
-
-Wallet balances/PnL are plan-scoped Analyst+ features; selected multi-network token and minute-interval history features have Enterprise access boundaries. An aggregate token/market read does not establish wallet holdings or those entitlements. Discover current API method/plan support and use existing approved access; do not upgrade plans, invoke paid wallet methods or replace unsupported precision with fabricated data.
+CoinGecko removed its `community_data` and `developer_data` fields. Their absence says nothing about a project's community or development. A price read also says nothing about who holds the token or how much.

@@ -1,6 +1,6 @@
 # Evidence across DeFi primitives
 
-Sources accessed 2026-09-05. These are data interpretation procedures, not transaction adapters.
+Reviewed 2026-12-22. These are ways to read data. They don't prepare or send anything.
 
 | Primitive | Preserve | Common misleading comparison |
 |---|---|---|
@@ -16,9 +16,9 @@ Sources accessed 2026-09-05. These are data interpretation procedures, not trans
 
 [ERC-4626](https://eips.ethereum.org/EIPS/eip-4626) distinguishes shares from assets, idealized conversion from previews, and previews from user limits. Preserve rounding and operation direction. `convertToAssets` is not an executable withdrawal quote and a preview does not establish balance/allowance or capacity.
 
-[ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) adds asynchronous request, pending and claimable states. Discover supported interfaces and inspect the actual implementation. Do not assume synchronous preview methods work for an asynchronous flow, or aggregate pending and claimable amounts twice.
+[ERC-7540](https://eips.ethereum.org/EIPS/eip-7540) adds asynchronous request, pending and claimable states. Check which of these the vault actually supports. Do not assume synchronous preview methods work for an asynchronous flow, or aggregate pending and claimable amounts twice.
 
-Use primary protocol state alongside aggregators: [Aave](https://aave.com/docs/llms.txt) distinguishes V3 and V4, [Morpho](https://docs.morpho.org/developers/agents/skills/) separates variable and fixed-term borrowing, and [Yearn data services](https://docs.yearn.fi/developers/data-services/yearn-data/) supplies Kong. [yDaemon](https://github.com/yearn/ydaemon) identifies itself as legacy even where older docs still recommend it. Record contradictory source guidance and choose the current supported interface.
+Use primary protocol state alongside aggregators, and name the version. Aave documents V3 and V4 side by side, Morpho separates variable-rate from fixed-rate borrowing, and Yearn publishes vault data through Kong, having archived its older yDaemon service. Record contradictory source guidance and say which version each figure describes.
 
 ## Portfolio composition
 

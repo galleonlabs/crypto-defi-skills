@@ -1,6 +1,6 @@
 # Product diligence from the underlying claims
 
-Use this with [metric methodology](methodology.md) when comparing a vault, stablecoin, lending market or yield product. It supplies research questions, not a trading or signing procedure. Fetch the selected product's current primary documentation and relevant onchain configuration before asserting its mechanics.
+Use this with [metric methodology](methodology.md) when comparing a vault, stablecoin, lending market or yield product. It supplies research questions only. Read the selected product's current documentation and relevant onchain configuration before asserting its mechanics.
 
 ## Trace the capital and yield
 

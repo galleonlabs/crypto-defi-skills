@@ -12,7 +12,7 @@ Keep raw units and definitions, including currency, token decimals, percentage v
 
 A CoinGecko aggregate price combines markets according to its [methodology](https://www.coingecko.com/en/methodology). It is not an onchain oracle or an executable bid/ask for a given size. Thin or manipulated pools, stale venues, bridge variants and unverified supply can make price, volume, FDV or market cap misleading. FDV uses a different supply basis from circulating market cap; a null market cap is not zero.
 
-For actionable comparisons, inspect pool reserves/active liquidity, recent swaps, price impact, gas, fees and slippage using the protocol's maintained tooling. Corroborate token identity and onchain state at a recorded block. Do not treat two aggregators as independent merely because their domains differ: DefiLlama's `coingecko:` namespace can share CoinGecko input with the other observation.
+For a comparison someone will rely on, look at pool reserves, active liquidity, recent trades, price impact, gas and fees as well. Corroborate token identity and onchain state at a recorded block. Do not treat two aggregators as independent merely because their domains differ: DefiLlama's `coingecko:` namespace can share CoinGecko input with the other observation.
 
 A DEX pair search can return a token on another chain or an unrelated token sharing the name. Validate chain ID and contract before using a result, select pools by token address rather than assuming a search hit is the requested pool, and treat the deepest priced pool as a mark, not as all-market coverage.
 
@@ -43,7 +43,6 @@ A concise record can be embedded in an analysis or saved as a local artifact:
 ```json
 {
   "provider": "coingecko",
-  "access": "public-keyless",
   "source": "https://api.coingecko.com/api/v3/simple/price",
   "parameters": {"ids": "bitcoin", "vs_currencies": "usd"},
   "identity": {"namespace": "coingecko", "id": "bitcoin"},
@@ -57,4 +56,4 @@ A concise record can be embedded in an analysis or saved as a local artifact:
 }
 ```
 
-Use actual timestamps in output; the strings above describe fields, not a sample live observation. Record methodology URLs and assumptions alongside comparative metrics. Never include secret headers, private account identifiers, user portfolio addresses unless needed, or authenticated API paths in public artifacts.
+Use actual timestamps in output; the strings above describe fields, not a sample live observation. Record methodology URLs and assumptions alongside comparative metrics. Leave out private account identifiers, and include a wallet address only when the question needs it.

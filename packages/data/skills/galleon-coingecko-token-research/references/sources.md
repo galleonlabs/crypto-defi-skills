@@ -1,9 +1,8 @@
 # Official sources
 
-Reviewed 2026-09-27; REST API v3. Documentation review does not prove an authenticated plan or all live endpoints.
+Reviewed 2026-12-22, for CoinGecko's API version 3.
 
-- [Demo contract identity](https://docs.coingecko.com/demo/reference/coins-contract-address): platform and contract lookup.
-- [Demo token price](https://docs.coingecko.com/demo/reference/simple-token-price): address-keyed prices and requested timestamps.
-- [Pro token price](https://docs.coingecko.com/reference/simple-token-price): separate host and credential header.
-- [Top pools](https://docs.coingecko.com/reference/top-pools-contract-address): onchain network and pool evidence.
-- [API changelog](https://docs.coingecko.com/changelog): check schema changes before relying on nullable rank or ticker trust fields.
+- [Contract identity](https://docs.coingecko.com/demo/reference/coins-contract-address): platform and contract lookup.
+- [Token price](https://docs.coingecko.com/demo/reference/simple-token-price): address-keyed prices and requested timestamps.
+- [Methodology](https://www.coingecko.com/en/methodology): how aggregate prices, volume and market cap are calculated.
+- [Changelog](https://docs.coingecko.com/changelog): fields that have been added or removed.

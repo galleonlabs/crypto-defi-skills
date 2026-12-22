@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-data-skills",
-  "version": "0.8.3",
+  "version": "0.9.0",
   "description": "Check crypto prices, yields and protocol figures with the source, time and gaps shown.",
   "author": {
     "name": "Galleon Labs"
@@ -12,8 +12,7 @@
     "agent-skills",
     "defi",
     "coingecko",
-    "defillama",
-    "aixbt"
+    "defillama"
   ],
   "displayName": "Galleon DeFi Data"
 }
