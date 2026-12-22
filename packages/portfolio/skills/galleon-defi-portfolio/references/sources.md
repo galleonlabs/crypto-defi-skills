@@ -34,7 +34,7 @@ Token names and symbols are written by whoever made the token. Treat a name that
 
 ## Checking against the chain
 
-For a vault, read the account's shares and convert them at a recorded block. The converted value is an accounting figure. What could be withdrawn today depends on the vault's own limits, fees and queue. Shares and underlying exposure are two views of one claim.
+Look up the account's vault shares and convert them at a recorded block. The converted value is an accounting figure. What could be withdrawn today depends on the vault's own limits, fees and queue. Shares and underlying exposure are two views of one claim.
 
 For lending, read collateral and debt from the protocol itself, with accrued interest. For liquidity positions, read the range and uncollected fees. For staking, read the exit queue. A token-balance list doesn't show any of these.
 
