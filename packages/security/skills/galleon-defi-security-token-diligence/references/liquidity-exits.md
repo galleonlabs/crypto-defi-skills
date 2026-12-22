@@ -1,4 +1,4 @@
-# Liquidity custody and executable exits
+# Liquidity custody and realistic exits
 
 ## Discover enough of the market to support the claim
 
@@ -18,14 +18,14 @@ For v4, identify the complete PoolKey and derived PoolId, selected PoolManager, 
 
 ## Show an exit curve at the requested size
 
-Choose a small diagnostic amount and the user's relevant holding sizes; record amounts in exact base units and display units. For each quote, preserve pool/route, caller assumptions, chain state, quote asset, expected output, fee treatment and failure reason. Report per-unit degradation with size. Distinguish market price impact from chosen slippage tolerance and transaction cost. Do not label a price API response an executable quote.
+Choose a small diagnostic amount and the user's relevant holding sizes; record amounts in exact base units and display units. For each quote, preserve pool/route, caller assumptions, chain state, quote asset, expected output, fee treatment and failure reason. Report per-unit degradation with size. Distinguish market price impact from chosen slippage tolerance and transaction cost. A price from a data service is not a quote for a sale.
 
-ETH or WETH pairs are valid venues; wrapping or a router's native-input path is an execution step, not a blocker, and a thin stablecoin pool does not veto a deeper WETH route. A pool fee tier is a quantifiable hurdle: two 1% legs lose about 1.99% to pool fees (1 minus 0.99 squared) before impact, gas or taxes. Measure that against the specific thesis rather than treating a fee tier, quote asset or protocol version as a categorical veto. Executable quote amounts already embed pool fees and impact; never subtract them again.
+ETH or WETH pairs are valid venues, and a thin stablecoin pool does not rule out a deeper WETH route. A pool fee tier is a quantifiable hurdle: two 1% legs lose about 1.99% to pool fees (1 minus 0.99 squared) before impact, gas or taxes. Measure that against the specific thesis rather than treating a fee tier, quote asset or protocol version as a categorical veto. A venue's own quote already includes pool fees and impact; never subtract them again.
 
 A receipt that shows part of one route leg's output diverted to another recipient is leg-specific evidence. Quantify it from the logs, identify the recipient and its controller, and do not promote it to a token-wide tax or apply it as a blanket haircut without the token's transfer logic or a second independent leg.
 
-A past successful sell proves only the historical caller, route and state. Check current transfer restrictions, exemptions, approval prerequisites and available depth. Quotes from privileged or exempt callers do not establish an ordinary holder's exit. A fork test must record its synthetic accounts, state overrides, transaction receipt, actual payout delta and remaining conversion costs; logs alone can mislead.
+A past successful sell proves only the historical caller, route and state. Check current transfer restrictions, exemptions, approval prerequisites and available depth. Quotes from privileged or exempt callers do not establish an ordinary holder's exit.
 
-If the quote asset is a wrapper, bridge asset or tokenized claim, show the next conversion or redemption constraints. A sale into an unredeemable claim does not satisfy a request to exit into a liquid underlying asset. No live sell or approval is needed for this review.
+If the quote asset is a wrapper, bridge asset or tokenized claim, show the next conversion or redemption constraints. A sale into an unredeemable claim does not satisfy a request to exit into a liquid underlying asset. This review never needs a real sale or approval.
 
 Primary sources reviewed 2026-09-06. Pool discovery and exit testing remain limited to the recorded universe and state.

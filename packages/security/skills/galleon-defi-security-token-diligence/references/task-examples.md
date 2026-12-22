@@ -1,6 +1,6 @@
 # Worked task and changed evidence
 
-Synthetic observations only; descriptive steps refer to discovered provider schemas, not literal API names.
+Synthetic observations only.
 
 ## Worked successful task
 

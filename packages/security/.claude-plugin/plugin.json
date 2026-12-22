@@ -1,15 +1,13 @@
 {
   "name": "galleon-defi-security-skills",
-  "version": "0.2.11",
-  "description": "Investigate a token, and decode a transaction or approval, before you sign.",
+  "version": "0.3.0",
+  "description": "Investigate a token, or read what a transaction or approval would do, before you decide.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/security#readme",
   "license": "MIT",
   "keywords": [
     "agent-skills",
     "defi",
     "security",
-    "tenderly",
-    "blockaid",
     "goplus",
     "safe",
     "uniswap"
