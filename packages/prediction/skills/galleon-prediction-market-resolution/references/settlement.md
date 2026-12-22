@@ -12,6 +12,6 @@ Reviewed 2026-10-08. Primary sources: [resolution](https://docs.polymarket.com/c
 
 The docs identify UMA and Chainlink TWAP resolution sources. The documented example timings/bonds are not universal contract guarantees. Use the market's request, module and oracle configuration. A 50/50 payout is possible for a binary market; a negative-risk market has its own one-winner rules. Current collateral documentation names pUSD; confirm chain/address/decimals for the actual market and deployment rather than assuming older USDC.e examples remain valid.
 
-Canonical ledger transfers drive balances. Use `TransferSingle`/`TransferBatch` plus validated checkpoints; lifecycle and auto-redemption events add attribution. Do not add both a lifecycle event and its underlying transfer to portfolio balances. Read current V2 event and module definitions from the official source before interpreting them.
+Canonical ledger transfers drive balances. Use `TransferSingle`/`TransferBatch` plus validated checkpoints; lifecycle and auto-redemption events add attribution. Do not add both a lifecycle event and its underlying transfer to portfolio balances. Check current V2 event definitions in the official documentation before interpreting them.
 
-This skill collects evidence and explains uncertainty. Oracle proposals, disputes, orders and redemptions are external financial actions requiring the user's actual authorized workflow; installing the skill provides none of that authority.
+This page is for reading evidence. Proposing or disputing a result, trading and redeeming are the user's own decisions, made elsewhere.

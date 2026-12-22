@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-prediction-skills",
-  "version": "0.1.6",
+  "version": "0.2.0",
   "description": "Read a Polymarket question's rules, order book and payout. Read-only, no trading.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/prediction#readme",
   "license": "MIT",
