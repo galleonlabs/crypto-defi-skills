@@ -34,7 +34,7 @@ A successful build or verified ZIP does not prove host installation acceptance o
 
 ## Claude plugin directory listings
 
-The Claude plugin directory reads each listed pack from its folder (`packages/<pack>`) on the `claude-directory` branch. It takes the listing icon from `.claude-plugin/icon.png` (512–2048 px PNG) only at the first portal save, and the icon cannot change afterwards.
+The Claude plugin directory reads each listed pack from its folder (`packages/<pack>`) on the `claude-directory` branch. It copies the listing icon from `.claude-plugin/icon.png` only at the first portal save. To change it later, open the plugin's **Listing** tab, open **Icon** and select **Replace** (square PNG or JPEG, 512–2048 px). The listing shows a plain letter until Anthropic approves the icon. One that waits too long is deleted and marked **Expired**, so check for that after a first submission.
 
 `claude-directory` is a separate read-only edition, not a copy of `main`. The directory refuses scripts, agent files and anything that looks like an install step, and it does not allow cryptocurrency transactions, whoever signs them. So for every listed pack (data, security, prediction, yield, portfolio and strategy) the branch:
 
