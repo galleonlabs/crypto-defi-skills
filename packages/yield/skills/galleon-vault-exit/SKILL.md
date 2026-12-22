@@ -1,70 +1,61 @@
 ---
 name: galleon-vault-exit
-description: "Use when checking how much can leave an ERC4626 vault, reconciling pending and claimable ERC7540 redemptions, or choosing withdraw versus redeem under liquidity and fee constraints."
+description: "Use when checking how much could leave an ERC-4626 vault now, reconciling pending and ready ERC-7540 redemptions, or explaining the difference between withdraw and redeem limits. Read-only."
 license: MIT
-compatibility: "Read-only EVM RPC or official provider tools. No signer required."
+compatibility: "Needs a session that can read public web and chain data. No account, key or wallet."
 metadata:
-  version: "0.4.7"
+  version: "0.5.0"
   author: "Andrew Wilkinson and Galleon Labs"
-  source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
 
-# Vault exit assessment
+# Vault exit check
 
-Answer how much of the requested exit fits the observed limit, what remains, and which read would resolve an uncertainty. Produce an exit feasibility record with amounts and units. A snapshot is historical evidence; refresh it before calling any amount available now.
+Answer how much of the exit someone has in mind fits today's limit, what would stay behind, and which read would settle an open question. This skill only reads and explains. It never prepares, signs or sends a transaction, and doesn't write transaction data for someone else to sign. A reading describes one block, so read again before calling an amount available now.
 
-## Resolve the exit interface and identities
+## Resolve the vault and the accounts
 
-Resolve chain, vault entry point, implementation, underlying asset, share token, owner, controller, receiver and caller. Keep token addresses and decimals separate. For ordinary ERC4626 the vault is the share token; for ERC7575 and ERC7540 read `share()` and query the returned token for balance and decimals. A zero balance at the vault address is not proof that external shares are missing.
+Resolve the chain, vault address, implementation, underlying asset, share token, owner and, for queued exits, the controller of the request. Keep token addresses and decimals separate. In an ordinary ERC-4626 vault the vault is the share token. For ERC-7575 and ERC-7540, read `share()` and use the returned token for balance and decimals. A zero balance at the vault address does not prove that separate shares are missing.
 
-Identify the **redemption** interface from verified implementation documentation and interface reads. An instant deposit can still have an asynchronous redemption. ERC7540 redemption support uses `supportsInterface(0x620ee8e4)`; inspect ERC165 and ERC7575 support too. A false or reverted interface call does not prove synchronous ERC4626 behavior. If unresolved, return the missing implementation/interface evidence before choosing a method.
+Identify how **redemption** works from the verified implementation and its documentation. A vault that takes deposits instantly can still pay out later. ERC-7540 redemption support answers true to `supportsInterface(0x620ee8e4)`; check ERC-165 and ERC-7575 support too. A false or failed answer does not prove ordinary ERC-4626 behavior. If this can't be settled, say what is missing before going further.
 
-Read [protocol recipes](references/recipe.md) for the selected interface. Use one block number and hash for all observations, including previews and request state. Collect previews with the intended vault caller; caller-dependent fees can change their result, and a router may be that caller. Identify whose account each limit describes: the owner for synchronous exits, the controller for asynchronous claims.
+Use [vault reads](references/vault-reads.md) for the exact functions. Take every reading at one block number and hash. Know whose account each limit describes: the owner for instant exits, the controller for queued ones.
 
-## Synchronous redemption
+## Instant redemption
 
-Collect `asset()`, share and asset decimals, `balanceOf(owner)`, `maxWithdraw(owner)` and `maxRedeem(owner)`. Read total assets/supply, pause state, fees and strategy liquidity when needed to explain the limit. Total assets or a token balance alone cannot replace the owner-specific limit.
+Read `asset()`, share and asset decimals, `balanceOf(owner)`, `maxWithdraw(owner)` and `maxRedeem(owner)`. Read total assets, supply, pause state, fees and strategy liquidity when they help explain the limit. Total assets or a token balance alone cannot stand in for the owner's limit.
 
-`max*` is a limit only when the implementation computes one. Known exceptions: Morpho Vault V2 returns 0 for every account; Symbiotic Core V2 returns the holder's full balance even when nothing can be withdrawn; Ethena sUSDe returns the full balance while a nonzero cooldown makes `withdraw` and `redeem` revert. For these, record the limit as unread, never as 0, read the protocol's own liquidity or gate functions, and let a holder-side simulation of the exact amount decide.
+`max*` is a limit only when the vault works one out. Known exceptions: Morpho Vault V2 returns 0 for every account; Symbiotic Core V2 returns the holder's full balance even when nothing can be withdrawn; Ethena sUSDe returns the full balance while a nonzero cooldown makes `withdraw` and `redeem` fail. For these, record the limit as unread, never as 0, and read the protocol's own liquidity or gate functions. If those don't settle it, leave the answer open.
 
-- For exact assets, compare the request with `maxWithdraw`, then call `previewWithdraw` for the candidate amount and compare required shares with ownership.
-- For exact shares, compare the request with `maxRedeem` and ownership, then call `previewRedeem` for the candidate amount.
-- If a partial amount is the only supported portion, obtain a preview for that exact partial amount. Never scale a full-exit preview: fees and rounding can be nonlinear.
+- For an amount of assets, compare it with `maxWithdraw`, then read `previewWithdraw` for the amount that fits and compare the shares it needs with the shares owned.
+- For a number of shares, compare it with `maxRedeem` and the balance, then read `previewRedeem` for the number that fits.
+- When only part fits, read a preview for exactly that part. Never scale down a full-size preview, because fees and rounding may not be proportional.
 
-Previews include exit fees but ignore withdrawal limits. `convertToAssets` is an idealized conversion, not an executable quote. Keep a missing or reverted preview unknown; preserve the observed limit and explain the exact next read.
+Previews include exit fees but ignore withdrawal limits. `convertToAssets` is an idealized conversion, not what an exit pays. Leave a missing or failed preview unknown, keep the observed limit, and name the next read.
 
-## Asynchronous redemption and reconciliation
+## Queued redemption
 
-Resolve the request controller separately from the original share owner. Read controller-wide `maxWithdraw(controller)` and `maxRedeem(controller)`. Obtain request IDs from verified receipts/events or the official implementation's request inventory, then read `pendingRedeemRequest(requestId, controller)` and `claimableRedeemRequest(requestId, controller)`.
+The controller of a request may differ from the original owner of the shares. Read `maxWithdraw(controller)` and `maxRedeem(controller)`. Take request IDs from receipts, events or the vault's own request list, then read `pendingRedeemRequest(requestId, controller)` and `claimableRedeemRequest(requestId, controller)`.
 
-Keep three observations separate: **wallet shares**, **pending shares**, and **claimable shares**. Requested shares may already be escrowed or burned, so wallet balance does not cap a controller's claim. Do not convert pending shares to guaranteed assets or assume an ETA or yield accrual. Asynchronous redemption previews are specified to revert; do not call them to price a claim or label the shares worthless.
+Keep three observations apart: **wallet shares**, **pending shares** and **ready shares**. Requested shares may already be held by the vault or burned, so the wallet balance does not cap what a controller is owed. Don't turn pending shares into promised assets, or assume a date or further yield. In queued vaults, redemption previews are meant to fail; that does not make the shares worthless.
 
-Request identity includes chain, vault, controller and request ID. ID zero is an aggregate: read it once, not once per historical request transaction. Distinct nonzero IDs may fulfill at different rates and times. State whether the inventory is complete, partial or unknown. Controller-wide exit limits cannot be attributed to one selected request. Partial inventory does not erase a supplied controller limit, but it cannot establish all outstanding requests.
+A request is identified by chain, vault, controller and request ID. ID zero is an aggregate, so read it once rather than once per past transaction. Different nonzero IDs may be met at different rates and times. Say whether the list of requests is complete, partial or unknown. Limits for the whole controller can't be pinned on one request.
 
-Choose the next step from the evidence:
-
-| Observation | Useful result and next step |
+| Observation | What to tell the user |
 | --- | --- |
-| Positive controller limit | Report the supported claim portion in the requested unit; prepare a simulation of `withdraw` or `redeem` using the actual controller/caller/receiver. Asset proceeds for an exact-share claim need implementation-specific evidence or simulation. |
-| Pending shares, zero claim limit | Report the pending share amount; re-read fulfillment state according to the vault's documented process. A successful request is not delivery. |
-| Zero pending and claimable | Reconcile request inventory, controller, receipts and receiver balance before inferring anything was claimed. Zero state alone does not prove settlement. |
-| Request exceeds current claim limit | Report the remainder in the original unit. Reconcile existing requests before proposing another `requestRedeem`; do not duplicate a pending request. |
-| Unrequested wallet shares remain | A new `requestRedeem(shares, controller, owner)` is a separate operation requiring its own bounds, authority and simulation. No generic `requestWithdraw(assets)` or universal `claim()` exists. |
+| Positive controller limit | How much is ready, in the unit they asked about |
+| Pending shares, zero limit | How many shares are waiting, and what the vault's documentation says about timing. A request made is not a payment |
+| Nothing pending or ready | Check the request list, controller, receipts and balance before concluding that anything was collected |
+| Request larger than the limit | What fits and what remains, in the original unit. Mention requests already waiting |
+| Shares still in the wallet that were never requested | That they are outside the queue, and that asking for them would be a separate step |
 
 ## Optional written assessment
 
-When exact arithmetic, incomplete request coverage or repeated observations make the decision harder to inspect, fill in the [assessment record](references/assessment.md) from same-block reads and apply its rules in order. Two synthetic records show the shape: an [asynchronous example](examples/async-partial.json) and a [synchronous example](examples/sync-partial.json).
+When exact arithmetic or repeated readings make the answer hard to follow, fill in the [assessment record](references/assessment.md) from readings at one block and apply its rules in order. Two synthetic records show the shape: a [queued example](examples/async-partial.json) and an [instant example](examples/sync-partial.json).
 
-The record compares supplied values as exact integers. It gives an observed limit, partial remainder, indicative method, request coverage and next reads. It does not prove current liquidity, authorize a partial exit or simulate a call. Conflicting block evidence produces no candidate.
+## Answer
 
-## Preparation and completion
+Lead with the amount asked about, the part that fits and the rest, with units. Then give the chain, vault, asset and share token, whose account was read, the block number and hash, how complete the request list is, and the next read. Separate what was observed from what was estimated.
 
-For an authorized write, prepare the complete unsigned sequence using maintained official tools and simulate with actual sender, receiver, account roles, allowances and amount. Direct owner ERC4626 redemption generally needs no underlying-token approval; delegated share spending and ERC7540 operator permissions are different contracts. Verify the deployed rules. Never add a broad approval to repair an unexplained revert.
-
-Standard exit calls have no `maxShares` or `minAssets` arguments. Use a documented router or supported guard when a user requires slippage protection. Do not invent signature arguments, cancellation support or request-ID claim selection. Preserve existing authorization; a read-only assessment grants no signing or spending authority, and a partial amount is not approval to execute it.
-
-Return an answer-first record: requested amount, supported portion and remainder with units; chain/vault/asset/share identities; owner/controller/receiver; block number/hash; request inventory coverage; gaps and next read. Separate observations, estimates, simulation and confirmed receipt evidence.
-
-After authorized execution, reconcile the transaction identity, receipt/events, share or request-state change, and the receiver's actual underlying balance change. A request-to-claim transition alone is not a received balance. On an ambiguous timeout, reconcile hash/nonce and request state before retrying. Preserve fees, losses and remaining exposure.
+If the user says they have already left, check the receipt and events, the change in shares or request, and the balance that arrived. A request changing from pending to ready is not money received.
 
 Sources checked 2026-10-10.

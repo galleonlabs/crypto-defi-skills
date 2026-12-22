@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-yield-skills",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "description": "See what pays a DeFi yield, how much could leave a vault today and what an early exit costs.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/yield#readme",
   "license": "MIT",

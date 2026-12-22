@@ -1,42 +1,50 @@
 ---
 name: galleon-euler-earn
-description: "Use when evaluating an EulerEarn strategy vault, curator allocation, fees, share position or withdrawal queue; distinguish direct EVK borrowing vaults."
+description: "Use when reviewing an EulerEarn vault: its strategies, curator, fees, share value, or how much its withdrawal queue could pay today. Not for Euler lending vaults. Read-only."
 license: MIT
-compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
+compatibility: "Needs a session that can read public web and chain data. No account, key or wallet."
 metadata:
-  version: "0.4.7"
+  version: "0.5.0"
   author: "Andrew Wilkinson and Galleon Labs"
-  source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
 
-# EulerEarn vault allocation and exit
+# EulerEarn vault review
 
-## Resolve Earn identity
+This skill only reads and explains. It never prepares, signs or sends a transaction, and doesn't write transaction data for someone else to sign.
 
-Identify chain, vault, owner, underlying asset, amount/unit and desired entry, comparison or exit. Use official Euler metadata and the version-matched `@eulerxyz/euler-v2-sdk` read services. `vaultMetaService.fetchVault(chainId, vault)` can distinguish supported vault types; confirm this is EulerEarn rather than a direct EVK lending vault. Query failures or unknown types are unresolved, not a reason to guess an ABI.
+## Resolve the vault
 
-## Read allocation and liquidity
+Identify the chain, vault, holder, underlying asset, and the amount and unit in question. Euler's public data at `https://v3.euler.finance/v3/earn/vaults?chainId={chainId}` lists EulerEarn vaults, and `https://v3.euler.finance/v3/earn/vaults/{chainId}/{address}` describes one. `vaultType` should say `earn`; `evk` is an Euler lending vault and works differently. If the vault isn't listed, say so rather than guessing which kind it is.
 
-Use Euler's Data API V3 or metadata to discover allocations, curator labels and historical observations. Cross-check current state with version-matched lenses/direct contract calls. Capture `asset()`, share/asset decimals, owner `balanceOf`, `totalAssets`, `totalSupply`, standard conversions, `maxWithdraw(owner)`/`maxRedeem(owner)` and exact action previews where supported.
+## Read strategies and liquidity
 
-Read the vault's actual withdrawal queue, strategy allocations, caps, fees, role holders and pending configuration/timelock changes through its current interface. Avoid copying a queue method from another ERC-4626 protocol. A listing badge or curator name does not establish liquidity, audited configuration or deposit safety.
+The public data gives total assets and shares, `availableAssets`, `lostAssets`, rates over 7, 30 and 90 days, and each strategy's allocation, with a `snapshotTimestamp`. It can lag behind the chain, so confirm the figures that decide the answer on the contract:
 
-## Reach the requested decision
+| Function | Tells you |
+| --- | --- |
+| `asset()`, `decimals()`, `balanceOf(owner)` | The underlying token, share units and the holder's shares |
+| `convertToAssets(shares)`, `maxWithdraw(owner)`, `maxRedeem(owner)` | Accounting value and the holder's limits |
+| `withdrawQueueLength()`, `withdrawQueue(index)` | The strategies a withdrawal draws from, in order |
+| `fee()`, `lostAssets()` | The performance fee and losses not yet covered |
+| `owner()`, `curator()`, `guardian()`, `timelock()` | Who can change the vault, and the delay in seconds |
 
-1. Convert the owner's shares to accounting assets at a recorded block. Do not add shares, their underlying value and strategy allocations as three independent assets.
-2. Compare requested exit against owner-specific limits and each strategy's reachable liquidity through the actual queue. Record total allocation separately from available cash.
-3. Attribute yield and losses to selected allocations, fees and observation window. Incentives and performance fees need distinct lines; displayed APY is not a fixed forward return.
-4. Inspect whether a deposit changes concentration or enters a pending curator/configuration transition. Report those risks without changing allocation or management roles.
-5. Prepare through the official supported SDK or exact ERC-4626 interface, simulate full approval/action sequence and disclose state overrides. Do not introduce custom strategy-management calls for a retail entry or exit.
+Token and share decimals can differ. A listing or a curator's name does not establish liquidity or safety.
+
+## Answer the question
+
+1. Convert the holder's shares to assets at one block. Shares, the assets behind them and the strategies' allocations are one holding seen three ways.
+2. Compare the amount with the holder's limit and with what each strategy in the queue could return. Keep total allocation separate from available cash.
+3. Attribute yield and losses to strategies, fees and the period observed. Incentives go on their own line, and a displayed APY is not a fixed future return.
+4. Say whether the allocation is concentrated and whether a change to the vault's settings is waiting on its timelock.
 
 ## Worked decision
 
-Synthetic 1,000 shares convert to 1,100 underlying units. Two strategies account for 700 and 400 units, but the owner-specific exit limit is 300. A 500-unit withdrawal has only 300 currently supported and 200 unsupported. The accounting 1100 does not show that every strategy can return funds now. A proposed curator change does not automatically improve the limit; refresh after it is actually executed.
+Synthetic figures. 1,000 shares convert to 1,100 units of the asset. Two strategies hold 700 and 400, but the holder's limit is 300. Of a 500-unit exit, 300 is supported and 200 is not. The accounting value of 1,100 does not mean every strategy could return its share now. A curator's proposed change doesn't raise the limit until it takes effect.
 
-If metadata and onchain asset identities conflict, stop amount preparation and resolve the deployment. If indexed withdrawal liquidity is old, keep it as historical context and obtain current limits/queue evidence. A simulation failure is not repaired by bypassing the queue.
+If the public data and the contract disagree about the asset, stop and settle which vault this is. If the liquidity figure is old, keep it as context and read the current limit.
 
-## Completion and recovery
+## Completion
 
-Return vault type/address, block, owner shares, accounting assets, queue/allocation, current limits, fees and concrete entry/exit decision. This procedure performs research or unsigned planning only. After separately authorized execution, reconcile hash/nonce then confirm receipt, share change and actual underlying receipt; indexed portfolio disappearance alone is insufficient.
+Return the vault and its type, block, shares, accounting value, strategies and queue, current limit, fees, who can change it, and an answer to the question. If the user says they have already left, check the receipt, the change in shares and the asset that arrived; a position missing from an indexer is not enough.
 
-Read [current official sources and interface limits](references/sources.md) for the selected deployment. Reviewed 2026-10-25; refresh live amounts, access and contract configuration at use time.
+[Documentation behind this skill](references/sources.md). Reads tried on 2026-12-22. Read live values each time.

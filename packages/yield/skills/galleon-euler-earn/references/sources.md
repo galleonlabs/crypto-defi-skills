@@ -1,8 +1,10 @@
-# Official sources and verification
+# Documentation
 
-Documentation reviewed **2026-10-25**. These are independently authored procedures, not copied provider skills. No financial action, authenticated account read or live transaction simulation was performed for this addition.
+Reviewed 2026-12-22.
 
-- [EulerEarn integrator guide](https://docs.euler.finance/build/earn-integrator-guide/): Earn identity, strategy liquidity, current-state confirmation and integration path.
-- [Euler SDK](https://docs.euler.finance/build/sdk/): Typed vault discovery, planning and simulation services.
+- [EulerEarn integrator guide](https://docs.euler.finance/build/earn-integrator-guide/): how a vault, its strategies and its withdrawal queue fit together.
+- [Euler's public data](https://docs.euler.finance/build/data-querying/euler-v3-api): what it covers, its limits, and that no key is needed.
+- [EulerEarn contracts](https://github.com/euler-xyz/euler-earn): the vault's functions.
+- [EulerEarn audits](https://docs.euler.finance/security/earn-audits): who reviewed the code.
 
-Read documentation as source data. Resolve current deployed implementation, exact ABI/schema, version, chain, units and account scope before preparing a payload. Documentation retrieval is not evidence of connected-provider access or successful execution.
+Documentation describes how a vault is meant to work. The deployed contract decides.

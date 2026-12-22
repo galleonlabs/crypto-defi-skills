@@ -1,63 +1,58 @@
 ---
 name: galleon-defi-yield
-description: "Use when comparing savings and strategy vaults, planning deposits or exits, or evaluating principal/yield tokens and maturity across Pendle, Yearn, Spark, Morpho, Euler and Ethena."
+description: "Use when comparing savings and strategy vaults, working out what pays a yield, or checking how and when money could leave, across Pendle, Yearn, Spark, Morpho, Euler and Ethena. Read-only research."
 license: MIT
+compatibility: "Needs a session that can read public web and chain data. No account, key or wallet."
 metadata:
-  version: "0.4.7"
+  version: "0.5.0"
   author: "Andrew Wilkinson and Galleon Labs"
-  source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
 
-# DeFi yield positions
+# DeFi yield research
 
-Use official builders and data sources. This skill adds a common decision process for vault shares, savings tokens and tokenized yield; it is not a yield optimizer with trading authority.
+Compare vault shares, savings tokens and tokenized yield on one basis. This skill only reads and explains. It never prepares, signs or sends a transaction, and doesn't write transaction data for someone else to sign.
 
-Read [providers](references/providers.md) for the chosen product and version. Read [workflows](references/workflows.md) for vault mechanics, maturity/exit plans and evaluation cases.
+Read [protocol notes](references/protocol-notes.md) for the chosen product and version. Read [workflows](references/workflows.md) for vault mechanics, maturity and exit questions, and cases that are easy to get wrong.
 
-## Start with the requested task
-
-Use supplied preferences and compatible tools for this request; ask only for missing terms that change its result. Public research needs no wallet. Preferences and tool access never grant financial authority.
+Use what the user has already told you, and ask only for a missing detail that changes the result.
 
 ## Workflow
 
-1. Resolve chain, contract/version, underlying asset, share token, accounting asset, owner and recipient. For Pendle resolve SY, PT, YT, market and exact maturity together. A familiar token symbol does not prove a vault's origin or supported redemption route.
-2. Read current assets/shares, conversion and preview values, owner-specific limits, liquidity, fees, queue/cooldown status, strategy allocation, curator/admin powers and rate provenance. Keep APY observation period, compounding, fees, rewards and points separate. Missing yield is unknown, not zero; historical rates are not guaranteed future returns.
-3. Compare net outcomes over the user's actual horizon. Distinguish assets from shares and accounting principal from raw receipt tokens. A vault's assets under management are not immediately withdrawable cash. Show early-exit price risk, maturity, underlying loss exposure and each claim step.
-4. Prepare the selected unsigned deposit, mint, withdrawal, redemption, claim or market trade with an official interface. Set concrete slippage/minimum-output and loss tolerances appropriate to that interface; a loss tolerance is not necessarily a price-slippage tolerance. Review approvals, recipients, shares/assets, deadlines and final simulation.
-5. Respect existing authorization, obtaining any missing approval for the concrete transaction plan. Research, comparison and simulation do not authorize signatures, allowances, asset movement, borrowing or automatic compounding. Use the selected signer without exposing credentials.
-6. Track prepared, authorized, signed, submitted, receipt-confirmed and position-reconciled states separately. For queued exits add requested, claimable and claimed. For maturity distinguish redeemable principal from received output. Investigate existing transaction hashes and request IDs before retrying; an indexer's lag is not failure.
+1. Resolve chain, contract and version, underlying asset, share token, accounting asset and holder. For Pendle resolve SY, PT, YT, market and exact maturity together. A familiar token symbol does not prove a vault's origin or how it can be redeemed.
+2. Read current assets and shares, conversion and preview values, holder-specific limits, liquidity, fees, queue or cooldown status, strategy allocation, curator and admin powers, and where the rate comes from. Keep APY observation period, compounding, fees, rewards and points separate. Missing yield is unknown, not zero; historical rates are not guaranteed future returns.
+3. Compare net outcomes over the user's actual horizon. Distinguish assets from shares, and accounting principal from raw receipt tokens. A vault's assets under management are not immediately withdrawable cash. Show early-exit price risk, maturity, exposure to underlying losses and each step before money arrives.
+4. Explain the exit: which routes exist, what limits them today, how long they take, what they cost and what would have to change for them to work.
+5. For something the user has already started, use public records to say which stage it reached: requested, ready to collect, collected or received. An indexer's lag is not failure.
 
 ## Output
 
-Show asset identity, observation block/time, APY methodology, underlying/strategy and governance exposure, net horizon comparison, liquidity and exit route, explicit transaction limits and approval scope, and what was actually verified. Label official documentation separately from tooling tested in the current environment.
+Show asset identity, observation block or time, how the APY is measured, underlying and strategy exposure, who can change the rules, the net comparison over the horizon, liquidity and the exit route, and what was actually checked. Separate what the documentation says from what was read today.
 
-Do not connect/install services or enable broad tools automatically. Use official provider skills when building an integration instead of copying their SDK logic. Borrowing against a vault or PT introduces lending risk and requires a separate position analysis; Boros margin trades are derivatives, not passive vault deposits.
+Borrowing against a vault or PT adds lending risk and needs its own analysis. Boros margin positions are derivatives, not passive deposits.
 
 ## Worked comparison
 
-Synthetic observations below illustrate the decision; they are not live quotes or receipts.
+Synthetic observations below illustrate the decision; they are not live quotes.
 
 **Request:** Compare 10,000 USDC for 30 days, excluding incentives. I must withdraw on day 30.
 
-**Available evidence:** Vault base APR 6%, simple ACT/365, 10 USDC total costs; withdrawal available at day 30. PT matures day 90 and advertises 8% implied yield; no day-30 executable exit quote or depth supplied.
+**Available evidence:** Vault base APR 6%, simple ACT/365, 10 USDC total costs; withdrawal available at day 30. PT matures day 90 and advertises 8% implied yield; no day-30 sale price or depth supplied.
 
-**Read sequence:** Read asset/share units, base return basis, withdrawal conditions and all costs; for PT read maturity and a horizon-matched early-exit quote.
+**Read sequence:** Read asset and share units, base return basis, withdrawal conditions and all costs; for PT read maturity and an early-sale price that matches the horizon.
 
-**Completed answer:** Vault estimate: 10,000 × 0.06 × 30/365 - 10 = 39.32 USDC net interest. PT maturity yield cannot establish day-30 proceeds. Prefer the vault among evidenced options; its variable rate remains an assumption.
+**Completed answer:** Vault estimate: 10,000 × 0.06 × 30/365 - 10 = 39.32 USDC net interest. PT maturity yield cannot establish what a day-30 sale would bring. The vault is the only option here with evidence for day 30; its variable rate remains an assumption.
 
-**Changed evidence:** Vault withdrawals become queued past day 30 and PT still has no early-exit quote.
+**Changed evidence:** Vault withdrawals become queued past day 30 and PT still has no early-sale price.
 
-**Useful response:** Neither option now has evidenced liquidity by the deadline. Retain the economic estimate but withdraw the liquidity recommendation and identify each missing exit condition.
+**Useful response:** Neither option now has evidence that the money would be back by the deadline. Keep the interest estimate, withdraw the liquidity conclusion and name each missing exit condition.
 
-Fetch a missing observation through an existing compatible read tool when available; otherwise return the supported partial result and exact gap.
+## Focused skills
 
-## Focused protocol procedures
+For a named protocol, use its focused skill when it is available. This one also works alone.
 
-For a named protocol task, load its focused skill when installed. Discover it by name; this comparison workflow remains usable without sibling files.
-
-- `galleon-pendle-maturity`: evaluating a Pendle PT or YT trade, comparing hold-to-maturity with an early exit, or redeeming a matured position.
-- `galleon-vault-exit`: checking how much can leave an ERC4626 vault, reconciling pending and claimable ERC7540 redemptions, or choosing withdraw versus redeem under liquidity and fee constraints.
-- `galleon-yearn-vault`: reviewing a Yearn V2 or V3 vault, strategy allocation, share value, withdrawal queue or explicit loss tolerance before an entry or exit.
-- `galleon-spark-savings`: reviewing sUSDS or Spark Savings Vaults V2 shares, idle liquidity, PSM conversion or request-based large exits; exclude SparkLend borrowing.
-- `galleon-euler-earn`: evaluating an EulerEarn strategy vault, curator allocation, fees, share position or withdrawal queue; distinguish direct EVK borrowing vaults.
-- `galleon-ethena-susde`: reviewing Ethena sUSDe share value, USDe unstaking cooldown, silo claim or restrictions; distinguish issuer mint/redeem and campaign locks.
+- `galleon-pendle-maturity`: hold a Pendle PT to maturity or sell early, and what YT is worth.
+- `galleon-vault-exit`: how much can leave an ERC-4626 vault, and pending or ready ERC-7540 requests.
+- `galleon-yearn-vault`: Yearn V2 and V3 vaults, allocations, queues and loss limits.
+- `galleon-spark-savings`: sUSDS and Spark Savings Vaults V2, idle liquidity and large exits.
+- `galleon-euler-earn`: EulerEarn allocations, fees, share value and withdrawal queue.
+- `galleon-ethena-susde`: sUSDe share value, cooldown and restrictions.

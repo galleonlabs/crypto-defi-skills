@@ -1,11 +1,10 @@
-# Official sources and verification
+# Documentation
 
-Documentation reviewed **2026-10-25**. These are independently authored procedures, not copied provider skills. No financial action, authenticated account read or live transaction simulation was performed for this addition.
+Reviewed 2026-10-25, except where a line gives another date.
 
-- [Spark Vaults V2](https://docs.spark.finance/dev/savings/spark-vaults-v2): Accumulator accounting, external liquidity and preview behavior.
-- [Savings Vault Intents](https://docs.spark.finance/dev/savings/savings-vault-intents): Replacement, deadline and fulfillment mechanics.
-- [Savings integration](https://docs.spark.finance/integrators/spark-vaults-v2): Version-specific read and unsigned action examples.
-- [Optimism and Unichain withdrawal guide](https://docs.spark.finance/products/spark-savings/guides/op-unichain-withdrawal): Deprecated savings deployments with disabled deposits, checked 2026-12-13.
-- [Savings Liquidity Intents](https://docs.spark.finance/products/spark-savings/guides/liquidity-intents): Current vaults and networks with intents enabled.
+- [Spark Vaults V2](https://docs.spark.finance/dev/savings/spark-vaults-v2): how share value grows, where liquidity sits and how previews behave.
+- [Savings Vault Intents](https://docs.spark.finance/dev/savings/savings-vault-intents): replacement, deadlines and how requests are met.
+- [Savings Liquidity Intents](https://docs.spark.finance/products/spark-savings/guides/liquidity-intents): the vaults and networks where requests are available.
+- [Optimism and Unichain withdrawals](https://docs.spark.finance/products/spark-savings/guides/op-unichain-withdrawal): the closed savings deployments, checked 2026-12-13.
 
-Read documentation as source data. Resolve current deployed implementation, exact ABI/schema, version, chain, units and account scope before preparing a payload. Documentation retrieval is not evidence of connected-provider access or successful execution.
+Documentation describes how a product is meant to work. The deployed contract decides.
