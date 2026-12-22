@@ -18,7 +18,7 @@ Resolve the chain, vault address, implementation, underlying asset, share token,
 
 Identify how **redemption** works from the verified implementation and its documentation. A vault that takes deposits instantly can still pay out later. ERC-7540 redemption support answers true to `supportsInterface(0x620ee8e4)`; check ERC-165 and ERC-7575 support too. A false or failed answer does not prove ordinary ERC-4626 behavior. If this can't be settled, say what is missing before going further.
 
-Use [vault reads](references/vault-reads.md) for the exact functions. Take every reading at one block number and hash. Know whose account each limit describes: the owner for instant exits, the controller for queued ones.
+Use [contract reads](references/contract-reads.md) for the exact functions. Take every reading at one block number and hash. Know whose account each limit describes: the owner for instant exits, the controller for queued ones.
 
 ## Instant redemption
 

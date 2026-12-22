@@ -4,7 +4,7 @@
 
 Record input, underlying, share and accounting assets with their decimals, chain and version, when and over what window the rate was observed, fees, compounding method, rewards and expiry. Compare over the user's horizon in one currency. Keep points as unpriced extra exposure unless there is a defensible value; don't add them to base yield. Show historical APY, the current rate and a forward scenario as different figures.
 
-For a vault, read deposit and withdrawal limits for the actual holder. Standard conversions are estimates; previews and caps answer different questions. Check rounding and decimals with exact arithmetic.
+Look up a vault's deposit and withdrawal limits for the actual holder. Standard conversions are estimates; previews and caps answer different questions. Check rounding and decimals with exact arithmetic.
 
 For PT and YT, resolve the market and maturity along with SY and the accounting asset. PT's return depends on the price paid and redemption in the accounting asset, with the underlying's own risk. YT is an expiring claim on yield: estimate rewards net of cost and fees, with no principal at maturity. Swapping or unwrapping after redemption has its own cost and depth.
 

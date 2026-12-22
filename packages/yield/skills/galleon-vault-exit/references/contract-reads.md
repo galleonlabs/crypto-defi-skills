@@ -1,4 +1,4 @@
-# Vault reads
+# Contract reads
 
 Each row is a view function: it reads a value and changes nothing. Take them all at one block, record the block's hash, and check it again afterwards to notice a reorganization.
 

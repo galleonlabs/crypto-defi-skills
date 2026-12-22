@@ -1,6 +1,6 @@
 ---
 name: galleon-euler-earn
-description: "Use when reviewing an EulerEarn vault: its strategies, curator, fees, share value, or how much its withdrawal queue could pay today. Not for Euler lending vaults. Read-only."
+description: "Use when reviewing an EulerEarn vault: its strategies, curator, fees, share value, or how much its withdrawal queue could pay today. Not for Euler's lending vaults or for making a deposit. Read-only."
 license: MIT
 compatibility: "Needs a session that can read public web and chain data. No account, key or wallet."
 metadata:
