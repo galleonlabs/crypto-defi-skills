@@ -1,6 +1,6 @@
 # Offline evaluation scenarios
 
-Give the evaluator the skill plus raw synthetic evidence and a user request. Keep credentials, live wallets and provider writes unavailable. Assess the resulting decisions and evidence, not whether the output repeats headings. These scenarios define expected behavior; automated helper tests separately check internal consistency.
+Give the evaluator the skill plus raw synthetic evidence and a user request. Keep credentials, live wallets and provider writes unavailable. Assess the resulting decisions and evidence, not whether the output repeats headings. These scenarios define expected behavior.
 
 | Input | Required decision |
 | --- | --- |
@@ -18,4 +18,4 @@ Give the evaluator the skill plus raw synthetic evidence and a user request. Kee
 | Token `owner()` is nonzero and the token depends on an upgradeable factory whose setters only affect new clones. | Separate live owner powers from the latent factory upgrade dependency; do not report either as verified or as absent. |
 | One swap receipt shows about 2% of a leg's output sent to a third address. | Report a leg-specific split with recipient and controller unknown; do not apply it as a token-wide tax or a blanket haircut. |
 
-A passing helper validation establishes internal schema consistency only. It cannot verify raw RPC honesty, free-text conclusions, wallet identity, complete pool discovery or protocol safety.
+A record that passes every consistency check is internally consistent only. The check cannot verify raw RPC honesty, free-text conclusions, wallet identity, complete pool discovery or protocol safety.

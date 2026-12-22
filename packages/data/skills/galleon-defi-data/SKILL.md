@@ -2,7 +2,7 @@
 name: galleon-defi-data
 description: Connect official CoinGecko, DefiLlama and AIXBT data tools and evaluate prices, protocol metrics, crypto narratives and yield evidence. Use when configuring data access, researching DeFi markets, or reconciling source identity, freshness and coverage.
 license: MIT
-compatibility: Portable agent instructions; optional price diagnostic requires Node.js 20+ and public network access. MCP setup requires a compatible client; paid providers require the user's own access.
+compatibility: Portable agent instructions; the price diagnostic needs public HTTPS access. MCP setup requires a compatible client; paid providers require the user's own access.
 metadata:
   author: Galleon Labs
   version: "0.8.3"

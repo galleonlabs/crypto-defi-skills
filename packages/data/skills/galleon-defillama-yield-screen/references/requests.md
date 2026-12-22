@@ -7,18 +7,19 @@ GET one snapshot with a 20-second timeout and 25MB cap:
 ```sh
 curl --fail --silent --show-error --max-time 20 --max-redirs 0 --max-filesize 25000000 \
   https://yields.llama.fi/pools --output pools.json
-bun scripts/screen.ts pools.json Base 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 1000000 base aave-v3
 ```
 
-Run from this skill directory. The helper reads only the supplied JSON; it never fetches or loads credentials. It caps input size and returns at most five rows; a longer shortlist needs your own transparent filter. The final optional argument restricts the exact project slug (`aave-v3` here); omit it for a cross-protocol screen. It does not infer a lending category from a token. Write the minimum TVL as a plain number: `1000000`, not an empty value, `1e6` or `$1m`. Inspect its JSON summary, including the filters it applied and the exclusions. The example address is Base native USDC; confirm it against the issuer before consequential use.
+Filter the saved snapshot in this order and count what each step excludes:
 
-For native USDC on Solana, run this against the same snapshot:
+1. Project slug, only when the user names one (for example `aave-v3`). Leave it out for a cross-protocol screen. Do not infer a lending category from a token.
+2. Exact chain.
+3. Exactly one entry in `underlyingTokens`, equal to the requested token. If the row's `exposure` is `multi`, keep it but say that the pool carries more than that asset.
+4. TVL at or above the minimum, written as a plain number of US dollars such as `1000000`.
+5. A numeric rank metric: `apyBase` for a base ranking, `apy` for a total ranking. A missing value is excluded, not treated as zero.
 
-```sh
-bun scripts/screen.ts pools.json Solana EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v 1000000 base
-```
+Rank what is left from highest to lowest and return at most five rows, with the filters applied and the exclusions. Native USDC on Base is `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`; confirm it against the issuer before consequential use.
 
-Use the exact case-sensitive mint from [Circle’s USDC address list](https://developers.circle.com/stablecoins/usdc-contract-addresses). Solana uses a 32-byte base58 address. On EVM chains the helper compares 20-byte hexadecimal addresses without case sensitivity. A matching underlying identifies the adapter’s reported exposure. Inspect the pool before treating its deposit or withdrawal asset as interchangeable.
+For native USDC on Solana, apply the same filters with the mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`. Use the exact case-sensitive mint from [Circle’s USDC address list](https://developers.circle.com/stablecoins/usdc-contract-addresses). Solana uses a 32-byte base58 address. On EVM chains, compare 20-byte hexadecimal addresses without case sensitivity. A matching underlying identifies the adapter’s reported exposure. Inspect the pool before treating its deposit or withdrawal asset as interchangeable.
 
 For each selected UUID, read `https://yields.llama.fi/chart/{pool}` with the same timeout and response cap. Validate the UUID before substitution, fetch no more than three histories and do not retry automatically. Filter returned timestamps to the requested window. Reject malformed/status-error responses; don't treat them as empty pools.
 

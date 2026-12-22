@@ -1,39 +1,32 @@
-# Galleon DeFi Prediction Skills
-
-[![npm](https://img.shields.io/npm/v/galleon-defi-prediction-skills?color=0f766e)](https://www.npmjs.com/package/galleon-defi-prediction-skills)
-[![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
+# Galleon Prediction Markets
 
 **Read the rules behind the prediction.**
 
-Research Polymarket outcome identity, resolution terms and order-book depth, then reconcile oracle stages, payout fractions and received collateral.
+Two read-only skills for understanding a Polymarket question. Claude finds the exact market and outcome, explains how it resolves, and reads the order book with its time shown. For a market that has ended, it works out what the result pays and whether a redemption actually reached a wallet.
 
-[Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
+## What you can ask
 
-## Install one skill
+> Research [Polymarket link]. What exactly has to happen for Yes to win, and who decides?
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-prediction-market-research
-```
+> How much would 500 shares of Yes cost against the current order book, before fees?
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+> This market resolved. What does each share pay, and has [wallet] received it?
 
-## Try a first task
+## Skills
 
-> Use galleon-prediction-market-research to research [Polymarket market URL]. Resolve the exact outcome and ledger version, explain the resolution rules and summarize timestamped book depth. Use public reads only.
-
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
-
-## Skills and provider access
-
-Research a Polymarket market or explain a resolution using public reads. No wallet, signing key, order placement or redemption is required.
-
-| Task | Skill |
+| Skill | Use it to |
 | --- | --- |
-| Resolve a market and outcome, inspect its rules and order book | `galleon-prediction-market-research` |
-| Reconcile resolution, payout fractions and actual wallet receipt | `galleon-prediction-market-resolution` |
+| `galleon-prediction-market-research` | Resolve a market and outcome, and read its rules and order book |
+| `galleon-prediction-market-resolution` | Explain a result, a dispute, the payout and any redemption |
 
-Install the whole pack with `npx skills add https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/prediction`, or select one skill with `--skill`. The npm CLI `defi-prediction-skills catalog --json` lists the corpus; it does not call Polymarket.
+## Where requests go
 
-The research skill includes a local book summary helper. It preserves outcome identifiers as strings, finds best prices independently of array ordering, distinguishes absent liquidity and stale timestamps, and estimates gross buy depth for a supplied share count. It produces approximate research arithmetic, with fees, changes to liquidity and execution explicitly outside its model.
+Claude reads Polymarket's public market and order-book APIs, and public chain data when you ask about a payout, using the market or wallet you name. No account or key is needed. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
 
-Current official documentation supports two position ledgers. Resolve Gamma `version` before using CTF `tokenId` or Protocol V2 `positionId`; the historical CLI's CTF examples do not prove V2 support. See [sources](SOURCES.md). No installed CLI, hypothetical depth or advertised payout establishes a settled trade.
+## Limits
+
+The skills need a Claude session that can reach the web. They don't place orders, approve spending or redeem winnings, and they don't tell you what to bet on. Prices and order books change quickly, so treat every figure as a dated reading.
+
+## Licence and support
+
+[MIT](LICENSE), copyright Galleon Labs. Keep the licence notice when you reuse the text; [ATTRIBUTION.md](ATTRIBUTION.md) has an optional credit line. The [full pack on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/prediction) also has a local order-book calculator. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.

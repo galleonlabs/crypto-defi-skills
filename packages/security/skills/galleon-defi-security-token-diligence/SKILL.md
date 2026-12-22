@@ -2,7 +2,7 @@
 name: galleon-defi-security-token-diligence
 description: Investigate an exact EVM token's controls, launch allocations, liquidity custody, sellability and treasury flows, or compare it with a prior review. Use when assessing token risks or reviewing earlier diligence; transaction-payload review remains a separate workflow.
 license: MIT
-compatibility: Portable instructions. Optional evidence helpers require Bun 1.3.14 or later; collection needs an existing EVM RPC endpoint. No signer or paid service is bundled.
+compatibility: Portable instructions. Collection needs an existing EVM RPC endpoint. No signer or paid service is bundled.
 metadata:
   author: Galleon Labs
   version: "0.2.11"
@@ -16,7 +16,7 @@ Answer the user's decision about a specific chain and token, with evidence tied 
 
 Resolve the exact chain ID and contract from the request. Never substitute a similarly named asset. Record the block number, hash and UTC time, token metadata or its absence, runtime identity, related contracts and the user's question. Keep current observations distinct from launch history and later changes. Each additional chain needs its own target and evidence pin.
 
-Use [tools and sources](references/tools.md) to reuse maintained RPC, explorer, Uniswap and risk interfaces. A configured provider is not proof of working historical access. The optional [evidence helper](references/evidence-format.md) collects only a bounded identity/code/metadata snapshot; it does not discover holders, prove proxy safety or complete a diligence report.
+Use [tools and sources](references/tools.md) to reuse maintained RPC, explorer, Uniswap and risk interfaces. A configured provider is not proof of working historical access. The [evidence format](references/evidence-format.md) starts from a bounded identity, code and metadata snapshot; that snapshot does not discover holders, prove proxy safety or complete a diligence report.
 
 Choose one mode:
 
@@ -41,7 +41,7 @@ Keep reproducible queries and original results in an approved private location, 
 
 Use reads and quotes for research. No real signing, token approvals, wallet creation or broadcast belongs in this skill. If a question needs stateful simulation, use a verified disposable local fork and synthetic accounts through established tooling; disclose altered balances/allowances and do not promote counterfactual success to a real exit. Provider costs and account access remain within the user's existing scope.
 
-Validate the structured evidence before producing a broad report or comparing reviews. The helper detects internal contradictions, not fabricated RPC data, complete discovery, hidden execution paths or the truth of prose. Match every material sentence in the final report to its evidence manually. Report unresolved prerequisites precisely rather than delivering an unconditional safety score.
+Check the structured evidence against the [evidence format](references/evidence-format.md) before producing a broad report or comparing reviews. That check finds internal contradictions, not fabricated RPC data, complete discovery, hidden execution paths or the truth of prose. Match every material sentence in the final report to its evidence manually. Report unresolved prerequisites precisely rather than delivering an unconditional safety score.
 
 ## Example requests
 

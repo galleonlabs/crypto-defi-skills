@@ -1,51 +1,25 @@
-# Galleon DeFi Portfolio Skills
-
-[![npm](https://img.shields.io/npm/v/galleon-defi-portfolio-skills?color=0f766e)](https://www.npmjs.com/package/galleon-defi-portfolio-skills)
-[![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
+# Galleon DeFi Portfolio
 
 **See assets, debt and queued exits together.**
 
-Reconcile wallet positions, liabilities, cash flows and performance while keeping unpriced assets and incomplete coverage visible.
+One skill for turning scattered DeFi positions into a report you can check. Claude reconciles wallets, protocol positions, debt and cash flows across chains. It avoids counting a receipt token and its underlying asset twice, separates price moves from real profit, and keeps unpriced assets and missing coverage in view.
 
-[Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
+## What you can ask
 
-## Install one skill
+> Reconcile the DeFi positions for [wallet] on Ethereum and Base. Separate assets, debt, queued withdrawals and anything without a reliable price.
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-portfolio
-```
+> What is my net exposure to ETH across these wallets, counting staked and borrowed positions?
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+> Draft a rebalance plan from this report. Don't execute anything.
 
-## Try a first task
+## Where requests go
 
-> Use galleon-defi-portfolio to reconcile the DeFi positions for [wallet] on [chains]. Separate assets, debt, queued withdrawals and assets without reliable prices. Show source times and coverage gaps.
+Claude reads the services you choose, directly: the Zerion API (`api.zerion.io`) and DeBank Pro API (`pro-openapi.debank.com`) with your own keys, plus public RPC endpoints and block explorers. Those requests include the wallet addresses you ask about. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
+## Limits
 
-## Install
+The skill needs a Claude session that can reach those services. It can draft a rebalance plan, but it holds no keys and never treats a report as permission to trade. A total is only as complete as the services behind it, so the report lists what it couldn't see. Nothing here is financial or tax advice.
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-portfolio
-npx --package galleon-defi-portfolio-skills@0.2.5 defi-portfolio-skills catalog
-```
+## Licence and support
 
-Start with [the workflow](skills/galleon-defi-portfolio/SKILL.md), then load its provider references when needed.
-
-## External services
-
-Portfolio reads go directly from your agent to the services you choose: the Zerion API (`api.zerion.io`) and DeBank Pro API (`pro-openapi.debank.com`) with your own keys, plus public RPC endpoints and explorers. Nothing is sent to Galleon Labs; see the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
-
-## Package interface
-
-`defi-portfolio-skills` provides `catalog --json`, `show galleon-defi-portfolio`, `validate [path] --json`, and `--version`. It reads the packaged corpus and performs no network or wallet operations. The ESM export supplies `SKILL_CATALOG` and the skill document is available through `galleon-defi-portfolio-skills/skills/galleon-defi-portfolio`.
-
-[Sources](SOURCES.md) record provider provenance and verification limits.
-
-## Contribute
-
-Source-backed corrections and reproducible workflow improvements are welcome. See the [contributor guide](https://github.com/galleonlabs/crypto-defi-skills/blob/main/CONTRIBUTING.md). Maintainers run `bun run check` in the workspace and the clean consumer smoke before publication.
-
-## License and credit
-
-[MIT](LICENSE), copyright Galleon Labs. Preserve the copyright and permission notice in reused copies or substantial portions. [Attribution](ATTRIBUTION.md) includes an optional credit line naming Andrew Wilkinson and Galleon Labs.
+[MIT](LICENSE), copyright Galleon Labs. Keep the licence notice when you reuse the text; [ATTRIBUTION.md](ATTRIBUTION.md) has an optional credit line. The [full pack on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/portfolio) also has the source notes and release history. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.

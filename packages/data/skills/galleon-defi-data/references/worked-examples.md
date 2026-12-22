@@ -4,7 +4,7 @@ These are synthetic observations for learning the workflow, not current market c
 
 ## First public observation
 
-From the installed skill directory, run `node scripts/price-check.mjs --provider coingecko --id bitcoin`. On success, return the price in USD, CoinGecko ID, source, observedAt, retrievedAt, ageSeconds and the aggregate-price limitation. On a rate limit, return the diagnostic's failure and bounded retry hint. Do not report an example price as the live result or silently change providers.
+Read one price for `bitcoin` with the [diagnostic workflow](diagnostic.md). On success, return the price in USD, CoinGecko ID, source, observation time, retrieval time, age in seconds and the aggregate-price limitation. On a rate limit, return the failure and any bounded retry hint. Do not report an example price as the live result or silently change providers.
 
 ## Two providers, one upstream
 

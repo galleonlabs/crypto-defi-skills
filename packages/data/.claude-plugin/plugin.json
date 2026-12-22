@@ -1,7 +1,7 @@
 {
   "name": "galleon-defi-data-skills",
   "version": "0.8.3",
-  "description": "Portable DeFi data skills for CoinGecko, DefiLlama, AIXBT, and source-aware research.",
+  "description": "Check crypto prices, yields and protocol figures with the source, time and gaps shown.",
   "author": {
     "name": "Galleon Labs"
   },
@@ -15,9 +15,5 @@
     "defillama",
     "aixbt"
   ],
-  "displayName": "Galleon DeFi Data",
-  "documentationUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/packages/data/README.md",
-  "supportUrl": "https://github.com/galleonlabs/crypto-defi-skills/issues",
-  "privacyPolicyUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/LICENSE"
+  "displayName": "Galleon DeFi Data"
 }

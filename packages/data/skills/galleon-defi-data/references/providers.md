@@ -31,7 +31,7 @@ async function run(client) {
 
 Send this as the `code` argument to the discovered `execute` tool. Do not add loops, unrelated requests or free-form task content to executable code. Use `search_docs` when the SDK method/schema is unknown. Account-backed tools can consume multiple requests per call; bound the operation itself, not just the number of tool invocations.
 
-For local MCP, official environment names are `COINGECKO_DEMO_API_KEY` with `COINGECKO_ENVIRONMENT=demo`, or `COINGECKO_PRO_API_KEY` with `COINGECKO_ENVIRONMENT=pro`. Read keys from the selected profile's secret environment; do not write them into skills, examples, command history or logs. Select and pin a reviewed published package version before configuring an unattended local runtime; this pack does not install it.
+For local MCP, [CoinGecko's setup guide](https://docs.coingecko.com/ai-integration/mcp-server) names the key setting and the matching `demo` or `pro` environment. Keep the key in the selected profile's own secret storage; do not write it into skills, examples, command history or logs. Select and pin a reviewed published package version before configuring an unattended local runtime; this pack does not install it.
 
 ## DefiLlama
 
@@ -82,7 +82,7 @@ mcp_servers:
 
 Once requested and provisioned, use the active profile's `hermes mcp add defillama --url https://mcp.defillama.com/mcp --auth oauth`, or `hermes mcp login defillama` for an existing entry. The add command performs discovery interactively; review selected tools and preserve a narrow allowlist. Complete OAuth, enable the selected entry, restart/reload that profile and use `hermes mcp test coingecko` or the selected provider. Connection/discovery alone does not establish successful market data or remaining credit balance.
 
-For the optional local CoinGecko MCP, native Hermes supports `command`, `args` and `env`; `${COINGECKO_DEMO_API_KEY}` in `env` resolves from the profile environment, with process environment fallback. An unset reference can remain literal, so confirm presence without printing it. Remote keyless access needs none of these variables. Do not auto-enable paid providers, change the user's chosen model or relax the agent's tool approvals as a data setup step.
+For the optional local CoinGecko MCP, native Hermes supports `command`, `args` and `env`, and an `env` value can refer to a secret the profile already holds. An unset reference can remain literal, so confirm the secret is present without printing it. Remote keyless access needs no key. Do not auto-enable paid providers, change the user's chosen model or relax the agent's tool approvals as a data setup step.
 
 ## Readiness states
 

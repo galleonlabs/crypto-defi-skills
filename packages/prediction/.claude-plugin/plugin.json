@@ -1,7 +1,7 @@
 {
   "name": "galleon-defi-prediction-skills",
   "version": "0.1.6",
-  "description": "Research prediction market order books and reconcile resolution without signing or trading.",
+  "description": "Read a Polymarket question's rules, order book and payout. Read-only, no trading.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/prediction#readme",
   "license": "MIT",
   "keywords": [
@@ -13,9 +13,5 @@
     "name": "Galleon Labs"
   },
   "repository": "https://github.com/galleonlabs/crypto-defi-skills",
-  "displayName": "Galleon Prediction Markets",
-  "documentationUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/packages/prediction/README.md",
-  "supportUrl": "https://github.com/galleonlabs/crypto-defi-skills/issues",
-  "privacyPolicyUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/LICENSE"
+  "displayName": "Galleon Prediction Markets"
 }

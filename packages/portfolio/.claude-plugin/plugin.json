@@ -1,7 +1,7 @@
 {
   "name": "galleon-defi-portfolio-skills",
   "version": "0.2.5",
-  "description": "Reconcile DeFi assets, liabilities, cash flows and exposure.",
+  "description": "Reconcile DeFi assets, debt, cash flows and queued exits into a report you can check.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/portfolio#readme",
   "license": "MIT",
   "keywords": [
@@ -17,9 +17,5 @@
     "name": "Galleon Labs"
   },
   "repository": "https://github.com/galleonlabs/crypto-defi-skills",
-  "displayName": "Galleon DeFi Portfolio",
-  "documentationUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/packages/portfolio/README.md",
-  "supportUrl": "https://github.com/galleonlabs/crypto-defi-skills/issues",
-  "privacyPolicyUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/LICENSE"
+  "displayName": "Galleon DeFi Portfolio"
 }

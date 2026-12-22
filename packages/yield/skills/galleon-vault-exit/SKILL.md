@@ -2,7 +2,7 @@
 name: galleon-vault-exit
 description: "Use when checking how much can leave an ERC4626 vault, reconciling pending and claimable ERC7540 redemptions, or choosing withdraw versus redeem under liquidity and fee constraints."
 license: MIT
-compatibility: "Read-only EVM RPC or official provider tools; Node.js 20+ for the optional offline assessment. No signer required."
+compatibility: "Read-only EVM RPC or official provider tools. No signer required."
 metadata:
   version: "0.4.7"
   author: "Andrew Wilkinson and Galleon Labs"
@@ -25,7 +25,7 @@ Read [protocol recipes](references/recipe.md) for the selected interface. Use on
 
 Collect `asset()`, share and asset decimals, `balanceOf(owner)`, `maxWithdraw(owner)` and `maxRedeem(owner)`. Read total assets/supply, pause state, fees and strategy liquidity when needed to explain the limit. Total assets or a token balance alone cannot replace the owner-specific limit.
 
-`max*` is a limit only when the implementation computes one. Known exceptions: Morpho Vault V2 returns 0 for every account; Symbiotic Core V2 returns the holder's full balance even when nothing can be withdrawn; Ethena sUSDe returns the full balance while a nonzero cooldown makes `withdraw` and `redeem` revert. For these, record the limit as unread (`null` in the helper, never 0), read the protocol's own liquidity or gate functions, and let a holder-side simulation of the exact amount decide.
+`max*` is a limit only when the implementation computes one. Known exceptions: Morpho Vault V2 returns 0 for every account; Symbiotic Core V2 returns the holder's full balance even when nothing can be withdrawn; Ethena sUSDe returns the full balance while a nonzero cooldown makes `withdraw` and `redeem` revert. For these, record the limit as unread, never as 0, read the protocol's own liquidity or gate functions, and let a holder-side simulation of the exact amount decide.
 
 - For exact assets, compare the request with `maxWithdraw`, then call `previewWithdraw` for the candidate amount and compare required shares with ownership.
 - For exact shares, compare the request with `maxRedeem` and ownership, then call `previewRedeem` for the candidate amount.
@@ -51,16 +51,11 @@ Choose the next step from the evidence:
 | Request exceeds current claim limit | Report the remainder in the original unit. Reconcile existing requests before proposing another `requestRedeem`; do not duplicate a pending request. |
 | Unrequested wallet shares remain | A new `requestRedeem(shares, controller, owner)` is a separate operation requiring its own bounds, authority and simulation. No generic `requestWithdraw(assets)` or universal `claim()` exists. |
 
-## Optional reproducible assessment
+## Optional written assessment
 
-Use the dependency-free [offline helper](scripts/assess-exit.mjs) when exact arithmetic, incomplete request coverage or repeated observations make the decision harder to inspect. Read the [observation contract and examples](references/assessment.md), then run from this skill directory:
+When exact arithmetic, incomplete request coverage or repeated observations make the decision harder to inspect, fill in the [assessment record](references/assessment.md) from same-block reads and apply its rules in order. Two synthetic records show the shape: an [asynchronous example](examples/async-partial.json) and a [synchronous example](examples/sync-partial.json).
 
-```sh
-node scripts/assess-exit.mjs examples/async-partial.json
-node scripts/assess-exit.mjs examples/sync-partial.json
-```
-
-Replace the synthetic inputs with actual same-block reads to assess a real snapshot. The helper only compares supplied values, uses raw integer strings, and has no provider, credential or signing access. It returns an observed limit, partial remainder, indicative method, request coverage and next reads. It does not prove current liquidity, authorize a partial exit or simulate a call. Conflicting block evidence produces no candidate.
+The record compares supplied values as exact integers. It gives an observed limit, partial remainder, indicative method, request coverage and next reads. It does not prove current liquidity, authorize a partial exit or simulate a call. Conflicting block evidence produces no candidate.
 
 ## Preparation and completion
 

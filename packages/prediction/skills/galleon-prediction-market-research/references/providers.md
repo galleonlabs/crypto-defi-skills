@@ -12,14 +12,15 @@ Do not read `clob fee-rate` or `GET /fee-rate` as the fee. It returns a legacy f
 
 From the 2026-12-29 maintenance window, Polymarket accepts only the maximum pUSD allowance and rejects orders from a wallet with a partial one ([changelog](https://docs.polymarket.com/changelog/predictions)). When a plan depends on trading there, say that this means an unlimited approval and leave the choice to the user.
 
-## Saved-book helper
+## Saved books
 
-Save a public JSON book, then run:
+Check a saved public JSON book before calculating from it:
 
-```bash
-node scripts/book-summary.mjs --file book.json --asset 123456789012345678901 --shares 5 --now-ms 1791446400000 --max-age-ms 60000
-```
+- **Identity:** its raw `asset_id` or normalized `assetId` equals the selected outcome, compared as strings.
+- **Age:** its epoch-millisecond `timestamp`, set against an explicit comparison time, is within the age the user accepts. Convert a datetime timestamp first. Missing time remains unknown, and the retrieval time does not replace it.
+- **Levels:** each price is above 0 and below 1, each size is above 0, and no price appears twice on one side.
+- **Order:** the best bid is below the best ask. A crossed book is unusable for a current quote.
 
-`--now-ms` is your explicit observation comparison time, not a replacement for the provider timestamp. The helper accepts raw `asset_id` or normalized `assetId`, decimal price/size levels, and an epoch-millisecond `timestamp`; convert a datetime timestamp first. Missing time remains unknown. It uses approximate JavaScript arithmetic for research, excludes fees, and never reports signable amounts or execution. It rejects malformed or duplicate aggregated levels, mismatched identities and invalid inputs, finds best prices independently of ordering, and labels stale, future or crossed observations. Input is bounded to a regular file of 2 MiB and 10,000 levels per side; larger sources need a deliberately bounded research sample, identified as partial coverage.
+For a hypothetical buy, take asks from the lowest price upward until the share count is met. Gross cost is the sum of price × shares taken, and the average price is that cost divided by the shares filled. If the asks run out first, report the filled and unfilled shares. This is approximate research arithmetic: it excludes fees and later book changes and gives no signable amount. Label a book cut down to a sample as partial coverage.
 
 No paid route, authentication or provider adapter is installed by this skill. Public read access does not establish account eligibility, resolution truth or execution.

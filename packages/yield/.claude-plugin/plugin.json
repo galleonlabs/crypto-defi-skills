@@ -1,7 +1,7 @@
 {
   "name": "galleon-defi-yield-skills",
   "version": "0.4.7",
-  "description": "Evaluate vaults and yield tokens, including liquidity and maturity.",
+  "description": "See what pays a DeFi yield, how much could leave a vault today and what an early exit costs.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/yield#readme",
   "license": "MIT",
   "keywords": [
@@ -17,9 +17,5 @@
     "name": "Galleon Labs"
   },
   "repository": "https://github.com/galleonlabs/crypto-defi-skills",
-  "displayName": "Galleon DeFi Yield",
-  "documentationUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/packages/yield/README.md",
-  "supportUrl": "https://github.com/galleonlabs/crypto-defi-skills/issues",
-  "privacyPolicyUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/LICENSE"
+  "displayName": "Galleon DeFi Yield"
 }

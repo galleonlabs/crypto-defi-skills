@@ -1,61 +1,32 @@
-# Galleon DeFi Security Skills
-
-[![npm](https://img.shields.io/npm/v/galleon-defi-security-skills?color=0f766e)](https://www.npmjs.com/package/galleon-defi-security-skills)
-[![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
+# Galleon DeFi Security
 
 **Inspect the token and the permissions you are taking on.**
 
-Investigate token controls and exit depth, decode transaction intent and compare exact simulation effects with the action you intended.
+Two skills for looking before you sign. One investigates a token: who controls it, where the launch supply went, who holds the liquidity and whether a holder could really sell. The other decodes a transaction, signature or approval and compares what it would do with what you meant.
 
-[Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
+## What you can ask
 
-## Install one skill
+> Investigate [token address] on Base. Show upgrade and transfer controls, holder concentration and how much could be sold before the price moves badly.
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-security-token-diligence
-```
+> Decode this approval. Who can spend what, and until when?
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+> Compare this token with the review from last month. What changed, and what evidence is missing now?
 
-## Try a first task
+## Skills
 
-> Use galleon-defi-security-token-diligence to investigate [token address] on [chain ID]. Show upgrade and transfer controls, holder concentration, executable exit depth and dated primary evidence.
+| Skill | Use it to |
+| --- | --- |
+| `galleon-defi-security-token-diligence` | Investigate one exact token, or compare it with an earlier review |
+| `galleon-defi-security` | Review a transaction, typed signature, allowance or smart-account policy |
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
+## Where requests go
 
-## Install
+Claude can query the GoPlus Security API (`api.gopluslabs.io`), Tenderly simulation (`mcp.tenderly.co`), block explorers and public RPC endpoints, using the contracts and transactions you name. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-security
-npx --package galleon-defi-security-skills@0.2.11 defi-security-skills catalog
-```
+## Limits
 
-Start with [the workflow](skills/galleon-defi-security/SKILL.md), then load its provider references when needed.
+The skills need a Claude session that can reach those services. They review; they don't sign, approve or send anything. A clean result is not a safety certificate: the report says what was checked, what wasn't and what stays unknown. Never paste a seed phrase or private key into a conversation.
 
-## Token diligence
+## Licence and support
 
-Install the diligence skill alone:
-
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-security-token-diligence
-```
-
-Ask about an exact chain/address, a specific economic claim, or changes since a previous review. The [diligence workflow](skills/galleon-defi-security-token-diligence/SKILL.md) covers launch allocations, liquidity custody, holder-sized exits, authority and treasury flows. Optional Bun helpers collect a bounded RPC snapshot, validate structured evidence and compare reviews. They do not execute transactions or certify safety. See [the helper contract](skills/galleon-defi-security-token-diligence/references/evidence-format.md) for commands and limitations.
-
-## External services
-
-Token diligence can query the GoPlus Security API (`api.gopluslabs.io`), Tenderly simulation (`mcp.tenderly.co`) and public RPC endpoints for the exact contracts you name. Nothing is sent to Galleon Labs; see the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
-
-## Package interface
-
-`defi-security-skills` provides `catalog --json`, `show <skill-name>`, `validate [path] --json`, and `--version`. It reads the packaged corpus and performs no network or wallet operations. The ESM export supplies `SKILL_CATALOG` and skill documents are available through `galleon-defi-security-skills/skills/<skill-name>`.
-
-[Sources](SOURCES.md) record provider provenance and verification limits.
-
-## Contribute
-
-Source-backed corrections and reproducible workflow improvements are welcome. See the [contributor guide](https://github.com/galleonlabs/crypto-defi-skills/blob/main/CONTRIBUTING.md). Maintainers run `bun run check` in the workspace and the clean consumer smoke before publication.
-
-## License and credit
-
-[MIT](LICENSE), copyright Galleon Labs. Preserve the copyright and permission notice in reused copies or substantial portions. [Attribution](ATTRIBUTION.md) includes an optional credit line naming Andrew Wilkinson and Galleon Labs.
+[MIT](LICENSE), copyright Galleon Labs. Keep the licence notice when you reuse the text; [ATTRIBUTION.md](ATTRIBUTION.md) has an optional credit line. The [full pack on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/security) also has an optional local evidence checker. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.

@@ -2,7 +2,7 @@
 name: galleon-prediction-market-research
 description: Use when researching a Polymarket question, outcome identity, resolution rules or available order-book depth without placing orders.
 license: MIT
-compatibility: Public official APIs or CLI reads. Node 20+ for the optional local book helper; no private key required.
+compatibility: Public official APIs or CLI reads. No private key required.
 metadata:
   author: Galleon Labs
   version: "0.1.6"
@@ -18,7 +18,7 @@ Resolve the actual market and its rules before interpreting a displayed price. A
 2. Select the outcome identifier using `version`: CTF `v1` uses its outcome token ID; Protocol V2 `v2` uses its position ID. Preserve large IDs as decimal strings. Reject missing, ambiguous or inconsistent outcome mapping. Read the ledger/collateral addresses from current official deployments; never infer them from a ticker.
 3. Inspect active/closed/order-acceptance status separately from resolution. Read the exact oracle and edge cases. UMA proposal/challenge state differs from a Chainlink TWAP up/down rule; a spot price cannot substitute for the rule's time window, feed or tie handling.
 4. Fetch the selected outcome book from a compatible official public client/API. The optional CLI supports `polymarket -o json markets get <id-or-slug>` and `polymarket -o json clob book <outcome-id>`; verify its current version/help and ledger compatibility first. Record source, book timestamp, retrieval time, hash, bid/ask levels, tick size, minimum size, fees and negative-risk status. [Provider routes](references/providers.md) specify limits.
-5. Calculate best bid as the largest valid bid and best ask as the smallest valid ask, regardless of array order. Empty sides remain unknown. Compare current depth with the requested size rather than extrapolating volume or a midpoint. Use [the local helper](scripts/book-summary.mjs) only on a saved JSON book with an explicit identity and time bound.
+5. Calculate best bid as the largest valid bid and best ask as the smallest valid ask, regardless of array order. Empty sides remain unknown. Compare current depth with the requested size rather than extrapolating volume or a midpoint. For a saved book, confirm its [identity, age and levels](references/providers.md#saved-books) first.
 6. Present resolved rules, observations and uncertainties, spread and gross hypothetical depth. Mark stale or unknown provider time and crossed books as unusable for a current quote. Include fees/collateral/eligibility gaps and the next read needed. Stop at research; do not set up a wallet, approve, place/cancel orders, split, merge, propose, dispute or redeem.
 
 ## Worked decision

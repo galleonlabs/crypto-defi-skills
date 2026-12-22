@@ -1,72 +1,37 @@
-# Galleon DeFi Yield Skills
-
-[![npm](https://img.shields.io/npm/v/galleon-defi-yield-skills?color=0f766e)](https://www.npmjs.com/package/galleon-defi-yield-skills)
-[![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
+# Galleon DeFi Yield
 
 **Understand what the yield pays and how you exit.**
 
-Inspect vault share accounting, Pendle maturity terms, underlying assets and actual withdrawal constraints before comparing returns.
+Seven skills for looking past the headline rate. Claude works out what pays the yield, how much could leave today, what a queue or cooldown adds, and what a fixed-rate token returns if you hold it or sell early.
 
-[Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
+## What you can ask
 
-## Install one skill
+> How much of my 50,000 USDC could leave [vault address] on Ethereum right now? Separate wallet shares, pending requests and what I can claim.
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-vault-exit
-```
+> Compare holding this Pendle PT to maturity with selling it today, after costs.
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+> What is the cooldown on sUSDe, and what would I receive at the end of it?
 
-## Try a first task
+## Skills
 
-> Use galleon-vault-exit to assess an exit of [amount and asset/share unit] from [vault address] on [chain]. Separate wallet shares, pending requests and the controller's claimable amount; return the supported portion, remainder and missing reads.
-
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
-
-## Reproduce an exit assessment
-
-`galleon-vault-exit` bundles an offline helper and synthetic snapshots. From an individually installed copy of the skill:
-
-```bash
-node scripts/assess-exit.mjs examples/async-partial.json
-```
-
-The example separates zero wallet shares, 600 pending shares and 400 claimable shares. An observed controller limit of 420 assets supports only 420 of a 500-asset request, leaving 80. It does not value pending shares or claim a transaction succeeded. Read the [observation contract](skills/galleon-vault-exit/references/assessment.md) to supply real same-block evidence. Node.js 20+ is sufficient, with no network calls or dependencies.
-
-## Install
-
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-yield
-npx --package galleon-defi-yield-skills@0.4.7 defi-yield-skills catalog
-```
-
-Start with [the workflow](skills/galleon-defi-yield/SKILL.md), then load its provider references when needed.
-
-## External services
-
-Pendle research reads the Pendle API (`api-v2.pendle.finance`), and vault checks use public RPC reads of the contracts you name. Nothing is sent to Galleon Labs; see the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
-
-## Package interface
-
-`defi-yield-skills` provides `catalog --json`, `show galleon-defi-yield`, `validate [path] --json`, and `--version`. It reads the packaged corpus and performs no network or wallet operations. The ESM export supplies `SKILL_CATALOG` and the skill document is available through `galleon-defi-yield-skills/skills/galleon-defi-yield`.
-
-[Sources](SOURCES.md) record provider provenance and verification limits.
-
-## Contribute
-
-Source-backed corrections and reproducible workflow improvements are welcome. See the [contributor guide](https://github.com/galleonlabs/crypto-defi-skills/blob/main/CONTRIBUTING.md). Maintainers run `bun run check` in the workspace and the clean consumer smoke before publication.
-
-## License and credit
-
-[MIT](LICENSE), copyright Galleon Labs. Preserve the copyright and permission notice in reused copies or substantial portions. [Attribution](ATTRIBUTION.md) includes an optional credit line naming Andrew Wilkinson and Galleon Labs.
-
-## Protocol tasks
-
-| Skill | Use for |
+| Skill | Use it to |
 | --- | --- |
-| [galleon-pendle-maturity](skills/galleon-pendle-maturity/SKILL.md) | evaluating a Pendle PT or YT trade, comparing hold-to-maturity with an early exit, or redeeming a matured position |
-| [galleon-vault-exit](skills/galleon-vault-exit/SKILL.md) | checking how much can leave an ERC4626 vault, reconciling pending and claimable ERC7540 redemptions, or choosing withdraw versus redeem under liquidity and fee constraints |
-| [galleon-yearn-vault](skills/galleon-yearn-vault/SKILL.md) | reviewing a Yearn V2 or V3 vault, strategy allocation, share value, withdrawal queue or explicit loss tolerance before an entry or exit |
-| [galleon-spark-savings](skills/galleon-spark-savings/SKILL.md) | reviewing sUSDS or Spark Savings Vaults V2 shares, idle liquidity, PSM conversion or request-based large exits; exclude SparkLend borrowing |
-| [galleon-euler-earn](skills/galleon-euler-earn/SKILL.md) | evaluating an EulerEarn strategy vault, curator allocation, fees, share position or withdrawal queue; distinguish direct EVK borrowing vaults |
-| [galleon-ethena-susde](skills/galleon-ethena-susde/SKILL.md) | reviewing Ethena sUSDe share value, USDe unstaking cooldown, silo claim or restrictions; distinguish issuer mint/redeem and campaign locks |
+| `galleon-defi-yield` | Compare savings and strategy vaults, or plan a deposit or exit |
+| `galleon-vault-exit` | Work out how much can leave a vault now, and what stays behind |
+| `galleon-pendle-maturity` | Weigh a Pendle PT or YT trade, early exit or redemption |
+| `galleon-yearn-vault` | Review a Yearn V2 or V3 vault |
+| `galleon-spark-savings` | Review sUSDS or Spark Savings shares and large exits |
+| `galleon-euler-earn` | Review an EulerEarn vault, its allocations and withdrawal queue |
+| `galleon-ethena-susde` | Review sUSDe share value, cooldown and claims |
+
+## Where requests go
+
+Claude reads the Pendle API (`api-v2.pendle.finance`), Yearn's vault data (`kong.yearn.fi`) and public RPC endpoints for the vaults and wallets you name. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
+
+## Limits
+
+The skills need a Claude session that can reach those services. They can draft an unsigned deposit or exit for you to check, but they hold no keys, and research is never treated as permission to move money. Limits and rates change block by block, so refresh any figure before you act on it. Nothing here is financial advice.
+
+## Licence and support
+
+[MIT](LICENSE), copyright Galleon Labs. Keep the licence notice when you reuse the text; [ATTRIBUTION.md](ATTRIBUTION.md) has an optional credit line. The [full pack on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/yield) also has a local exit calculator. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.

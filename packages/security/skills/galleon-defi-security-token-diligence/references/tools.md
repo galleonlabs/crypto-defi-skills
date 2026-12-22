@@ -11,12 +11,12 @@ Reviewed 2026-09-06. Use an existing compatible provider and the narrowest requi
 | Source/code correspondence | [Sourcify documentation](https://docs.sourcify.dev/docs/api/) | Use the supported v2 read API; source-verification submission is a separate write. Matching bytecode does not establish economic safety. |
 | Stateful experiment | [Foundry fork testing](https://www.getfoundry.sh/guides/fork-testing) | Use a verified disposable fork, synthetic accounts and documented overrides. No remote signer or broadcast. |
 
-The bundled helper is a small deterministic evidence utility, not a provider adapter suite. Resolve its path relative to the installed skill. Read [its actual contract](evidence-format.md) before invoking it, and keep its RPC environment private. The snapshot is a starting point; launch/pool discovery, control review and economic accounting require additional evidence.
+Record the first reads in the [evidence format](evidence-format.md), and keep any private RPC endpoint out of the record. The snapshot is a starting point; launch/pool discovery, control review and economic accounting require additional evidence.
 
 ## Hermes and portable skills
 
-Use native [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills) and on-demand reference loading. The selected Security pack contains this diligence skill and a separate transaction-review skill. Each skill remains self-contained when installed alone. Optional tools and helpers do not require every other Galleon pack or a custom harness runtime.
+Use native [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills) and on-demand reference loading. The selected Security pack contains this diligence skill and a separate transaction-review skill. Each skill remains self-contained when installed alone. Optional tools do not require every other Galleon pack or a custom harness runtime.
 
 ## Research credit
 
-A token-diligence prompt by [Agent Chud](https://x.com/AgentChud), published 2026-09-05 and reviewed 2026-09-06, motivated a dedicated workflow tying economic claims to evidence. Galleon Labs independently authored these instructions, helper code and test fixtures, using the primary specifications above and links in the topic references. The original post was no longer available on 2026-12-13. No third-party prompt, code or installer is vendored. Source credit does not imply endorsement or a reproduced benchmark.
+A token-diligence prompt by [Agent Chud](https://x.com/AgentChud), published 2026-09-05 and reviewed 2026-09-06, motivated a dedicated workflow tying economic claims to evidence. Galleon Labs independently authored these instructions, using the primary specifications above and links in the topic references. The original post was no longer available on 2026-12-13. No third-party prompt, code or installer is vendored. Source credit does not imply endorsement or a reproduced benchmark.

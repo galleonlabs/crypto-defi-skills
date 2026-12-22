@@ -1,85 +1,34 @@
-# Galleon DeFi Data Skills
-
-[![npm](https://img.shields.io/npm/v/galleon-defi-data-skills?color=0f766e)](https://www.npmjs.com/package/galleon-defi-data-skills)
-[![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
+# Galleon DeFi Data
 
 **Know what the market data actually says.**
 
-Resolve token identity, compare timestamped market observations and screen yields while keeping missing coverage and source disagreements visible.
+Four skills for checking crypto prices, yields and protocol figures. Claude pins down the exact token first, reads public data, and shows the source and time beside each number. When a figure is stale, missing or not comparable, it says so instead of filling the gap.
 
-[Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
+## What you can ask
 
-## Install one skill
+> Screen Base USDC yields above $1m TVL. Rank by base yield, keep rewards separate and tell me what to check before I could exit.
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defillama-yield-screen
-```
+> Compare the Bitcoin price from CoinGecko and DefiLlama, with the time of each reading.
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+> Is this the real USDC on Base: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913? Show its price, market cap and where the figures come from.
 
-## Try a first task
+## Skills
 
-> Use galleon-defillama-yield-screen to screen Ethereum USDC yields above $10m TVL. Separate base yield from rewards, show source timestamps and explain the exit checks still needed.
+| Skill | Use it to |
+| --- | --- |
+| `galleon-defi-market-snapshot` | Read timestamped prices or daily history, and compare two sources fairly |
+| `galleon-defillama-yield-screen` | Shortlist yield pools by exact asset, chain, size and base return |
+| `galleon-coingecko-token-research` | Tell a token from its lookalikes and bridged versions |
+| `galleon-defi-data` | Set up data access and judge whether figures are fresh and comparable |
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
+## Where requests go
 
-## Install
+Claude reads the provider directly, using the token IDs and addresses you ask about: CoinGecko (`api.coingecko.com`, `mcp.api.coingecko.com`), DefiLlama (`coins.llama.fi`, `yields.llama.fi`) and Coinbase Exchange (`api.exchange.coinbase.com`). The public routes need no account. DefiLlama's paid API and AIXBT need your own access, and the skills never sign you up or switch you to a paid route. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-data
-npx --package galleon-defi-data-skills@0.8.3 defi-data-skills catalog
-```
+## Limits
 
-The `galleon-defi-data` name avoids colliding with DefiLlama's own `defi-data` skill. Do not overwrite upstream skills when adding its optional research workflows. This pack does not install or authenticate MCP servers just by being installed.
+The skills need a Claude session that can reach the web. They read and explain; they don't trade, sign or connect a wallet. A listed price is not a quote you can trade at, and a high yield is not evidence that a pool is safe. Nothing here is financial advice.
 
-## What it provides
+## Licence and support
 
-- CoinGecko public keyless MCP, optional account-backed MCP or official local SDK/MCP guidance.
-- DefiLlama public APIs and optional subscription-backed OAuth MCP guidance; these are different access tiers.
-- AIXBT native MCP and API v3 access, crypto discovery, timestamp semantics and source corroboration.
-- Yield decomposition, collateral/oracle and exit diligence, with canonical-block evidence checks.
-- Hermes-native configuration and discovery checks, with explicit credential, credit and provider coverage boundaries.
-- Research discipline for token identity, TVL, prices, APY, fees, missing data and chain reconciliation.
-- One public price diagnostic that checks response shape and age while emitting provider provenance.
-
-Read [the skill](skills/galleon-defi-data/SKILL.md) or its [provider setup](skills/galleon-defi-data/references/providers.md), [AIXBT research](skills/galleon-defi-data/references/aixbt.md), [product diligence](skills/galleon-defi-data/references/diligence.md), [methodology](skills/galleon-defi-data/references/methodology.md), and [diagnostic](skills/galleon-defi-data/references/diagnostic.md) references.
-
-## Verify public data
-
-```bash
-npx --package galleon-defi-data-skills@0.8.3 defi-data-skills price-check --provider coingecko --id bitcoin
-npx --package galleon-defi-data-skills@0.8.3 defi-data-skills price-check --provider defillama --id bitcoin
-```
-
-Node 20+; one keyless public GET per invocation, no environment credentials, no redirects, a 10-second deadline and a 64 KiB response limit. A failed or stale response exits nonzero without exposing provider error bodies. This is a connectivity/freshness check, not an executable quote or production price oracle. The DefiLlama route uses its CoinGecko-ID namespace, so agreement is not necessarily independent corroboration.
-
-## Package interface
-
-`defi-data-skills` supports `--version`, `catalog --json`, `show galleon-defi-data`, `validate [path] --json`, `price-check`, `snapshot` and `history`. The ESM export supplies `SKILL_CATALOG`; `galleon-defi-data-skills/skills/galleon-defi-data` resolves the skill document. The npm package, Claude plugin and Codex plugin contain the same standalone corpus.
-
-[Sources and verification limits](SOURCES.md) distinguish documented integrations from live checks. Maintainers run `bun run check` and the root pack/install smoke before release.
-
-## Contributing
-
-Documentation fixes, reproducible connection failures and source-backed workflow improvements are welcome. Follow the [contributor guide](https://github.com/galleonlabs/crypto-defi-skills/blob/main/CONTRIBUTING.md) for local checks and pull requests. Keep diagnostics read-only and each skill independently installable.
-
-Report security issues through [private vulnerability reporting](https://github.com/galleonlabs/crypto-defi-skills/security/advisories/new).
-
-## License and credit
-
-[MIT licensed](LICENSE). Preserve the copyright and permission notice when reusing copies or substantial portions. See [attribution guidance](ATTRIBUTION.md) for an optional credit line naming Andrew Wilkinson and Galleon Labs.
-
-## Protocol workflows
-
-- [CoinGecko token research](skills/galleon-coingecko-token-research/SKILL.md): Resolve token contracts and dated market evidence. Install individually with `npx skills add galleonlabs/crypto-defi-skills --skill galleon-coingecko-token-research`.
-- [DefiLlama yield screen](skills/galleon-defillama-yield-screen/SKILL.md): Screen yields by token, chain and base return. Install individually with `npx skills add galleonlabs/crypto-defi-skills --skill galleon-defillama-yield-screen`.
-
-## Source-backed market evidence
-
-```bash
-npx --package galleon-defi-data-skills@0.8.3 defi-data-skills snapshot --ids bitcoin,ethereum
-npx --package galleon-defi-data-skills@0.8.3 defi-data-skills snapshot --provider coinbase-compare --ids ethereum
-npx --package galleon-defi-data-skills@0.8.3 defi-data-skills history --id bitcoin --days 180
-```
-
-The [market snapshot skill](skills/galleon-defi-market-snapshot/SKILL.md) collects at most ten resolved CoinGecko IDs through one fixed public GET per selected provider, with source hashes, observation/retrieval times and explicit partial failures. Cross-provider comparisons require fresh, aligned observations and preserve the possibility of shared upstream data. History returns a dated daily dataset compatible with the independent strategy backtest pack; it excludes a current partial-day observation and rejects gaps rather than interpolating them. No account, wallet, API key, paid fallback or scheduler is needed.
+[MIT](LICENSE), copyright Galleon Labs. Keep the licence notice when you reuse the text; [ATTRIBUTION.md](ATTRIBUTION.md) has an optional credit line. The [full pack on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/data) also has local helper scripts for repeatable checks. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.
