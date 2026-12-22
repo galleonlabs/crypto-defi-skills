@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-portfolio-skills",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "Reconcile DeFi assets, debt, cash flows and queued exits into a report you can check.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/portfolio#readme",
   "license": "MIT",

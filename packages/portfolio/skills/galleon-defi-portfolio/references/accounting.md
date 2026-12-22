@@ -22,7 +22,7 @@ Report unavailable prices, stale observations, spam/quarantined assets and nontr
 
 For one consistent reporting currency and valuation basis:
 
-`economic change = ending equity - starting equity - external contributions + external withdrawals`
+**Economic change** is ending equity, minus starting equity, minus external contributions, plus external withdrawals.
 
 This removes external capital flows but is not automatically realized PnL, a time-weighted return or a money-weighted return. Changes can combine market marks, interest, fees, rewards and trading. Reconcile residuals instead of attributing them arbitrarily.
 
@@ -32,4 +32,4 @@ Realized PnL requires disposal events and a stated cost-basis method with suffic
 
 ## Cash-flow journal
 
-When the agent keeps its own flow journal, make entries append-only and idempotent. Derive each ID deterministically from chain, transaction hash, asset and kind, and aggregate every same-asset transfer log within one transaction into one net delta before recording; a second ID for the same flow doubles net positions. Record gas as a separate negative native-asset fee, and never enter a fee twice when a net trade delta already includes a token-denominated fee. Deposits and internal transfers are capital, not profit; a USD mark is a valuation, not a cash flow. If duplicates are found, fail closed on totals until receipts resolve them, and exclude reviewed rows with an audit reason rather than inserting reversing entries. Reconcile journal net deltas with chain balances at a recorded block before assigning any profit; a journal is an observation record, not proof of receipts.
+When building a list of flows, record each one once. Identify it by chain, transaction hash, asset and kind, and combine every same-asset transfer within one transaction into one net change; listing the same flow twice doubles net positions. Record gas as a separate negative native-asset fee, and never enter a fee twice when a net trade delta already includes a token-denominated fee. Deposits and internal transfers are capital, not profit; a USD mark is a valuation, not a cash flow. If duplicates turn up, hold back the totals until the receipts settle them, and note why a row was left out. Reconcile the net changes with chain balances at a recorded block before calling anything profit.
