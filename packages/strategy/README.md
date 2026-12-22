@@ -1,92 +1,31 @@
-# Galleon DeFi Strategy Skills
+# Galleon DeFi Strategy
 
-[![npm](https://img.shields.io/npm/v/galleon-defi-strategy-skills?color=0f766e)](https://www.npmjs.com/package/galleon-defi-strategy-skills)
-[![MIT](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
+**Put a trading rule through its paces before you trust it.**
 
-**Put an investment rule through its paces.**
+One skill for testing a daily crypto trading rule on past prices. Claude pins the rule down, works out the result with fees and slippage included, and sets it beside simply buying and holding. It then repeats the test on a later period and with higher costs, where a lucky rule tends to give itself away.
 
-Run daily spot simulations with explicit costs, next-observation execution, cash-flow-neutral returns and a same-cost buy-and-hold benchmark. Validate a frozen rule on a later period and under higher costs before drawing conclusions.
+Claude has to earn your trust first. Before using your prices, it reproduces a set of known answers on sample data. If its figures don't match, it says so and gives no result.
 
-[Install one skill](#install-one-skill) · [Try a first task](#try-a-first-task) · [Sources](SOURCES.md) · [All packs](https://github.com/galleonlabs/crypto-defi-skills#independent-packs)
+## What you can ask
 
-## Install one skill
+> Compare a 20-day moving average with buy and hold on the daily prices in this file. Use a 0.1% fee and 0.2% slippage.
 
-```bash
-npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-strategy-backtest
-```
+> If I'd put $100 a week into ETH over the past year, starting from $5,200 in cash, how would that compare with buying it all on day one?
 
-Choose the receiving agent in the installer. Keep the skill's references and scripts with its `SKILL.md`. Each pack works on its own.
+> Check this backtest for mistakes. Does it ever buy at a price it couldn't have known yet?
 
-## Try a first task
+## Where requests go
 
-> Use galleon-defi-strategy-backtest to compare a moving-average rule with buy-and-hold on [dated daily dataset]. State fees and slippage, inspect every modeled trade and explain the limits of the result.
+Claude uses the prices you give it. If you ask for public history instead, it reads that from a source such as CoinGecko. Nothing goes to Galleon Labs. See the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
 
-Expected result: the workflow's required evidence, explicit gaps and a concrete next step. Replace the bracketed placeholders with real inputs. Installation adds procedures and local resources; provider access, accounts and signing stay with your agent.
+## Limits
 
-## Browse the npm corpus
+The skill needs a Claude session that can do calculations. It handles one asset at daily prices, held or sold: no borrowing, short selling, or stop orders within the day. It never places, prepares or schedules a trade. A past result doesn't show what a rule will earn, and nothing here is financial advice.
 
-```bash
-npx --package galleon-defi-strategy-skills@0.2.5 defi-strategy-skills catalog --json
-```
+## Sources
 
-The [skill](skills/galleon-defi-strategy-backtest/SKILL.md) turns an idea into a supported strategy specification, validates evidence and reports the limitations of the result. It includes a deterministic executable and a clearly labeled synthetic example.
+Returns follow the approach in the [CFA Institute's GIPS handbook](https://www.gipsstandards.org/standards/gips-standards-for-firms/gips-standards-handbook-for-firms/): value the account around each deposit, then link the steps. That isn't a claim of GIPS compliance. The sample prices are invented.
 
-## Run a reproducible local test
+## Credit, licence and support
 
-From the independently installed skill directory:
-
-```bash
-node scripts/backtest.mjs --data examples/synthetic-daily.json --spec examples/sma.json
-```
-
-The npm CLI also accepts `defi-strategy-skills backtest --data <dataset.json> --spec <spec.json>`. Node 20+ is sufficient; no wallet, credentials, network requests or dependencies are needed by the simulator. The corpus CLI provides catalog, show and validation commands.
-
-Supported rules are buy-and-hold, fixed-budget DCA and long/cash simple moving-average timing. Signals execute at the next daily observation with explicit fee and adverse slippage assumptions. The report includes a same-cost, same-contribution buy-and-hold comparison, all trades, the equity curve, cash-flow-neutral time-weighted return and drawdown, and SHA-256 hashes of the exact input files. It retains cash that a rule has not invested and marks open positions without a forced final sale.
-
-## Validate a frozen strategy
-
-```bash
-node scripts/validate-strategy.mjs --data examples/synthetic-daily.json --spec examples/sma.json --split 30
-# npm CLI: defi-strategy-skills validate-strategy --data <dataset.json> --spec <spec.json> [--split <index>]
-```
-
-The split is the zero-based index of the first held-out observation; the default is half the observations, rounded down. The runner tests the supplied rule with baseline costs and higher costs in each chronological period, with the same-cost benchmark in all four runs. Higher fees and slippage each default to the larger of twice baseline or baseline + 10 basis points, capped at 1000. Override them with `--stress-fee-bps` and `--stress-slippage-bps`; neither may decrease, and at least one must increase.
-
-Each period restarts in declared initial cash, with zero asset units, fresh warmup and only its own dated contributions. Reports retain separate balances, trades, curves, costs and sensitivity differences in `periods.reference` and `periods.heldOut`. The reference account's final position and pending decision do not carry over. This is an independent restart comparison; it does not optimize parameters or prove that the user had not already inspected the later data. `ok: true` means the experiment ran, not that a strategy passed an investment or live trading gate.
-
-Minimum observations per period are 3 for buy-and-hold, `max(3, everyBars + 2)` for DCA and `period + 2` for SMA. These permit accounting checks and potential fills, not statistical significance. Short periods and cash-only runs are flagged in the report.
-
-The same browser-safe engine exposes fixed starting templates with explicit data and horizon requirements:
-
-| Template | Rule | Minimum total observations at a half split |
-| --- | --- | --- |
-| `buy-and-hold` | Next-observation investment of funded cash | 6 |
-| `weekly-dca` | Funded purchase every 7 observations; specify `amountUsd` | 18 |
-| `sma-10` | Long/cash 10-observation SMA | 24 |
-| `sma-30` | Long/cash 30-observation SMA | 64 |
-
-These fixed choices are starting points, not recommended allocations or optimized winners. Each template declares 180 daily observations as a research horizon to request; longer history and multiple regimes may be needed.
-
-```js
-import { STRATEGY_TEMPLATES, createStrategySpec, runStrategyValidation } from 'galleon-defi-strategy-skills/engine';
-const spec = createStrategySpec('weekly-dca', {
-  initialCashUsd: 1000, amountUsd: 100, feeBps: 10, slippageBps: 20,
-});
-const report = runStrategyValidation(dataset, spec, { splitIndex: 90 });
-```
-
-The independently installed skill exposes the same exports from `scripts/engine.mjs`, with no host, wallet or network dependencies. Historical simulation remains separate from live observations and account state.
-
-[Input and accounting contract](skills/galleon-defi-strategy-backtest/references/model.md) documents contributions, price semantics and timing. [Research workflow](skills/galleon-defi-strategy-backtest/references/research.md) covers data provenance, unseen periods and cost sensitivity.
-
-Daily aggregate prices do not support intraday stops, venue liquidity, derivatives funding, leverage or realistic execution claims. A positive backtest is historical behavior under stated assumptions. The pack does not deploy strategies or trade.
-
-## External services
-
-Fresh price history comes from the CoinGecko API (`api.coingecko.com`); backtests otherwise run locally on the data you supply. Nothing is sent to Galleon Labs; see the [privacy policy](https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md).
-
-## Development and provenance
-
-Run `bun run check` in this directory, then the repository's check, pack and consumer smoke. Math fixtures test next-bar timing, leakage, costs, budget exhaustion, cash flows, drawdown, split accounting, independent warmup, sensitivity and malformed evidence. Routing/behavior datasets are review cases, not measured model scores. See [SOURCES.md](SOURCES.md) and [CHANGELOG.md](CHANGELOG.md).
-
-[MIT licensed](LICENSE). Preserve the copyright and permission notice when reusing this engine or skill; see [ATTRIBUTION.md](ATTRIBUTION.md).
+Made by Andrew Wilkinson and Galleon Labs. [MIT licensed](LICENSE): keep the licence notice when you reuse the text. The [full collection is on GitHub](https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/strategy), including the calculation engine behind the known answers. Report a mistake in [GitHub issues](https://github.com/galleonlabs/crypto-defi-skills/issues) or email gm@galleonlabs.io.

@@ -1,61 +1,60 @@
 ---
 name: galleon-defi-strategy-backtest
-description: Test daily long-only buy-and-hold, funded DCA or moving-average rules with costs, cash flows, drawdown and a benchmark. Use when validating a frozen crypto strategy on a held-out period, comparing cost sensitivity or checking a backtest for timing and accounting errors.
+description: Test a daily buy-and-hold, regular-purchase or moving-average rule on past crypto prices, with fees, deposits, drawdown and a buy-and-hold comparison. Use when checking whether a trading rule held up on a later period, how much costs change the result, or whether an existing backtest has timing or accounting mistakes. Never trades.
 license: MIT
-compatibility: Portable agent instructions. Bundled offline backtest requires Node.js 20+ and local JSON files. The pure ESM engine also runs in browsers. No provider account, wallet, signer, trading engine or scheduler is bundled.
+compatibility: Needs a session that can do calculations. No account, key or wallet.
 metadata:
   author: Galleon Labs
-  version: "0.2.5"
+  version: "0.3.0"
 ---
 
 # Daily strategy research
 
-Turn a supported rule into a reproducible experiment whose result can be checked. Keep historical fit, unseen-period behavior, paper observation and live trading as separate evidence.
+Turn a trading rule into an experiment whose result can be checked. This skill works on past prices only. It never places, prepares or schedules a trade. How a rule fitted the past, how it did on a later period and how it would do with real money are three separate questions.
 
-## Define the experiment
+## Pin down the rule
 
-Resolve the requested asset to its provider identity, data period and price type. Write entry/exit logic, cash budget, any positive contributions, fees and adverse slippage before evaluating performance. Reuse the user's terms and tools. State assumptions for missing research parameters; do not silently translate unsupported leverage, funding, intraday stops or portfolio rotation into this daily spot model.
+Settle these before looking at any result, in the user's own terms: the exact asset, first and last date, starting cash, any dated deposits, fee, slippage, and the condition for buying and for selling. State an assumption for anything missing.
 
-The bundled engine supports:
+Three rules have [known answers](references/known-answers.md):
 
-- **Buy-and-hold:** invest available cash at the next observation, including subsequent contributions.
-- **DCA:** decide a fixed USD purchase every N observations, fill at the following observation, and stop spending when funded cash runs out. Contributions must be explicitly supplied.
-- **SMA:** after N observations of warmup, target the asset when the current observation exceeds its trailing N-observation average, otherwise target cash. Change exposure at the next observation.
+- **Buy and hold.** Invest all the cash as early as possible, and each later deposit on the day it arrives.
+- **Regular purchases.** Spend a fixed amount every so many days until the cash runs out.
+- **Moving average.** Hold the asset while its price is above its recent average, and hold cash otherwise.
 
-Use [the model contract](references/model.md) to prepare JSON. Unknown strategy fields fail validation; a prose thesis is not executable code. If a rule is unsupported, return its precise specification and the required data/engine capabilities instead of claiming it ran.
+Another rule that holds one asset or cash, decided once a day, can be tested with the same accounting. Say plainly that it has no known answer of its own.
 
-## Establish the data
+Borrowing, short selling, funding payments, stop orders within the day and switching between several assets don't fit daily prices of one asset. Say what data and method they would need instead of bending them into this one.
 
-Accept a local dataset with exact identity, USD units, daily timestamps, provider/source, retrieval time and aggregate-snapshot versus venue-close semantics. Reject nonpositive prices, duplicate/reversed dates, daily gaps or observations after retrieval. Do not fill gaps, reuse a stale cached value as a new candle or assume an aggregate price was tradeable.
+## Check the prices
 
-For public historical data, use the user's existing official source or the CoinGecko daily market-chart procedure in [research and source selection](references/research.md). The separately installable `galleon-defi-market-snapshot` can collect compatible history, but this skill also works alone with the documented JSON format. No API key is required by the backtest; provider access is a separate read.
+Use the prices the user supplies, or public daily history from a source the session can already read. The [price rules](references/accounting-rules.md#prices) need one dollar price a day, in date order, with no gaps or repeats. Record the source, the exact asset, when the prices were fetched, and whether they are one exchange's closing prices or an average across exchanges.
 
-## Run and inspect
+Never fill in a missing day, carry a stale price forward or treat an unfinished day as closed. If days are missing, say which, and either ask for better data or test the longest unbroken stretch and say so.
 
-From this skill directory:
+## Prove the calculation first
 
-```bash
-node scripts/backtest.mjs --data examples/synthetic-daily.json --spec examples/sma.json
-node scripts/backtest.mjs --data <daily-data.json> --spec <strategy.json>
-node scripts/validate-strategy.mjs --data examples/synthetic-daily.json --spec examples/sma.json --split 30
-```
+Work the figures out with a calculation tool, following the [accounting rules](references/accounting-rules.md). Before touching the user's prices, do the [sample prices](examples/sample-prices.json) and compare with the [known answers](references/known-answers.md). Every figure should agree to two decimal places. If one doesn't, find the mistake first. If the figures can't be made to agree, say so and give no result.
 
-The shipped example is synthetic. Use it to verify the installation and accounting, never as evidence about an actual token. Both scripts read only the two local files and print JSON; they do not download data, sign, submit, store account state or create jobs. Preserve the input hashes with the report. The npm CLI exposes `backtest` and `validate-strategy` with the same arguments.
+Most mistakes are one of these: buying at the price that prompted the decision, counting a deposit as profit, or giving buy and hold different costs from the rule.
 
-Inspect the first trade: `decisionAt` must precede `executedAt` by one day. Check modeled buy/sell price direction, fees, cash and contribution totals, retained uninvested cash and final open exposure. Compare the identical-flow, identical-cost benchmark. Use return index and drawdown to avoid counting a deposit as profit. Total contributed capital and net profit should reconcile to ending marked equity.
+If the session has no way to calculate, say that. Work through a few days by hand to show how the rule behaves, and don't estimate a long test.
 
-## Test the thesis honestly
+## Test it fairly
 
-Apply [the research workflow](references/research.md). Freeze the rule and assumptions before testing an unseen period; report its dates and sample size separately. `validate-strategy` partitions at the zero-based `--split` index (default half, rounded down), then runs the same rule and its benchmark with baseline and higher costs in both periods. Higher fees/slippage default to `max(2 × baseline, baseline + 10 bps)`, capped at 1000 each; optional `--stress-fee-bps` and `--stress-slippage-bps` set the declared stress assumptions. Neither cost may decrease, and at least one must increase.
+Always run buy and hold beside the rule, with the same cash, deposits, dates and costs. Then follow the [testing steps](references/testing-steps.md): fix the rule, split the dates into an earlier and a later period, start each one afresh, and repeat both with higher costs.
 
-Each period independently restarts with declared initial cash, zero asset units, fresh indicator warmup and only its own contributions. Inspect `periods.reference` and `periods.heldOut` separately; retain their `baseline`, `higherCosts` and `costSensitivity` reports. Do not add balances or geometrically link these independent restarts as a continuous account. A chronological split cannot prove the later observations were unseen before the user supplied the rule. The runner performs no parameter search. Report additional manually attempted variants, including losses; do not optimize across the full dataset and call the same history out of sample.
+Report every variation that was tried, including the ones that lost. Don't tune a rule on the whole history and then call the same history a test.
 
-Use fixed `buy-and-hold`, `weekly-dca`, `sma-10` or `sma-30` templates from `STRATEGY_TEMPLATES` in `scripts/engine.mjs` when a starting specification is useful. `createStrategySpec` requires explicit initial cash, fees and slippage; weekly DCA also requires `amountUsd`. Templates declare daily data requirements, minimum per-period samples and a requested 180-observation research horizon. The same exports are available at `galleon-defi-strategy-skills/engine`. Their parameters are fixed starting points, not optimized choices or profitability recommendations.
+When the user brings a finished backtest instead, check it against the same rules. Look at the first few trades for a decision and a trade on the same day, and rebuild the final value from its trades.
 
-A stop loss needs intraday price paths and a specified fill convention; this engine cannot model one from daily aggregate samples. Small samples, a single surviving asset and limited provider history constrain conclusions. Do not add a Sharpe, win rate or annualized figure whose definition/data have not been established.
+## Answer
 
-## Deliver
+Lead with whether the rule beat buy and hold after costs in the later period, and by how much. Then give:
 
-Return the written rule, asset/data identity, dates, input hashes, starting/contributed capital, ending marked equity, net profit, time-weighted return, maximum drawdown, modeled fees/slippage and benchmark differences. Include the equity curve and trades when useful, plus the material assumptions and limitations from the report. State whether evidence was synthetic, aggregate market data or venue history.
+- the rule in one sentence, the asset, the dates and the price source;
+- final value, profit, time-weighted return, largest fall, costs and number of trades, for the rule and for buy and hold;
+- both periods and both cost levels, kept apart;
+- that the sample check matched, and what the test can't show.
 
-Completion means the supported specification ran on validated dated inputs, accounting reconciled and the report includes a benchmark and limits. For validation, include both independent periods and both cost scenarios, the frozen rule and split convention. `ok: true` means the run completed, not a trading suitability pass. A historical result does not establish future performance, paper deployment, venue fill realism or permission to trade. For a requested next step, prepare the concrete terms and hand off to the user's existing venue/scheduler workflow within their authority.
+Offer the full list of trades rather than printing it. Say when prices were invented, an average or an exchange's own. A past result doesn't show what a rule will earn, and it isn't permission to trade.

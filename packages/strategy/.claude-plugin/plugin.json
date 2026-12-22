@@ -1,12 +1,13 @@
 {
   "name": "galleon-defi-strategy-skills",
-  "version": "0.2.5",
-  "description": "Frozen daily strategy validation with cost sensitivity, held-out periods and a reproducible benchmark.",
+  "version": "0.3.0",
+  "description": "Test a daily crypto trading rule on past prices, with costs, a later period and buy and hold alongside.",
   "homepage": "https://github.com/galleonlabs/crypto-defi-skills/tree/main/packages/strategy#readme",
   "license": "MIT",
   "keywords": [
     "agent-skills",
     "defi",
+    "backtesting",
     "trading",
     "coingecko"
   ],
@@ -14,9 +15,5 @@
     "name": "Galleon Labs"
   },
   "repository": "https://github.com/galleonlabs/crypto-defi-skills",
-  "displayName": "Galleon DeFi Strategy",
-  "documentationUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/packages/strategy/README.md",
-  "supportUrl": "https://github.com/galleonlabs/crypto-defi-skills/issues",
-  "privacyPolicyUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/galleonlabs/crypto-defi-skills/blob/main/LICENSE"
+  "displayName": "Galleon DeFi Strategy"
 }
