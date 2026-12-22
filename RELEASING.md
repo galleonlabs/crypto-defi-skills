@@ -34,6 +34,28 @@ A successful build or verified ZIP does not prove host installation acceptance o
 
 ## Claude plugin directory listings
 
-The Claude plugin directory reads each listed pack from its folder (`packages/<pack>`). It takes the listing icon from `.claude-plugin/icon.png` (512–2048 px PNG) only at the first portal save, and the icon cannot change afterwards. The `claude-directory` branch is `main` plus that icon in every pack, `displayName` and listing links in the submitted packs' `plugin.json`, and an External services section in the portfolio, security, strategy and yield READMEs; the directory submissions track it. Its CI reports `release-drift` because the icons are unreleased published files; that is expected on this branch only.
+The Claude plugin directory reads each listed pack from its folder (`packages/<pack>`) on the `claude-directory` branch. It takes the listing icon from `.claude-plugin/icon.png` (512–2048 px PNG) only at the first portal save, and the icon cannot change afterwards.
 
-When a normal pack release first ships these files (cherry-pick the branch-only commits from `claude-directory` into the release; release-drift treats pack READMEs and manifests as published), switch each submission's tracked branch to `main` under the plugin's Settings → Tracked branch or tag in the developer portal, then delete `claude-directory`. Until then, merge `main` into `claude-directory` after each release so listings pick up new versions.
+`claude-directory` is a separate read-only edition, not a copy of `main`. The directory refuses scripts, agent files and anything that looks like an install step, and it does not allow cryptocurrency transactions, whoever signs them. So for every listed pack (data, security, prediction, yield, portfolio and strategy) the branch:
+
+- keeps only `.claude-plugin`, the README, the licences and the skills' Markdown and JSON, without the CLI, evals, `AGENTS.md`, `ATTRIBUTION.md`, `agents/openai.yaml` or provider setup;
+- uses public sources that answer without an account, or a connection the user already has;
+- explains positions, limits and approvals, and never prepares, signs or sends a transaction, or writes transaction data;
+- keeps authorship and licence credit in the README and `LICENSE` files;
+- has its own version numbers, which do not match npm's.
+
+Strategy leaves out its engine there. Claude does the calculation itself and must first reproduce `references/known-answers.md` on the sample prices. When the engine's accounting changes on `main`, work those answers out again with it.
+
+Do not switch a submission to `main`, and do not delete the branch. After a pack release, merge `main` into it, keep its deletions and its own skill text where they conflict, then carry over by hand only the corrected facts.
+
+### Before pushing to `claude-directory`
+
+One push rescans every listed pack, and a pack refused for its own content holds back the rest. The others, and any new connector from the same organization, are refused with "another plugin was refused" even after the first pack is fixed and approved. The directory does not say how long that lasts. On 22 December 2026 a refusal from that afternoon still counted after the fix, and one from two days earlier did not. Packs refused only for that reason do not extend it; check them again later. So get every pack right before pushing. A pack that is already live and has **Publish new versions automatically** on goes out to its users as soon as it passes.
+
+1. Raise `version` in the pack's `.claude-plugin/plugin.json` and in each skill's metadata.
+2. Read every text file, including the README and `plugin.json`, for install or download steps, shell commands, package manager names, variables such as `$TOKEN`, and names of settings or credential files. The directory refuses all of them from an unverified publisher. Remove the behaviour itself; do not reword it to pass. Plain phrases that spell a command are different: "vault read" is taken for the HashiCorp Vault command, so write "contract reads".
+3. In a pack that is already live, keep code formatting and web addresses out of the skill text. Put addresses in the README or the link fields of `plugin.json`. Otherwise the directory does not accept a text change automatically. Data, security, prediction and yield need their public addresses, so get their text right before the first publish and expect later text changes to be refused until the publisher is Verified.
+4. Run `validate-agent-skills packages/<pack>/skills` and `claude plugin validate packages/<pack>`, and check that relative links resolve. CI does not run on this branch.
+5. Push to a side branch and check each changed pack in the portal: **Submit new**, choose a plugin, paste the folder's link on that branch, then **Validate**. Stop there, without submitting. This catches scripts, configuration fields and credential warnings. The full text check only runs after the real push.
+
+Results appear in the developer portal about five minutes after a push. If a check has not started, use **Submit latest version** on the plugin's Versions tab. It also checks a refused version again without a new commit. Publish only the newest approved version. A reviewer's rejection needs **Resubmit for review**. Decide on an appeal first, because editing or resubmitting gives it up.
