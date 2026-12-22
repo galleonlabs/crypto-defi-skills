@@ -7,7 +7,9 @@ Checked 2026-12-22. Two public DefiLlama addresses cover this screen without an 
 | Every pool, one snapshot | `https://yields.llama.fi/pools` | About 12 MB; allow 20 seconds and up to 25 MB |
 | One pool's history | `https://yields.llama.fi/chart/{pool}` | At most three histories |
 
-[DefiLlama marks both as deprecated](https://api-docs.defillama.com/) and says they will close. If either stops answering, report the gap and return what is already known. Send no credentials, follow no redirects and don't retry automatically.
+[DefiLlama marks both as deprecated](https://api-docs.defillama.com/) and says they will close. Send no credentials, follow no redirects and don't retry automatically.
+
+If the snapshot stops answering, say that a screen of every protocol isn't possible, so nothing you return is "the best". Offer up to three venues instead: ones the user names, or large ones for that asset and chain, described as examples. Read each one's current rate from the protocol's own public data or contract, and give the source, the time and how the rate is calculated. Never fill the gap with a remembered yield or a headline rate from a search result.
 
 ## Filter the snapshot
 

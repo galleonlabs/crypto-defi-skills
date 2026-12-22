@@ -14,7 +14,7 @@ Checked 2026-12-22. Every address below answered a plain HTTPS GET without an ac
 | Yield pools | `https://yields.llama.fi/pools` | A large file covering every pool; filter before quoting |
 | Last trade on a venue | `https://api.exchange.coinbase.com/products/BTC-USD/ticker` | `price`, `time`, `trade_id` |
 
-DefiLlama marks its free yield address as deprecated and says it will close. If it stops answering, report the gap.
+DefiLlama marks its free yield address as deprecated and says it will close. If it stops answering, say so, and read the rate for a named venue from that protocol's own data instead.
 
 Platform names differ between providers. CoinGecko uses `ethereum`, `base` and `arbitrum-one` for contract lookups; DefiLlama uses `ethereum`, `base` and `arbitrum`. Take the name from the provider's own reply instead of guessing.
 
