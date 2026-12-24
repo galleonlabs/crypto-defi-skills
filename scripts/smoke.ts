@@ -7,16 +7,16 @@ import { packages, root } from "./workspaces.ts";
 const temporary = await mkdtemp(resolve(tmpdir(), "crypto-defi-pack-smoke-"));
 try {
   const all = await packages();
+  const result = JSON.parse((await capture("npm", ["pack", "--workspaces", "--json", "--ignore-scripts", "--pack-destination", temporary], root)).stdout);
+  // npm 12 returns workspace results keyed by package name; earlier npm returns an array.
+  const archives: { name: string; version: string; filename: string; files: { path: string }[] }[] = Array.isArray(result) ? result : Object.values(result);
   await inParallel(all.map((pack) => ({
     name: pack.manifest.name,
     run: async () => {
-      const cwd = resolve(root, pack.directory);
-      const result = JSON.parse((await capture("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", temporary], cwd)).stdout);
-      // npm 12 returns workspace results keyed by package name; earlier npm returns an array.
-      const packed = Array.isArray(result) ? result.find((item) => item.name === pack.manifest.name) : result[pack.manifest.name];
-      if (!packed || packed.name !== pack.manifest.name || packed.version !== pack.manifest.version) throw new Error("Packed identity mismatch");
+      const packed = archives.find((item) => item.name === pack.manifest.name);
+      if (!packed || packed.version !== pack.manifest.version) throw new Error("Packed identity mismatch");
       for (const other of all.filter((item) => item.id !== pack.id)) {
-        if (packed.files.some((file: { path: string }) => file.path.startsWith(`packages/${other.id}/`) || file.path.startsWith(`skills/${other.id}-`))) throw new Error("Tarball contains another pack");
+        if (packed.files.some((file) => file.path.startsWith(`packages/${other.id}/`) || file.path.startsWith(`skills/${other.id}-`))) throw new Error("Tarball contains another pack");
       }
       const consumer = await mkdtemp(resolve(temporary, `${pack.id}-`));
       await writeFile(resolve(consumer, "package.json"), JSON.stringify({ name: `smoke-${pack.id}`, private: true }));
@@ -25,7 +25,7 @@ try {
       const node = async (...args: string[]) => (await capture("node", args, consumer)).stdout;
       if ((await node(cli, "--version")).trim() !== pack.manifest.version) throw new Error("Installed CLI version mismatch");
       const validated = JSON.parse(await node(cli, "validate", "--json"));
-      const expected = await readdir(resolve(cwd, "skills"));
+      const expected = await readdir(resolve(root, pack.directory, "skills"));
       if (!validated.ok || validated.skillCount !== expected.length) throw new Error("Installed skill validation failed");
       const catalog = JSON.parse(await node(cli, "catalog", "--json"));
       if (!catalog.ok || catalog.skills.length === 0) throw new Error("Empty installed catalog");

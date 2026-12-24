@@ -66,6 +66,7 @@ if (import.meta.main) {
     }
     process.exit(0);
   }
+  const all = await packages();
   // Each step only reads the checkout or writes its own pack's dist, so they run side by side.
   const step = async (cwd: string, name: string, ...args: string[]) => {
     const { stdout, stderr } = await capture(name, args, cwd);
@@ -76,13 +77,13 @@ if (import.meta.main) {
     { name: "README releases", run: () => step(root, "bun", "scripts/check-readme-releases.ts") },
     // Covers every pack: the same checker walks the whole repository from here.
     { name: "style", run: () => step(root, "bun", "scripts/check-style.ts") },
-    { name: "root types", run: () => step(root, "bunx", "tsc", "--noEmit") },
+    // One compiler run checks the root and every pack, each under its own tsconfig.
+    { name: "types", run: () => step(root, "bunx", "tsc", "-b", "--noEmit", "--force", "tsconfig.json", ...all.map((pack) => `${pack.directory}/tsconfig.json`)) },
     // Each pack's own `check` (its prepack release gate) still runs its full tests.
-    ...(await packages()).map((pack) => ({
+    ...all.map((pack) => ({
       name: pack.manifest.name,
       run: async () => {
         const cwd = resolve(root, pack.directory);
-        await step(cwd, "bunx", "tsc", "--noEmit");
         await step(cwd, "bun", "run", "validate");
         // Packs with their own CLI validate without this rule, so apply it to every pack here.
         const issues = await checkDiscoveryKeywords(cwd);
