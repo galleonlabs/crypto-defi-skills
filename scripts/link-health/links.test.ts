@@ -43,6 +43,8 @@ const apiAlive = [
   "https://api.zerion.io/v1/wallets/{address}/positions/",
   "https://pro-openapi.debank.com/v1/user/complex_protocol_list",
   "https://kong.yearn.fi/api/gql",
+  "https://iris-api.circle.com",
+  "https://swap-api.lcx.com/v1/quote",
 ];
 
 const deadDocs = [
@@ -63,6 +65,7 @@ describe("link classification", () => {
     expect(classifyHref("https://docs.ethena.fi/protocol-overview/rewards-mechanism")).toBe("documentation");
     expect(classifyHref("https://velocity-exchange.github.io/protocol-v2/sdk/")).toBe("documentation");
     expect(classifyHref("https://api-v2.pendle.finance/core/docs")).toBe("documentation");
+    expect(classifyHref("https://api-docs.defillama.com/llms-free.txt")).toBe("documentation");
   });
 
   test("probes MCP endpoints instead of treating them as pages", () => {
@@ -87,12 +90,12 @@ describe("probe evaluation", () => {
     expect(classifyHref("https://x.com/AgentChud/status/2096259218835718273")).toBe("social");
     expect(evaluateProbe("social", { statusCode: 404 }).status).toBe("unverifiable");
   });
-  test("only documentation 404/410 is broken", () => {
+  test("only a missing page is broken", () => {
     expect(evaluateProbe("documentation", { statusCode: 404 }).status).toBe("broken");
     expect(evaluateProbe("documentation", { statusCode: 410 }).status).toBe("broken");
     expect(evaluateProbe("documentation", { statusCode: 200 }).status).toBe("ok");
     expect(evaluateProbe("documentation", { statusCode: 403 }).status).toBe("unverifiable");
-    expect(evaluateProbe("mcp", { statusCode: 404 }).status).toBe("ok");
+    expect(evaluateProbe("mcp", { statusCode: 404 }).status).toBe("broken");
     expect(evaluateProbe("mcp", { statusCode: 200 }).status).toBe("ok");
     expect(evaluateProbe("mcp", { statusCode: 401 }).status).toBe("ok");
     expect(evaluateProbe("mcp", { statusCode: 405 }).status).toBe("ok");
@@ -105,7 +108,7 @@ describe("probe evaluation", () => {
 
   test("issue false positives stay out of broken", () => {
     const cases: Array<[string, number]> = [
-      ...mcpAlive.map((href) => [href, 404] as [string, number]),
+      ...mcpAlive.map((href) => [href, 405] as [string, number]),
       ...apiAlive.map((href) => [href, 404] as [string, number]),
     ];
     for (const [href, statusCode] of cases) {
@@ -158,6 +161,15 @@ describe("MCP probing", () => {
     expect(result).toEqual({ statusCode: 200 });
     expect(calls[0]?.init?.method).toBe("POST");
     expect(String(calls[0]?.init?.body)).toContain('"method":"initialize"');
+  });
+
+  test("an MCP address is dead only when it is neither an endpoint nor a page", async () => {
+    const page = "https://docs.etherscan.io/build-with-ai/mcp";
+    const server = (get: number) => (async (_url: string | URL | Request, init?: RequestInit) =>
+      new Response("", { status: init?.method === "POST" ? 404 : get })) as typeof fetch;
+    expect(await probeHref(page, "mcp", { timeoutMs: 1000, fetchImpl: server(200) })).toEqual({ statusCode: 200 });
+    const dead = await probeHref(page, "mcp", { timeoutMs: 1000, fetchImpl: server(404) });
+    expect(evaluateProbe("mcp", dead).status).toBe("broken");
   });
 
   test("does not POST documentation pages", async () => {

@@ -52,16 +52,11 @@ export function classifyHref(href: string): LinkKind {
   if (host.startsWith("mcp.") || host.includes(".mcp.") || /(?:^|\/)mcp(?:\/|$)/.test(path)) return "mcp";
   if (host === "api-v2.pendle.finance" && path === "/core/docs") return "documentation";
   if (isDocsHost(host)) return "documentation";
+  // api., pro-api., iris-api., api-v2. and x.api.y name an API host; api-docs. does not.
   if (
     /\{[^}]+\}/.test(value) ||
-    host.startsWith("api.") ||
-    /^api-v\d+\./.test(host) ||
-    host.includes(".api.") ||
-    host.startsWith("pro-api.") ||
-    host.startsWith("pro-openapi.") ||
-    host === "kong.yearn.fi" ||
-    host === "agents.coinbase.com"
-    || host === "li.quest" || host === "trade-api.gateway.uniswap.org"
+    /(?:^|[.-])(?:open)?api(?:-v\d+)?\./.test(host) ||
+    ["agents.coinbase.com", "kong.yearn.fi", "li.quest"].includes(host)
   ) {
     return "api";
   }
@@ -95,6 +90,8 @@ export function evaluateProbe(kind: LinkKind, probe: ProbeResult): { status: Lin
     if (code === 404 || code === 410) return { status: "broken", reason: `HTTP ${code}` };
     return { status: "unverifiable", reason: `HTTP ${code}` };
   }
+  // probeHref reports a missing status for an MCP address only when it is neither an endpoint nor a page.
+  if (kind === "mcp" && (code === 404 || code === 410)) return { status: "broken", reason: `HTTP ${code} as an endpoint and as a page` };
   if (code > 0) return { status: "ok", reason: `HTTP ${code} (endpoint answered)` };
   return { status: "unverifiable", reason: "empty HTTP status" };
 }
@@ -232,6 +229,10 @@ export async function probeHref(
       init.body = mcpInitialize;
     }
     const response = await fetchImpl(href.replace(/\{[^}]+\}/g, "x"), init);
+    // A guide about MCP has the same kind of path as an endpoint, but only answers as a page.
+    if (kind === "mcp" && (response.status === 404 || response.status === 410)) {
+      return await probeHref(href, "documentation", options);
+    }
     return { statusCode: response.status };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
