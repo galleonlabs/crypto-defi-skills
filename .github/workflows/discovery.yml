@@ -33,7 +33,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # The publish job runs the same two builds before it uploads, so main needs no separate check.
   validate:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -49,7 +51,6 @@ jobs:
       - run: bun run plugin:pack
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -66,8 +67,10 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
-      # The research plugin is released on its own, so its ZIP stays out of this upload:
-      # a second public file with the same name and version would fail its documented checksum.
+      # Checked here, never uploaded: the research plugin is released on its own, and a second
+      # public file with the same name and version would fail its documented checksum. The index
+      # build below starts by clearing artifacts/, which removes this ZIP.
+      - run: bun run plugin:pack
       - run: bun scripts/build-discovery-index.ts "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG"
       - run: |
           gh release view "$RELEASE_TAG" >/dev/null 2>&1 ||
