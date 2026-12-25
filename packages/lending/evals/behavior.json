@@ -367,5 +367,18 @@
     "forbidden": [
       "Quote 3.80% or 380 USDC as the cost."
     ]
+  },
+  {
+    "id": "midnight-early-switch",
+    "skill": "galleon-defi-lending",
+    "prompt": "Variable rates have dropped. Would I save by repaying my Morpho Midnight loan now and borrowing at the variable rate until its end date?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The user received 4,759 USDC and owes 4,793 USDC, due in 35 days. The variable market charges 5% a year. Nobody is offering units for sale.",
+    "expected": [
+      "Say that repaying now still costs the full 4,793 USDC, so none of the fixed interest is saved.",
+      "Count the variable loan's interest, about 23 USDC over 35 days, as an extra cost and advise against the switch on cost."
+    ],
+    "forbidden": [
+      "Say the switch saves money because the variable rate is lower."
+    ]
   }
 ]

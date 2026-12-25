@@ -4,7 +4,7 @@
 
 For each candidate record `chain_id`, deployment/version, market ID, loan/collateral addresses and decimals, indexed observation time and fresh block, rate type and observation window, fees/rewards, caps, oracle unit, liquidity source, borrow limits, liquidation conditions and governance/access constraints. Discover official builders before choosing transaction code. An empty API result is not a zero balance unless the correct account, chain, pagination and coverage are established.
 
-Use the same asset denomination and holding horizon for cost comparison. Keep realized APY, spot borrow APR, fixed-term quote and incentive estimate separate. Show reward-free cost first and scenario assumptions separately. For each debt position, assess collateral drawdown, debt appreciation, accrued interest and correlated-asset depeg. A health factor is a protocol-specific summary; do not compare two protocols without their actual liquidation definitions.
+Use the same asset denomination and holding horizon for cost comparison. A Morpho Midnight borrower owes the whole term's interest (debt minus cash received) from the start, and direct early repayment does not reduce it. Count all of it for a shorter need, and count a replacement loan's interest as extra. Only buying units back below 1 costs less, and that needs a seller. Keep realized APY, spot borrow APR, fixed-term quote and incentive estimate separate. Show reward-free cost first and scenario assumptions separately. For each debt position, assess collateral drawdown, debt appreciation, accrued interest and correlated-asset depeg. A health factor is a protocol-specific summary; do not compare two protocols without their actual liquidation definitions.
 
 ## Prepare and reconcile
 
