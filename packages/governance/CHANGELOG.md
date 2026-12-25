@@ -3,6 +3,7 @@
 ## 0.2.5 - 2026-12-25
 
 - Safe API Kit 6 moved every read. Give the new calls beside the ones for v4 and v5.
+- Safe: deleting a proposal does not cancel it, and pending transactions belong to the Queue Service before the old endpoints go on 19 January 2027.
 
 ## 0.2.4 - 2026-12-20
 

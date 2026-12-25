@@ -18,6 +18,10 @@ Each protocol procedure bundles its exact read recipes and dated primary source 
 - [Pendle Boros](skills/pendle-boros/references/reads.md)
 - [Jupiter perps](skills/jupiter-perps/references/reads.md)
 
+## Velocity closure and Drift claims, 2026-12-25
+
+Velocity's [closure notice](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down) and [FAQ](https://velocity.exchange/blog/velocity-wind-down-faq) give the dates and what happens to remaining balances. Its data API lists every market as reduce-only. The developer docs do not mention the closure. Drift claim deadlines come from the [claim site](https://dfx.drift.trade) and its list of distributors: 1 July 2027 for insurance fund deposits and 1 January 2028 for DFX. No claim was made.
+
 ## GMX order status, 2026-12-20
 
 [GMX API troubleshooting](https://docs.gmx.io/docs/api/troubleshooting/) explains why order status depends on the host that prepared the order. Its guidance on resending a signed withdrawal after a `503` applies to cross-chain withdrawals. The [SDK v2 examples](https://docs.gmx.io/docs/sdk/v2/examples/) no longer show `idempotencyKey` (rechecked 2026-12-25). SDK 2.7.0 removed it; `requestId` identifies the request and `orderKeys` the on-chain orders. Check the installed SDK and current API schema before using optional fields. This was a documentation check only.

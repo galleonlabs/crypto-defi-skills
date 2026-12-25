@@ -1,6 +1,6 @@
 ---
 name: galleon-defi-derivatives
-description: Assess perpetuals, options and funding-rate derivatives, prepare bounded exposure plans, and reconcile order and margin state. Use when comparing GMX, Velocity (formerly Drift), Derive, Jupiter Perps or Boros, planning hedges, monitoring positions or recovering orders.
+description: Assess perpetuals, options and funding-rate derivatives, prepare bounded exposure plans, and reconcile order and margin state. Use when comparing GMX, Derive, Jupiter Perps or Boros, planning hedges, monitoring positions or recovering orders.
 license: MIT
 compatibility: Portable Agent Skills instructions. Live work needs official venue data and optional user-authorized wallet tooling. No signer, provider or runtime is installed by this skill.
 metadata:
@@ -18,7 +18,7 @@ Use supplied preferences and compatible tools for this request; ask only for mis
 
 ## Select the product and tools
 
-Read [providers](references/providers.md) for GMX, Velocity (formerly Drift), Derive, Jupiter and Boros, their official integration surfaces and version gaps. Read [workflows](references/workflows.md) for risk planning and order reconciliation. [Evaluation cases](references/evaluation.md) provide bounded fixture scenarios.
+Read [providers](references/providers.md) for GMX, Derive, Jupiter and Boros, their official integration surfaces and version gaps. Velocity (formerly Drift) is closing: use it only to help someone exit. Read [workflows](references/workflows.md) for risk planning and order reconciliation. [Evaluation cases](references/evaluation.md) provide bounded fixture scenarios.
 
 For Hyperliquid, use the installed `hyperliquid-analyze`, `hyperliquid-plan`, `hyperliquid-execute` or `hyperliquid-monitor` skill when available. This pack provides the cross-venue comparison and handoff; it does not reproduce Hyperliquid signing or nonce rules. No other pack is required for the general workflow here.
 
@@ -70,6 +70,6 @@ For a named protocol task, load its focused skill when installed. Discover it by
 
 - `gmx-position`: reviewing a GMX perpetual position or order through SDK v2, including market capacity, fees, keeper execution and request-id reconciliation.
 - `derive-options`: reviewing Derive v3 option instruments, premium and margin scenarios, or reconciling subaccount orders, fills and session scope.
-- `velocity-position`: inspecting Velocity Exchange Solana positions and margin or distinguishing paused legacy Drift accounts from the new Velocity deployment.
+- `velocity-position`: closing a position or withdrawing from Velocity Exchange, which shuts on 31 December 2026, checking what it returned afterwards, or finding what an old Drift account can still claim. Also use it to refuse a new position or deposit there.
 - `pendle-boros`: reviewing Boros funding-rate derivatives, implied versus realized rates, margin and delegated-agent scope before any trading action.
 - `jupiter-perps`: inspecting Jupiter Perpetuals position and PositionRequest accounts, borrowing fees, triggers or pending close evidence on Solana.

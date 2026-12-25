@@ -33,7 +33,7 @@ those choices exist.
 | Trailing stop | Side, size, reduce-only, retracement as percent or price distance, optional activation price, remaining protection | A client order ID or limit price, which `trailingStop` does not carry |
 | Scale | Price range, leg count, per-leg size and price, total exposure, per-leg client IDs | One averaged price standing in for the legs |
 | Nonce invalidation (`noop`) | Signer and the exact pending nonce to consume, and the unknown action it ends | A replacement order in the same ticket |
-| Send, transfer or withdrawal | User-supplied amount, token, source and destination balance or DEX, recipient, network, fee, and signer | A trade thesis or risk percentage |
+| Send, transfer or withdrawal | User-supplied amount, token, source and destination balance or DEX, recipient, network, fee, and signer. `usdSend`, `spotSend` and `sendAsset` stay on Hyperliquid; `withdraw3` pays out on Arbitrum | A trade thesis or risk percentage |
 | Vault, staking, backstop or sub-account move | User-supplied vault, validator, DEX or sub-account, amount and unit, lock-up or queue, and signer | Yield forecasts presented as facts |
 | Outcome split, merge or negate | Outcome and question IDs from `outcomeMeta`, amount or approved max, resulting side balances | A price view |
 | API wallet, builder fee, account mode, multi-sig, referrer | Exact address or value supplied by the user, effect on existing agents, approvals, balances and action caps, and the master-wallet signer | Discovered addresses or a default mode |

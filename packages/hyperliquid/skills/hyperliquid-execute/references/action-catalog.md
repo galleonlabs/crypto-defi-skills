@@ -47,6 +47,8 @@ User-signed actions do not accept `expiresAfter`. Use the nonce-window bound in 
 
 ## Fund-moving
 
+`usdSend`, `spotSend` and `sendAsset` stay on Hyperliquid. To pay out on Arbitrum, use `withdraw3`. A recipient that exists can still be an exchange or contract that can't return the funds, so have the user confirm the recipient takes this token on Hyperliquid.
+
 | Action | Identity | Verify | Action-specific preconditions |
 | --- | --- | --- | --- |
 | `usdSend`, `spotSend` | `time` nonce, ledger `hash` | `userNonFundingLedgerUpdates` entry with that nonce, both balances | Recipient exists and is user-supplied; token is `name:tokenId` from `spotMeta`; HyperEVM transfers use the destination named in current docs |
@@ -69,7 +71,7 @@ User-signed actions do not accept `expiresAfter`. Use the nonce-window bound in 
 
 | Action | Identity | Verify | Action-specific preconditions |
 | --- | --- | --- | --- |
-| `approveAgent` | agent address, name, nonce | `userRole` on the agent address returns `agent` for this user | Fresh address never used before; unnamed approval replaces the existing unnamed agent; named limits and expiry (up to 180 days) from docs; the user generates and holds the key |
+| `approveAgent` | agent address, name, nonce | `userRole` on the agent address returns `agent` for this user | Fresh address never used before; an unnamed approval replaces the unnamed agent, and a matching name replaces that named agent; the old key stops working; named limits and expiry (up to 180 days) from docs; the user generates and holds the key |
 | `approveBuilderFee` | builder plus `maxFeeRate` | `maxBuilderFee`, `approvedBuilders` | Main wallet; at most 10 active approvals; percent string, not tenths of a basis point |
 | `userSetAbstraction`, `agentSetAbstraction` | target user plus value | `userAbstraction` | Agent form uses `i`, `u`, `p`; unified and portfolio modes cap daily actions; pending orders, borrow and builder effects reviewed |
 | `userDexAbstraction`, `agentEnableDexAbstraction` | user plus value | `userAbstraction` | Deprecated by docs in favor of the abstraction actions above; use only to reverse an existing legacy state |
@@ -97,4 +99,4 @@ Each variant is its own ticket. Field rules come from the [HIP-1 and HIP-2](http
 - The TWAP trigger price and max or min price are app options with no documented `twapOrder` field. Do not promise them.
 - Scale orders are one `order` action with several legs.
 - Manual borrow, repay and supply have no documented `/exchange` action. Read their state with `borrowLendUserState` and hand the action to the app.
-- Legacy vault creation, closing and leader settings, Arbitrum bridge deposits and HyperEVM transactions are app or chain flows. Hand them to the user's wallet.
+- Legacy vault creation, closing and leader settings, Arbitrum bridge deposits and HyperEVM transactions are app or chain flows. Hand them to the user's wallet. Send USDC deposits through the official app. The deprecated [Arbitrum bridge](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/usdc) credits only native USDC sent on Arbitrum, to the address that sent it. Less than 5 USDC is lost, and a transfer straight from an exchange doesn't reach the user's account.

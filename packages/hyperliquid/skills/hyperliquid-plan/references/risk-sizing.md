@@ -34,6 +34,7 @@ Use `node scripts/risk.mjs` for the arithmetic. The slippage assumption must com
 ## Gates
 
 - Stop is on the loss side of entry.
+- Stop triggers before liquidation, with room to spare; past that price you are liquidated first. Fees and funding can bring the real price nearer entry, so check `liquidationPx` once open. For isolated margin, estimate liquidation as `entry * (1 - s / leverage) / (1 - s * m)`, where `s` is 1 for a long and -1 for a short, and `m` is `1 / (2 * max leverage)` for the margin tier. For cross, the chosen leverage doesn't matter: use the [docs formula](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations) with whole-account equity and maintenance margin.
 - Rounded size is nonzero and meets the exchange minimum without rounding up.
 - Post-trade notional fits the applicable margin tier and user leverage limit.
 - Initial margin plus headroom fits current free margin under the actual account mode.

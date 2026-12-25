@@ -29,6 +29,6 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 | --- | --- |
 | [gmx-position](skills/gmx-position/SKILL.md) | reviewing a GMX perpetual position or order through SDK v2, including market capacity, fees, keeper execution and request-id reconciliation |
 | [derive-options](skills/derive-options/SKILL.md) | reviewing Derive v3 option instruments, premium and margin scenarios, or reconciling subaccount orders, fills and session scope |
-| [velocity-position](skills/velocity-position/SKILL.md) | inspecting Velocity Exchange Solana positions and margin or distinguishing paused legacy Drift accounts from the new Velocity deployment |
+| [velocity-position](skills/velocity-position/SKILL.md) | closing a position or withdrawing from Velocity Exchange, which shuts on 31 December 2026, checking what it returned afterwards, or finding what an old Drift account can still claim. Also use it to refuse a new position or deposit there |
 | [pendle-boros](skills/pendle-boros/SKILL.md) | reviewing Boros funding-rate derivatives, implied versus realized rates, margin and delegated-agent scope before any trading action |
 | [jupiter-perps](skills/jupiter-perps/SKILL.md) | inspecting Jupiter Perpetuals position and PositionRequest accounts, borrowing fees, triggers or pending close evidence on Solana |

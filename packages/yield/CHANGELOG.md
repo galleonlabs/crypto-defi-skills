@@ -4,6 +4,9 @@
 
 - Yearn: correct the worked example. With `max_loss = 100` a redeem worth 1,050 cannot return 990; the vault rejects anything below 1,039.50.
 - Morpho's Actions API needs an API key.
+- Euler Earn keeps a realized loss in the share price. Say how to read what is missing.
+- Pendle: PT redeems for less than one unit while the exchange rate is below the recorded index. Selling YT before a discrete payout can forfeit accrued yield, and waiting after expiry forfeits yield.
+- Yearn V3: plain `redeem` accepts any loss. Use the overload with a loss limit.
 
 ## 0.4.7 - 2026-12-20
 

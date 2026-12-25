@@ -4,6 +4,10 @@
 
 - GMX: `relay_unknown` is a possible order status that the SDK types leave out, and a reverted relay leaves a signature that can still be used until its deadline. Say what to check before replacing an order.
 - GMX: limit, trigger, edit and cancel requests can stay at `created`, so stop polling there and read the open orders.
+- Velocity closes at 00:00 UTC on 31 December 2026. The skill now covers exits only, and what happens to a balance left behind.
+- Drift: old positions were settled on 1 April 2026 and are no longer reported as exposure. Name the two claims and their deadlines.
+- Jupiter: Beta markets are separate from the JLP accounts, so read both before calling a wallet flat. JLP liquidation takes all remaining collateral.
+- Derive: options settle to an average or a future's settlement price, not the last price.
 
 ## 0.2.7 - 2026-12-20
 

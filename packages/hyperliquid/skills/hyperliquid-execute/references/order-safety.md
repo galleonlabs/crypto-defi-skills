@@ -8,7 +8,7 @@ Use a maintained SDK for signing and current official types for payloads. Keep s
 - `Alo`: must rest or reject.
 - `Ioc`: fills inside the approved limit and cancels the remainder.
 - Trigger: mark-price condition plus a separate executable limit.
-- Close, stop, and take-profit: reduce-only. Market-style TP/SL fill with up to 10% slippage per the [TP/SL docs](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl); set a limit to bound it.
+- Close, stop, and take-profit: reduce-only. Market-style TP/SL fill with up to 10% slippage per the [TP/SL docs](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl); a limit bounds it, but if the price jumps past the limit the order rests unfilled and the position stays open.
 - Scale: one `order` action with one leg per price level, each with its own client order ID. Legs can partly succeed; inspect every status.
 - Trailing stop: the separate `trailingStop` action. It is a market order once the mark retraces by `retracement` from its best level after `activationPx`. It carries no client order ID or limit price, so persist the action digest and reconcile by the returned `oid`.
 - TWAP: `twapOrder` slices allow up to 3% slippage each and carry no limit price. Reconcile by `twapId`.

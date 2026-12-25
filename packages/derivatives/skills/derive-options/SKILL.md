@@ -26,7 +26,7 @@ A dry-run `public/order_quote` is an estimate, but it takes a fully signed order
 
 ## Reconcile lifecycle
 
-Retain order ID, nonce and subaccount; read current order, trades, positions and settlement history. Partial fills change Greeks and margin while unfilled quantity can remain live. Cancellation can race a fill. At expiry distinguish stale displayed positions from actual settlement and balance changes.
+Retain order ID, nonce and subaccount; read current order, trades, positions and settlement history. Partial fills change Greeks and margin while unfilled quantity can remain live. Cancellation can race a fill. At expiry distinguish stale displayed positions from actual settlement and balance changes. Options do not settle at the last price. Crypto uses the 30-minute average before expiry, NVDA a 2-minute average, and index and oil options the settlement price of an assigned future. Use that rule for payoffs and for a hedge held into expiry. [Settlement](https://docs.derive.xyz/settlement.md)
 
 On auth, version, instrument or risk-universe mismatch report the exact gap. After ambiguous submit query original order/nonce before another signed action. Do not assume a session metadata edit revoked onchain permission.
 

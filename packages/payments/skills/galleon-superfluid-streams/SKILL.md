@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable instructions for official Superfluid contracts, @sfpro/sdk, metadata and existing read-only EVM tools. No signer or adapter runtime is included.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.3.4"
+  version: "0.3.5"
 ---
 
 # Superfluid flows and distribution
@@ -24,7 +24,7 @@ Read the current exact flow/aggregate net rate, real-time available balance, loc
 
 Resolve user rate, unit/time period, proposed end or monitoring obligation, maximum economic budget, acceptable funding horizon, wrapping amount and current approval limits. Convert human rates using the Super Token's 18 decimals (not the underlying token's) and seconds with explicit rounding. Monthly billing needs a defined calendar/fixed-period interpretation; never assume every month is 30 days.
 
-Calculate projected exhaustion from spendable real-time funding and aggregate outgoing obligations. Do not spend the liquidation/deposit buffer twice or subtract it twice from a balance already reported as available. Use actual contract read semantics, current required buffer and conservative incoming assumptions. Show missing buffer/rate reads rather than inferring a deadline from an ERC20 `balanceOf` snapshot.
+Calculate projected exhaustion from spendable real-time funding and aggregate outgoing obligations. From that point anyone can close the stream and the sender loses the deposit, about four hours of flow on most mainnets, so tell the user to top up or close it earlier. Do not spend the liquidation/deposit buffer twice or subtract it twice from a balance already reported as available. Use actual contract read semantics, current required buffer and conservative incoming assumptions. Show missing buffer/rate reads rather than inferring a deadline from an ERC20 `balanceOf` snapshot.
 
 Inspect old and proposed operator permissions: permitted create/update/delete operations, token/sender scope, rate allowance, caller and expiry if the chosen permission layer supports it. A CFA operator permission is different from ERC20 allowance and smart-wallet session limits. An unlimited flow allowance or automatic replenishment can outlive the user's one-time budget.
 
@@ -32,7 +32,7 @@ Inspect old and proposed operator permissions: permitted create/update/delete op
 
 Use imported official ABI/address metadata for the selected chain and current SDK. Inspect wrapping, finite ERC20 approval, operator/session updates and flow calls as separate rights/effects. Clear-signing macros still need every nested action, EIP-712 domain, spender and economic limit reviewed. Readable text alone cannot establish all batch effects.
 
-Simulate using the actual caller/Host context and prerequisite state. A future scheduler needs its current execution policy and permissions; creating the schedule does not prove a keeper executed its boundary. AutoWrap requires its own underlying funding/allowance and automation terms. Never assume an end timestamp guarantees the flow stops without available execution.
+Simulate using the actual caller/Host context and prerequisite state. A future scheduler needs its current execution policy and permissions; creating the schedule does not prove a keeper executed its boundary. A vesting schedule that misses its start pays the recipient nothing. If `claimValidityDate` is set, the recipient or sender must claim by then; otherwise the start must execute within three days of the cliff, or of the start date if there is no cliff. Show that deadline. AutoWrap requires its own underlying funding/allowance and automation terms. Never assume an end timestamp guarantees the flow stops without available execution.
 
 For an authorized write, preserve exact user terms and existing authority. Verify receipt/events and fresh flow rate, sender/receiver, real-time balance, deposit, operator permissions or pool units. A stopped stream still leaves prior balance movements. On timeout, reconcile hash/nonce/current flow before creating or updating again.
 

@@ -22,7 +22,7 @@ Record quote ID, tool/bridge, included steps, action, `estimate.toAmount`, `toAm
 
 ## Inspect the handoff
 
-Verify `action.fromAddress`, `toAddress`, token/chain identities and returned transaction target/value/data. Check chainId and chain-native gas balance, simulation and quoted allowance. `estimate.approvalAddress` is a spender hint requiring verified protocol/deployment checks, not permission for unlimited approval. `transactionRequest.to` and approval spender need not be the same address.
+Verify `action.fromAddress`, `toAddress`, token/chain identities and returned transaction target/value/data. `toAddress` defaults to `fromAddress`. If that is a contract wallet such as a Safe, read its code and owners on the destination chain: the same address there can be empty or belong to someone else. If the user has no wallet there and cannot create one at that address, ask for another recipient. Check chainId and chain-native gas balance, simulation and quoted allowance. `estimate.approvalAddress` is a spender hint requiring verified protocol/deployment checks, not permission for unlimited approval. `transactionRequest.to` and approval spender need not be the same address.
 
 Use existing official SDK/UI or an authorized wallet tool for requested execution; this skill supplies no signer. Return unsigned terms for research/planning. Exact authority must cover recipient, spend, route, slippage and expiry. If construction or approval changes those terms, re-evaluate before any send. Persist source hash/route ID before waiting for settlement.
 

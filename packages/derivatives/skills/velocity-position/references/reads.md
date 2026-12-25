@@ -2,6 +2,8 @@
 
 ## Identify the deployment and quote unit
 
+Velocity's developer docs do not mention that the exchange is closing. Read the [closure notice](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down) and [FAQ](https://velocity.exchange/blog/velocity-wind-down-faq) first.
+
 The public migration guide covers SDK 0.20.0. The published `@velocity-exchange/sdk@0.27.0` package also contains the following deployment configuration and read methods, checked 2026-12-02. Record the version used for the actual read. [Migration guide](https://docs.velocity.exchange/developers/migrate-from-drift) · [SDK setup](https://docs.velocity.exchange/developers/velocity-sdk/setup)
 
 1. Record the RPC cluster and the owner program of the observed position account. Compare that owner with the Velocity program in the SDK configuration for the cluster. Derive the expected user PDA from the public authority and subaccount on that deployment.

@@ -34,7 +34,7 @@ Use the trusted signer the action requires. Never request, reveal, log, paste, i
 
 Every documented `/exchange` action in [the action catalog](references/action-catalog.md): orders, modifies, cancels, scheduled cancel, TWAP, trailing stops, leverage and isolated margin, nonce invalidation, sends, transfers, withdrawal, vault and staking flows, outcome split, merge and negate, request-weight reservation, rewards, API-wallet and builder-fee approval, account abstraction, sub-accounts, multi-sig, and spot, perp and outcome deployer or validator actions. The catalog states each action's signer, reconciliation identity and verification reads.
 
-An action, variant or field absent from the catalog is denied. So is an action whose required signer is not available, or a testnet-only action on mainnet. App-only flows such as chase orders, bridge deposits and HyperEVM transactions go back to the user's wallet.
+An action, variant or field absent from the catalog is denied. So is an action whose required signer is not available, or a testnet-only action on mainnet. App-only flows such as chase orders, bridge deposits and HyperEVM transactions go back to the user's wallet, with [the deposit rules](references/action-catalog.md#not-exchange-actions).
 
 ## Workflow
 

@@ -16,7 +16,7 @@ Produce a 1inch Classic swap quote or a lifecycle diagnosis. Identify the produc
 
 Collect chain, exact src/dst token addresses, decimals, raw input, calling sender (`from`), initiating EOA (`origin`), receiver and cost/slippage limit. Keep `from` and `origin` distinct for contract wallets. For Classic use the protected v6.1 API in [reads](references/reads.md), retaining private Bearer authentication. Public documentation/MCP search does not establish permission or entitlement for protected quote APIs. A keyless request returns HTTP 402 with an x402 pay-per-call offer; paying it is a separate spending choice, not a way to finish a diagnostic pass.
 
-Request the quote and verify destination amount, token identities, selected liquidity routes and gas. Use `/approve/spender` and `/approve/allowance` to inspect current spending requirements. A quote does not need a new unlimited approval. For unsigned `/swap` construction include exact sender/receiver and slippage in the documented percentage unit; `1` means 1%, not one basis point.
+Request the quote and verify destination amount, token identities, selected liquidity routes and gas. The quote has no price-impact field and slippage is measured from the quote, so compare the price per token with a quote for a small amount or an independent price. Show the loss and stop if it exceeds the user's limit. Use `/approve/spender` and `/approve/allowance` to inspect current spending requirements. A quote does not need a new unlimited approval. For unsigned `/swap` construction include exact sender/receiver and slippage in the documented percentage unit; `1` means 1%, not one basis point.
 
 ## Review calldata and intent scope
 

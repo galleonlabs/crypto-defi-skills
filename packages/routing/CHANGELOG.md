@@ -5,6 +5,10 @@
 - Across: after a failed destination action the token goes to `onFailure.recipient` or the transfer is refunded. Check that the last step delivers every asset, because tokens left in the handler can be taken by anyone.
 - Jupiter: eight MCP tools are marked destructive, and two more that change live orders are not. A read-only setup needs only the tools marked read-only.
 - LCX: `/v1/swap` always pays the taker and never crosses chains.
+- CCTP: a burn accepts a wrong recipient. Say which address to use on Solana and Stellar.
+- LI.FI and Relay fill in the sender as the recipient. Check that a contract wallet such as a Safe exists on the destination chain first.
+- CoW, 0x, 1inch and Uniswap: check the quoted price itself. Slippage limits are measured from the quote, so they do not catch a bad one.
+- Relay: funds returned by an exchange are not refunded automatically. LCX: a refund can wait in a vault until it is claimed.
 
 ## 0.6.3 - 2026-12-20
 

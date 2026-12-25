@@ -16,7 +16,7 @@ Produce a burn-to-mint ledger for one Circle CCTP transfer. This workflow covers
 
 Collect source hash, source/destination chains and domains, USDC contracts, raw amount, depositor and encoded mint recipient. Domain IDs are CCTP identifiers, not EVM chain IDs. Resolve CCTP version, supported domains, contract addresses and finality from current Circle sources. Never combine a V1 burn with a V2 receive path. CCTP V1 (Legacy) `depositForBurn` has been disabled on every chain except Noble since 2026-12-01; plan new transfers on V2 and treat a V1 burn as an existing message to reconcile.
 
-For planning, inspect burn allowance, max fee, requested finality, destination caller restriction and recipient encoding. Fast-transfer fees, forwarding-service fees and destination gas are separate costs. Return unsigned terms; do not burn, sign an authorization or enable forwarding to test readiness.
+For planning, inspect burn allowance, max fee, requested finality, destination caller restriction and recipient encoding. The burn accepts any nonzero recipient, even an address nobody controls, and V2 has no call to replace it, so check it first. On Solana `mintRecipient` is the recipient's USDC token account, not the wallet address. On Stellar `mintRecipient` and `destinationCaller` must both be Circle's `CctpForwarder`, with the real recipient in the hook data; Circle says funds sent any other way are permanently stuck. Fast-transfer fees, forwarding-service fees and destination gas are separate costs. Return unsigned terms; do not burn, sign an authorization or enable forwarding to test readiness.
 
 ## Read burn and attestation
 

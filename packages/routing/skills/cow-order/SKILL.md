@@ -16,7 +16,7 @@ Return a CoW quote or an order-specific execution ledger. Posting an intent retu
 
 Collect chain, owner, receiver, exact tokens/decimals, sell or buy kind, fixed raw amount, validity and partial-fill preference. Use the official SDK quote-only path or Order Book API in [reads](references/reads.md). Resolve supported chain and deployed settlement/relayer identities; do not infer support from a token symbol.
 
-Inspect quote amounts, fee treatment and returned validity. Preserve whether sell amount includes fees. Compare only same-kind quotes with the same fixed amount and recipient. Record appData, hooks and any added fee recipient; a hook may introduce external calls and must be decoded rather than ignored as metadata.
+Inspect quote amounts, fee treatment and returned validity. Preserve whether sell amount includes fees. Compare only same-kind quotes with the same fixed amount and recipient. Then check the price itself: multiply each raw amount by its token's `GET /api/v1/token/{address}/native_price` and compare the two values, or compare the price per token with a quote for a small amount. The quote has no price-impact field, `verified: true` only means it simulated, and slippage is measured from the quote. Show the loss and stop if it exceeds the user's limit. Record appData, hooks and any added fee recipient; a hook may introduce external calls and must be decoded rather than ignored as metadata.
 
 Before an unsigned handoff show allowance spender, order fields, EIP-712 domain, validity, partial-fill flag, receiver and minimum buy or maximum sell. Use a matching maintained SDK wallet adapter only for a separately authorized signing flow. Do not invoke `postSwapOrder` to obtain an indicative quote: higher-level methods may sign and post.
 

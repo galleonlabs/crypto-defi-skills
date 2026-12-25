@@ -28,7 +28,7 @@ A proposed or fully confirmed transaction is not mined. Return exact unsigned re
 
 For an execution hash inspect chain receipt and Safe `ExecutionSuccess` or `ExecutionFailure`. An outer EVM receipt with status success can still contain a failed Safe inner transaction. Reread nonce and the requested token, native balance, owner or protocol state. For a batch verify each intended effect, not only an emitted event.
 
-If submission timed out, query the same Safe hash, nonce and chain transaction before another send. A different queued transaction at the same nonce is a conflict to resolve, not an automatic cancellation. On missing service access fall back to available onchain evidence without inventing signature coverage.
+If submission timed out, query the same Safe hash, nonce and chain transaction before another send. A different queued transaction at the same nonce is a conflict to resolve, not an automatic cancellation. Deleting a proposal from the Safe service does not cancel it: anyone who copied the signed data can still execute it while that nonce is unused. Only another transaction executed at the same nonce cancels it. On missing service access fall back to available onchain evidence without inventing signature coverage.
 
 ## Worked result
 

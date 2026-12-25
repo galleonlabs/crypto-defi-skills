@@ -12,7 +12,7 @@ A plan records operation, account/subaccount, chain, target, input/output tokens
 
 Obtain missing authorization for this concrete plan before signatures or value movement. Preserve standing authorization only within its amounts, assets, protocols and time limits. An approval signature is a financial permission even when no token moves immediately. Inspect the chosen signer configuration without exporting secrets.
 
-After broadcast, track the known transaction hash and nonce. Confirm receipt success, expected events and fresh debt/supply balances. Handle approval-only success, cancelled/replaced transactions, partial multi-transaction completion and indexer lag explicitly. On ambiguous delivery, query rather than blindly resubmitting. If a fixed-term loan expires or a refinance quote lapses, re-evaluate the terms instead of reusing a stale plan.
+After broadcast, track the known transaction hash and nonce. Confirm receipt success, expected events and fresh debt/supply balances. Handle approval-only success, cancelled/replaced transactions, partial multi-transaction completion and indexer lag explicitly. On ambiguous delivery, query rather than blindly resubmitting. If a refinance quote lapses, get a new one. Repay or roll a fixed-term loan before its end date: after that, even a healthy position can have its collateral sold. On Morpho Midnight the penalty reaches its maximum within 60 minutes; Kamino sells over a window set per market.
 
 ## Monitoring
 
