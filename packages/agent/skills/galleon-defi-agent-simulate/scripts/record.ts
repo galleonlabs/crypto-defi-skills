@@ -1,4 +1,6 @@
+import { realpathSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 export interface Transaction {
   from: string;
@@ -102,13 +104,18 @@ export function assessSimulationRecord(value: unknown): Assessment {
     limitation: "Supplied record consistency only; no authenticated provider proof, freshness verification, safety, permission or settlement claim.",
   };
 }
-if (import.meta.main) {
+// import.meta.main does not work on Node 23.6 to 24.2, where the script would exit 0 without a word.
+function isMain(): boolean {
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]!) === realpathSync(fileURLToPath(import.meta.url)); }
+  catch { return false; }
+}
+if (isMain()) {
   const argument = process.argv[2];
   if (argument === "--help" || argument === "-h") {
-    process.stdout.write("Usage: bun record.ts <record.json>\nChecks supplied unsigned simulation evidence offline. Never signs, pays, broadcasts or queries providers.\n");
+    process.stdout.write("Usage: node record.ts <record.json>\nChecks supplied unsigned simulation evidence offline. Never signs, pays, broadcasts or queries providers.\n");
   } else {
     try {
-      if (!argument || process.argv.length !== 3) throw new Error("Usage: bun record.ts <record.json>");
+      if (!argument || process.argv.length !== 3) throw new Error("Usage: node record.ts <record.json>");
       const input = await readFile(argument, "utf8");
       if (input.length > 1_000_000) throw new Error("record exceeds 1 MB limit");
       process.stdout.write(`${JSON.stringify(assessSimulationRecord(JSON.parse(input)), null, 2)}\n`);

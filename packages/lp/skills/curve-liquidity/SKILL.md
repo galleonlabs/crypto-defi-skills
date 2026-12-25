@@ -26,7 +26,7 @@ Normalize each returned amount with its own decimals, then compare inventory val
 
 ## Prepare and reconcile
 
-Return the selected method, ordered inputs, minimum LP or coin output, spender, recipient, gas budget and quote age. Methods named `deposit`, `withdraw`, `stake` or `unstake` may send through a configured signer; research uses expected/balance methods only. If execution is separately authorized, unstaking, removal and claiming each need their own receipt and state reread. Rewards are separate from redeemed principal.
+Return the selected method, ordered inputs, minimum LP or coin output, spender, recipient, gas budget and quote age. Methods named `deposit`, `withdraw`, `stake` or `unstake` may send through a configured signer; research uses expected/balance methods only. If the allowance is short, `deposit` and `stake` first send an unlimited token approval (checked in 2.72.18). To limit it, first approve the planned amount with `curve.ensureAllowance(coins, amounts, spender, false)`, which sends a transaction. For `deposit` the spender is `(await pool.getDepositInfo()).address`, often a zap rather than the pool; for `stake` it is `pool.gauge.address`. With the wrong spender, the unlimited approval still goes out. If execution is separately authorized, unstaking, removal and claiming each need their own receipt and state reread. Rewards are separate from redeemed principal.
 
 Stop construction when the pool family, wrapper ownership or quoted output asset is unresolved. On stale RPC, partial factory discovery, paused pools or changed coin order, report a bounded gap and refresh rather than substituting a different pool. After an ambiguous send, inspect the original hash before considering another action.
 

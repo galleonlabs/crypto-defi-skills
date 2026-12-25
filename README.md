@@ -78,7 +78,7 @@ Install only the packs you need. Each has its own npm version, CLI, plugin manif
 | [Prediction](packages/prediction) | [`galleon-defi-prediction-skills@0.1.6`](https://www.npmjs.com/package/galleon-defi-prediction-skills/v/0.1.6) | Polymarket rules, order-book depth, versioned ledgers and resolution evidence |
 | [Portfolio](packages/portfolio) | [`galleon-defi-portfolio-skills@0.2.5`](https://www.npmjs.com/package/galleon-defi-portfolio-skills/v/0.2.5) | Positions, liabilities, net exposure, cash flows and performance |
 | [Strategy](packages/strategy) | [`galleon-defi-strategy-skills@0.2.5`](https://www.npmjs.com/package/galleon-defi-strategy-skills/v/0.2.5) | Frozen-rule templates, held-out validation, higher-cost tests and reproducible benchmarks |
-| [Agent](packages/agent) | [`galleon-defi-agent-skills@0.1.8`](https://www.npmjs.com/package/galleon-defi-agent-skills/v/0.1.8) | Official unsigned builders, playbooks and stateful simulation evidence |
+| [Agent](packages/agent) | [`galleon-defi-agent-skills@0.1.9`](https://www.npmjs.com/package/galleon-defi-agent-skills/v/0.1.9) | Official unsigned builders, playbooks and stateful simulation evidence |
 | [Infra](packages/infra) | [`galleon-defi-infra-skills@0.4.11`](https://www.npmjs.com/package/galleon-defi-infra-skills/v/0.4.11) | RPC, wallet access, Alchemy, Coinbase and Hermes tool configuration |
 
 ## Install only what you need

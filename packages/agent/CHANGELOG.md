@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9 - 2026-12-25
+
+- Nethermind's builder returns an unlimited token approval whatever amount you ask for. The plan skill now says to replace it with the planned amount; its worked example used to call it exact.
+- The simulation record helper runs on Node.js 22.18 or later as well as Bun.
+
 ## 0.1.8 - 2026-12-20
 
 - Use Foresight's real field name for a tracked balance, `trackedAccount`.

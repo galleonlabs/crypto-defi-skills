@@ -6,7 +6,9 @@ All observations below are synthetic. No network reads, signatures or transactio
 
 Intent: prepare supply from account A, Base 8453, observed native USDC, no borrowing or signature requested. The installed builder discovers `aave_supply` on Base; current deployment and token decimals are independently corroborated. User has 150 USDC and sufficient native gas. Allowance is zero.
 
-Output: approval of 100,000,000 base units to the observed Pool, then an unsigned supply of the same amount on behalf of A. Preserve the complete `to`, `value`, `data`, sender and order from the builder. State that an approved spend plus supply is the proposed effect. Health preview is not token approval proof. No collateral flag is added for an unstated borrowing intent.
+The builder returns an unlimited approval to the Pool, then a supply of 100,000,000 base units on behalf of A.
+
+Output: an approval of exactly 100,000,000 base units to the same Pool, replacing the unlimited one, then the builder's unsigned supply. Preserve the supply's complete `to`, `value` and `data`, and the sender and order. State that an approved spend plus supply is the proposed effect. Health preview is not token approval proof. No collateral flag is added for an unstated borrowing intent.
 
 If approval times out, query its hash and nonce before resubmission. A mined approval changes allowance, not the supplied balance. Rebuild the economic call after the provider's current allowance observation.
 

@@ -4,6 +4,7 @@
 
 - Morpho's Actions API needs an API key.
 - The Aave stress example runs on Node.js 22.18 or later as well as Bun.
+- Euler: the SDK gives Permit2 an unlimited token allowance by default while its plan shows the planned amount. Say how to limit it.
 
 ## 0.4.9 - 2026-12-20
 
