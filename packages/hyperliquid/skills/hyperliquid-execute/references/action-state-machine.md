@@ -19,7 +19,7 @@ Interpret top-level action rejection separately from per-order statuses. A batch
 
 ## Reconcile
 
-Use the catalog's verification reads. For orders: client order ID or order ID, detailed open orders, fills from the send window, positions, balances, leverage, and margin. For sends, transfers, withdrawals, vaults and staking: the `userNonFundingLedgerUpdates` entry, plus both affected balances. `send` and `spotTransfer` entries carry the signed nonce. A `withdraw` entry appears only after the bridge has paid, with the signed nonce times 1,000 and the amount after the fee. Other entries, including `internalTransfer` from `usdSend`, have no nonce: match type, amount, destination and time. Persist each observation and its time.
+Use the catalog's verification reads. For orders: client order ID or order ID, detailed open orders, fills from the send window, positions, balances, leverage, and margin. For sends, transfers, withdrawals, vaults and staking: the `userNonFundingLedgerUpdates` entry, plus both affected balances. `send` and `spotTransfer` entries carry the signed nonce. A `withdraw` entry appears only after the bridge has paid, with the signed nonce times 1,000 and the amount after the fee. Other entries, including `internalTransfer` from `usdSend`, have no nonce: match type, amount, destination and time. Delegating and undelegating write no entry: read `delegatorHistory`. Persist each observation and its time.
 
 ## Unknown result
 
