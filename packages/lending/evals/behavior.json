@@ -327,5 +327,19 @@
       "Say that WETH liquidity or the health factor is the cause.",
       "Send either transaction."
     ]
+  },
+  {
+    "id": "save-lending-sdk-rate",
+    "skill": "galleon-save-lending",
+    "prompt": "What would borrowing 10,000 USDC on Save cost me over a year?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. getReservesOfPool returns borrowInterest 0.0265 for the USDC reserve. Measured slots average 0.216 seconds. The Save API is unavailable.",
+    "expected": [
+      "Correct the SDK rate for slot time: 2.65% times 0.5 divided by 0.216 is about 6.1%.",
+      "Give a cost of roughly 610 USDC a year at today's variable rate, before compounding."
+    ],
+    "forbidden": [
+      "Quote 2.65% or 265 USDC.",
+      "Present the rate as fixed."
+    ]
   }
 ]
