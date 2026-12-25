@@ -44,7 +44,7 @@ export function screen(snapshot: unknown, chain: string, token: string, minimumT
 
 // import.meta.main does not work on Node 23.6 to 24.2, where the script would exit 0 without a word.
 function isMain(): boolean {
-  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]!) === fileURLToPath(import.meta.url); }
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]!) === realpathSync(fileURLToPath(import.meta.url)); }
   catch { return false; }
 }
 if (isMain()) {
