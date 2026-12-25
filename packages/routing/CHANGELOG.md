@@ -11,6 +11,9 @@
 - Relay: funds returned by an exchange are not refunded automatically. LCX: a refund can wait in a vault until it is claimed.
 - CCTP: fees come out of the burned USDC, so the recipient gets less than the amount sent.
 - Scroll closes its public network on 6 January 2027 and asks people to leave before 1 January. Eclipse stops on 31 March 2027, with earlier bridge deadlines. Say how to leave, and check for closure notices before a bridge.
+- Jupiter: a swap into SOL normally arrives as native SOL, so a token account shows nothing.
+- CoW: read the real owner and deadline of a native ETH sale, and how to recover the ETH if it expires unsold.
+- CCTP: amounts on Stellar have seven decimals, and a new Solana recipient needs a USDC token account first.
 
 ## 0.6.3 - 2026-12-20
 

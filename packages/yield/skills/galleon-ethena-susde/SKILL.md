@@ -19,6 +19,8 @@ Read the verified current implementation and ABI. Historical audit repositories 
 
 ## Read share and cooldown state
 
+These functions exist only on Ethereum. On other chains sUSDe is a bridged token: the calls revert, and the exit is a sale there or, where a bridge route still exists, moving it back to Ethereum to redeem.
+
 Read `asset()`, decimals, owner `balanceOf`, `convertToAssets`, `previewRedeem`/`previewWithdraw`, owner limits, `cooldownDuration()`, `cooldowns(owner)` and `silo()`. Inspect applicable restricted-staker roles and pause/access conditions through the current interface. Keep wallet shares, assets already moved into the silo and USDe received by the wallet separate.
 
 1. Read `cooldownDuration()` first, because it picks the exit. At 0 (the setting since 2026-11-26, block 26498715), use ordinary ERC-4626 `withdraw` or `redeem`; `cooldownAssets` and `cooldownShares` revert with `OperationNotAllowed`, and `unstake(receiver)` releases anything already in the silo at once. When it is nonzero, `withdraw` and `redeem` revert even though `maxWithdraw` still returns the full balance, and the exit is a `cooldownAssets(assets)` or `cooldownShares(shares)` request. The admin can switch it back, so read it at the block you quote and simulate the chosen call.

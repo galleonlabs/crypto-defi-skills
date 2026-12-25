@@ -22,7 +22,7 @@ Before an unsigned handoff show allowance spender, order fields, EIP-712 domain,
 
 ## Reconcile one order
 
-For an existing UID read status, executed sell/buy totals and trades; match settlement receipts and recipient deltas. Track remaining executable amount and time. Multiple solver fills can complete one partially fillable order. Expiry stops future fills but does not undo those already settled.
+For an existing UID read status, executed sell/buy totals and trades; match settlement receipts and recipient deltas. Track remaining executable amount and time. Multiple solver fills can complete one partially fillable order. Expiry stops future fills but does not undo those already settled. An order with `ethflowData` sold the chain's native coin through CoW's EthFlow contract, so `owner` is that contract and `validTo` is in 2106: use `onchainUser` and `ethflowData.userValidTo`. If it expired with anything unsold and `refundTxHash` is still null, the automatic refund may have skipped it; `invalidateOrder` on that contract returns the rest to the user.
 
 Cancellation is its own signed/onchain action depending on the chosen path. A cancellation request can race a fill; read final trades and invalidation state before saying it cancelled everything. If submission times out, derive/query the same order UID with the reviewed order data before any new signature. Do not create duplicate open intents to repair a missing response.
 

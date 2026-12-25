@@ -38,7 +38,7 @@ Use the smallest request set that settles the question. Every public read in the
 | Vault performance and terms | `vaultDetails` (`vaultAddress`) |
 | Gossip priority auction | `gossipPriorityAuctionStatus` |
 | Exchange status | `exchangeStatus` |
-| Effective user fees | `userFees`, only with a public account address |
+| Base fee rates | `userFees`, only with a public account address. HIP-3 perps charge a multiple: use the [fee formula](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees#fee-formula-for-developers) |
 
 Account-specific reads belong to `hyperliquid-monitor`. For streaming market data, the same docs list WebSocket subscriptions such as `trades`, `l2Book`, `l2`, `bbo`, `candle`, `activeAssetCtx`, `fastAssetCtxs`, `pac`, `sac` and `outcomeMetaUpdates`.
 

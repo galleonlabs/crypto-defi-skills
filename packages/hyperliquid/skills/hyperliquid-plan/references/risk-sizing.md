@@ -8,7 +8,7 @@ Size exposure from the loss at a stressed stop, not from leverage or desired pro
 - current positions, open orders, correlated exposure, and daily loss state
 - side, entry, stop, intended order type, and requested leverage
 - user risk per trade and total open-risk limit
-- `szDecimals`, margin table, max trade size, minimum notional, and current fees
+- `szDecimals`, margin table, max trade size, minimum notional, and current fees. `userFees` gives only base rates: HIP-3 perps charged 0.2 or 2 times those on 2026-12-25, so apply the [fee formula](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees#fee-formula-for-developers) with the asset's `deployerFeeScale` and `growthMode` from its DEX's `meta`
 - book depth for entry and forced exit at the planned size
 
 Missing or stale inputs produce `REJECT: missing input`.

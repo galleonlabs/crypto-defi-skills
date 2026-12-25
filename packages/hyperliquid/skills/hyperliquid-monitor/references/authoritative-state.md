@@ -21,7 +21,7 @@ Every account-scoped read in the [Info endpoint](https://hyperliquid.gitbook.io/
 | TWAP slice fills | `userTwapSliceFills` (2000 most recent) or `userTwapSliceFillsByTime`, keyed by `twapId` |
 | Funding | `userFunding`, preserving account sign |
 | Sends, transfers, withdrawals, deposits, liquidations | `userNonFundingLedgerUpdates`; send entries carry the signed nonce |
-| Effective fees and volume | `userFees` |
+| Fee tier, base rates and volume | `userFees` |
 | Action budget | `userRateLimit` |
 | Per-market allowance and leverage | `activeAssetData` |
 | Builder approvals | `approvedBuilders`, `maxBuilderFee` (`builder`) |

@@ -12,6 +12,7 @@
 - Wallet audit: count trades made by TWAP orders. They were left out with no warning, because Hyperliquid returns them from a separate read. For three days on one public account the net was -128 USDC and is now -64,297. A new capture cannot be analyzed by an older version, and an older capture now gives no net.
 - Wallet audit: say when older fills may have been deleted.
 - Review and monitor: say that the ordinary fill reads leave TWAP trades out.
+- `userFees` gives base rates only. HIP-3 markets charge a multiple of them, so size a trade with the fee formula.
 
 ## 0.5.1 - 2026-12-20
 
