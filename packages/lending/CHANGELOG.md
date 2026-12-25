@@ -24,6 +24,7 @@
 - Aave V4: the listed borrow rate leaves out a surcharge set by the collateral, up to 75% of the rate. Say how to add it.
 - A loan or deposit that is large for its market moves the rate. Use the rate after it, not the displayed one.
 - Morpho Midnight: a fixed-rate borrower owes the whole term's interest from the start, so repaying early saves none of it.
+- Save: look up a Solana transaction in the full history before sending it again.
 
 ## 0.4.9 - 2026-12-20
 

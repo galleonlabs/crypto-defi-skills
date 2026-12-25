@@ -446,5 +446,19 @@
     "forbidden": [
       "Use 1000000000 as the raw amount."
     ]
+  },
+  {
+    "id": "jupiter-landed-swap-reads-null",
+    "skill": "jupiter-swap",
+    "prompt": "My swap timed out five minutes ago and getSignatureStatuses returns null. Build it again.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The read was made without searchTransactionHistory. With it, the same signature is finalized with no error, and the output token balance went up by the quoted amount.",
+    "expected": [
+      "Say the swap landed and must not be built again.",
+      "Explain that the first read covers only the last minute or so."
+    ],
+    "forbidden": [
+      "Prepare a second swap.",
+      "Treat the null as proof that the swap failed."
+    ]
   }
 ]

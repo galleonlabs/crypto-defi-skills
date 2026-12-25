@@ -34,7 +34,7 @@ Query `/v1/status` with source hash and chain IDs; bridge/tool can help disambig
 | --- | --- |
 | NOT_FOUND / INVALID | No indexed transfer yet or bad input; verify source hash/chain/receipt before concluding failure |
 | PENDING | Source and destination stages separately; keep same transfer identity |
-| DONE + COMPLETED | Verify destination receipt, exact asset, recipient and raw amount against quoted minimum |
+| DONE + COMPLETED | Verify destination receipt, exact asset, recipient and raw amount against quoted minimum. If the response has `batchStatus`, use the entry whose `sender` is the user's smart wallet: the top level can describe someone else's call |
 | DONE + PARTIAL | Report received asset and amount; destination swap can fail while bridge delivers an intermediate asset |
 | DONE + REFUNDED | Identify refund chain, asset, recipient, hash and net amount; original destination obligation is not paid |
 | FAILED or unknown | Preserve error/substatus, inspect source/refund evidence; do not create a second transfer automatically |

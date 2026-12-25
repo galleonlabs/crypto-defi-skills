@@ -28,7 +28,7 @@ Signing, `/execute` and transaction submission are financial actions. Return uns
 
 Preserve request ID and original transaction signature. Inspect execution response and Solana confirmation/transaction meta, including errors and pre/post token balances at the exact destination token account. Wallet SOL changes include fees/rent and are not the swap output, unless the output is SOL. That normally arrives as native SOL and shows in no token account: add the recipient's SOL and wrapped-SOL changes, then add back any fee or rent they paid. A signature or HTTP success alone is insufficient.
 
-On blockhash expiry or timeout, query the original signature before rebuilding; an order may have landed despite a lost response. Report a partial observation or missing archival data rather than inventing a fill. Use bounded backoff for keyless rate limits.
+On blockhash expiry or timeout, query the original signature before rebuilding; an order may have landed despite a lost response. Pass `searchTransactionHistory: true` to `getSignatureStatuses`: without it the answer is null about a minute after the transaction, landed or not. If the order's `signatureFeePayer` isn't the taker, as on JupiterZ routes, the user's own signature finds nothing: use `getSignaturesForAddress(taker)` and check token balances before rebuilding. Report a partial observation or missing archival data rather than inventing a fill. Use bounded backoff for keyless rate limits.
 
 ## Worked result
 

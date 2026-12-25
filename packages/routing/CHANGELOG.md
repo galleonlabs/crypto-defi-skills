@@ -21,6 +21,9 @@
 - Relay: a deposit-address order can move to a new request ID, so the first one can stay at `waiting`.
 - Jupiter: tokenized stocks and some other mints show an amount that differs from the raw one by a multiplier. Say how to convert it.
 - CCTP: Hyperliquid accepts no contract signatures, so a Safe cannot use a deposit credited to it.
+- Jupiter: a swap that landed can read as missing after about a minute. Say how to look it up before sending another.
+- CoW: `fulfilled` covers only the first half of a cross-chain swap. Say how to check delivery and recover a missed deposit.
+- LI.FI: a shared transaction can show another wallet's result. Say which entry is the user's.
 
 ## 0.6.3 - 2026-12-20
 
