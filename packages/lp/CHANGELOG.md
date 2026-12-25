@@ -13,6 +13,7 @@
 - Aerodrome and Velodrome classic pools keep trading fees outside the reserves. Count them, and claim them: removing liquidity does not pay them.
 - Uniswap: name the stand-in recipient addresses and when each is safe.
 - Balancer: pool tokens locked in veBAL read as 0 once the lock ends. Say how to find and withdraw them, and when BAL can be exchanged for treasury assets.
+- Report the loan when a lending vault holds the position. The net value formula leaves it out.
 
 ## 0.8.3 - 2026-12-20
 

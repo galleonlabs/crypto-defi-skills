@@ -25,6 +25,7 @@
 - A loan or deposit that is large for its market moves the rate. Use the rate after it, not the displayed one.
 - Morpho Midnight: a fixed-rate borrower owes the whole term's interest from the start, so repaying early saves none of it.
 - Save: look up a Solana transaction in the full history before sending it again.
+- Aave V3: read a reserve's unpaid bad debt. On Arbitrum almost a third of the supplied WETH is missing, and balances do not show it.
 
 ## 0.4.9 - 2026-12-20
 
