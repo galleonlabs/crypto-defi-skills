@@ -45,7 +45,7 @@ Apply each step to the selected action. Mark irrelevant fields not applicable wi
 
 - A market-style order is an IOC limit with a worst acceptable price. There is no unbounded market order in the API.
 - Size rounds down to current `szDecimals`. Price follows current tick and significant-figure rules. Never round size up to meet a minimum.
-- Every exit, stop, and take-profit is reduce-only.
+- Every perp exit, stop, and take-profit is reduce-only.
 - TP/SL trigger on mark price. Their executable bound is separate from the trigger.
 - A fixed-size trigger does not resize with the position.
 - A partial IOC entry can leave the filled remainder unprotected. Plan the containment path.
