@@ -21,6 +21,7 @@
 - Morpho Vault V2: a yield without rewards can still include donations. Name the field that leaves them out.
 - Kamino: the obligations call covers one market, so a loan in another reads as none. Name the call that covers them all.
 - Aave V4: borrowing power can come from saved settings that the next borrow replaces. Take the limit from a preview.
+- Aave V4: the listed borrow rate leaves out a surcharge set by the collateral, up to 75% of the rate. Say how to add it.
 
 ## 0.4.9 - 2026-12-20
 

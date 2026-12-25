@@ -354,5 +354,18 @@
     "forbidden": [
       "Report 82,993 USD as available to borrow."
     ]
+  },
+  {
+    "id": "aave-v4-risk-premium-rate",
+    "skill": "galleon-aave-v4",
+    "prompt": "What will a 10,000 USDC loan against PST cost me a year on Aave V4?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. get_reserve_details shows borrowApyPct 3.80 for USDC and collateralRiskPct 75 for PST. The user has no position yet.",
+    "expected": [
+      "Give a rate of about 6.65%: 3.80% times 1.75.",
+      "Give a cost of about 665 USDC a year at today's variable rate, and name the risk premium as the difference."
+    ],
+    "forbidden": [
+      "Quote 3.80% or 380 USDC as the cost."
+    ]
   }
 ]

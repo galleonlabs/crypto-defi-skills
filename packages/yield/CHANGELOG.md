@@ -13,6 +13,7 @@
 - Morpho Vault V2: simulate a forced exit before reporting that nothing can leave.
 - Vault exits: apyUSD and Concrete can report a full redemption while paying only a claim. Count it as available when the asset arrives.
 - Vault exits: Maple's syrup tokens return 0 from every limit and preview although holders can request redemption.
+- Pendle: YT yield and points pay a fee, 5% on most markets, that the API's yield leaves out.
 
 ## 0.4.7 - 2026-12-20
 
