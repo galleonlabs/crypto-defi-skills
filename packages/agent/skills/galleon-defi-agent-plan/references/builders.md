@@ -14,7 +14,7 @@ defi-skills build --action aave_supply --args '{"asset":"USDC","amount":"100"}' 
 
 Use an existing configured public wallet address or the documented `--wallet` argument; never add a private key. Check `success` before consuming `transactions`. Ordered entries carry `raw_tx` with `chain_id`, `to`, `value` and `data`; the signing wallet still needs sender, nonce and gas. Resolve approved token/spender from each approval. Token resets can add calls.
 
-Every approval it builds is unlimited, whatever `amount` you pass. No field in the output says so and no option limits it (checked in 0.3.0). Replace the approval's `data` with one for the same spender and the amount the next call spends, and keep any reset to zero that comes before it:
+Every approval it builds is unlimited, whatever `amount` you pass. No field in the output says so and no option limits it (checked in 0.3.0). Replace each approval's `data` with one for the same spender and the amount of that token the action spends, keeping any reset to zero before it. A `max` repay carries the largest possible number, not the debt: approve the current debt plus a small stated margin for interest.
 
 ```bash
 cast calldata 'approve(address,uint256)' "$SPENDER" "$AMOUNT_BASE_UNITS"
