@@ -8,6 +8,7 @@
 - Balancer V2: some paused Gyroscope pools still allow a proportional exit. The skill used to say they had none.
 - VFAT: only the `quote_*` tools return calldata. `prepare_*` returns a reference to a stored plan.
 - Aerodrome and Velodrome: the staked-liquidity helpers exist only on early Optimism gauges, not on newer ones.
+- Curve: the SDK's `deposit` and `stake` send an unlimited approval first when the allowance is short. Say how to limit it.
 
 ## 0.8.3 - 2026-12-20
 

@@ -7,11 +7,11 @@ Record proposal identity and task mode; chain/block/hash/time; provider/tool/pro
 The optional helper accepts a smaller local record: proposal and simulation chain IDs; both transaction arrays; block number; `sequential` or `independent` mode; per-call statuses; declared asset/authority/trace coverage; overrides; truncation; and whether an asynchronous destination leg exists. Decimal `value` strings are wei. Full addresses and calldata are required. This diagnostic trusts its supplied evidence; ready-for-review means consistent complete declarations, never authenticated provider proof.
 
 ```bash
-bun scripts/record.ts --help
-bun scripts/record.ts scripts/example.json
+node scripts/record.ts --help
+node scripts/record.ts scripts/example.json
 ```
 
-Run from this skill's directory, or use its actual absolute path. No network or credential access occurs. Malformed records exit nonzero; a valid record with incomplete or reverted simulation returns its classification as JSON so automation can retain the findings.
+Run from this skill's directory with Node.js 22.18 or later, or use its actual absolute path. Bun works too, and is required if the skill sits inside `node_modules`. No network or credential access occurs. Malformed records exit nonzero; a valid record with incomplete or reverted simulation returns its classification as JSON so automation can retain the findings.
 
 ## Stateful prerequisite
 

@@ -14,6 +14,14 @@ defi-skills build --action aave_supply --args '{"asset":"USDC","amount":"100"}' 
 
 Use an existing configured public wallet address or the documented `--wallet` argument; never add a private key. Check `success` before consuming `transactions`. Ordered entries carry `raw_tx` with `chain_id`, `to`, `value` and `data`; the signing wallet still needs sender, nonce and gas. Resolve approved token/spender from each approval. Token resets can add calls.
 
+Every approval it builds is unlimited, whatever `amount` you pass. No field in the output says so and no option limits it (checked in 0.3.0). Replace the approval's `data` with one for the same spender and the amount the next call spends, and keep any reset to zero that comes before it:
+
+```bash
+cast calldata 'approve(address,uint256)' "$SPENDER" "$AMOUNT_BASE_UNITS"
+```
+
+Leave it unlimited only if the user asks for that, and say so in the plan.
+
 The published source describes manually maintained addresses and single-hop Uniswap/Balancer routes. Discover chain/action support and cross-check current deployments rather than treating the static resource file as chain proof. `build` and optional LLM-backed `chat` are different paths. Certain resolvers need provider credentials; report the missing variable name without collecting its value in chat.
 
 ## Aave official unsigned path

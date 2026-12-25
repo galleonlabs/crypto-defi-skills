@@ -24,7 +24,9 @@ try {
       if (screen.inputRows !== 0) throw new Error("Yield screen output changed");
       const evidence = await helper("security/skills/galleon-defi-security-token-diligence/scripts/evidence.ts", "validate", "packages/security/test/fixtures/token-diligence-valid.json");
       if (!evidence.valid) throw new Error("Evidence fixture rejected");
-      return "smoke: Aave stress, yield screen and token evidence run on Node\n";
+      const record = await helper("agent/skills/galleon-defi-agent-simulate/scripts/record.ts", "packages/agent/skills/galleon-defi-agent-simulate/scripts/example.json");
+      if (!record.classification) throw new Error("Simulation record output changed");
+      return "smoke: Aave stress, yield screen, token evidence and simulation record run on Node\n";
     },
   };
   await inParallel([helpers, ...all.map((pack) => ({

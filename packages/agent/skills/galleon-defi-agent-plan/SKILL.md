@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable Agent Skills instructions. Optional official CLI, SDK or MCP providers have their own access requirements; no signer or provider runtime is installed.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 # Unsigned DeFi planning
@@ -25,7 +25,7 @@ Load [official builders and failure boundaries](references/builders.md) for Neth
 1. Read chain identity and current block/time. Resolve the target deployment and implementation from official metadata plus onchain evidence. Validate asset decimals, balances, spendable native gas and current allowances; unknown observations remain prerequisites.
 2. Discover action names and parameter schemas for the selected chain. Record explicit amount units, slippage, deadline, recipient, spender and rate/fee limits. Pin meaningful defaults rather than assuming they match the user's limits. Use decimal strings or integer arithmetic; do not round an economic limit upward.
 3. Build one exact operation at a time. Inspect the provider's success/error result and every execution-plan branch. Preserve ordered approvals, allowance resets, wrapping, permits, collateral toggles and original actions. Reject an unknown branch or error-level warning.
-4. Bind each unsigned transaction to `chainId`, actual `from`, `to`, `value`, full calldata and its position in the sequence. Preserve any `operations`, quote/order identity, state timestamp and expiry the provider returns. Decode targets and nested calls before handoff.
+4. Bind each unsigned transaction to `chainId`, actual `from`, `to`, `value`, full calldata and its position in the sequence. Preserve any `operations`, quote/order identity, state timestamp and expiry the provider returns. Decode targets and nested calls before handoff. Decode every approval amount too: a builder can return an unlimited approval for a bounded request.
 5. Classify dependencies. Known conversions still need current exchange/share rates and rounding. A swap, bridge, queued redemption or variable-rate receipt cannot supply a guessed next-leg amount. Rebuild the next operation from actual received assets or model a bounded atomic route using the official builder. `max` can include pre-existing holdings and is not a synonym for the previous leg's output.
 6. Simulate the complete sequence against the actual sender and fresh state when supported. Distinguish protocol health previews from full EVM execution and allowance checks. Load the installed `galleon-defi-agent-simulate` when available; otherwise record the simulation inputs, effects, omissions and limits here without assuming sibling files.
 

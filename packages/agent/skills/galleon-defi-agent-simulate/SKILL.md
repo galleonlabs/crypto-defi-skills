@@ -2,10 +2,10 @@
 name: galleon-defi-agent-simulate
 description: Use when simulating exact unsigned EVM transaction sequences, reproducing failed transactions, or validating fork experiments with recorded state and effects. Covers stateful preflight, replay regression and simulation discrepancies; a security review or successful broadcast is a separate result.
 license: MIT
-compatibility: Portable instructions for official Tenderly, Portals Foresight or existing EVM tools. Optional offline record diagnostic uses Bun; no provider client or signer is bundled.
+compatibility: Portable instructions for official Tenderly, Portals Foresight or existing EVM tools. The optional offline record diagnostic needs Node.js 22.18 or later, or Bun; no provider client or signer is bundled.
 metadata:
   author: Andrew Wilkinson and Galleon Labs
-  version: "0.1.8"
+  version: "0.1.9"
 ---
 
 # DeFi transaction simulation
