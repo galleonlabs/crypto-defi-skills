@@ -9,6 +9,7 @@
 - Yield screen: show each pool's symbol and note, because a pool that takes one asset can still run a strategy. Name the chains as the feed does.
 - Yield screen: show each pool's 30-day average and flag a yield more than twice it.
 - Yield screen: say that ETH pools sit under two token addresses. A search for WETH alone missed most of them.
+- Count a gas coin that is also a token once.
 
 ## 0.8.3 - 2026-12-20
 

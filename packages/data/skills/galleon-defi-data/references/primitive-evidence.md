@@ -22,7 +22,7 @@ Use primary protocol state alongside aggregators: [Aave](https://aave.com/docs/l
 
 ## Portfolio composition
 
-Canonicalize chain, contract/mint, account, protocol deployment and position ID. Distinguish owned, staked, delegated and smart-wallet custody. A receipt token and its underlying claim represent one economic exposure; retain both identities but count value once. Separate debt and pending liabilities. Missing prices remain unknown; they are not zero. Mark estimates with timestamp and method, and disclose stale or shared upstream feeds.
+Canonicalize chain, contract/mint, account, protocol deployment and position ID. Distinguish owned, staked, delegated and smart-wallet custody. A receipt token and its underlying claim represent one economic exposure; retain both identities but count value once. The same applies to a gas coin that is also a token, such as USDC on Arc or CELO on Celo. Separate debt and pending liabilities. Missing prices remain unknown; they are not zero. Mark estimates with timestamp and method, and disclose stale or shared upstream feeds.
 
 Keep fee yield, token incentives, leverage, price changes and financing costs separate before annualizing. A quoted APY is neither a forecast nor an executable net return. Realized PnL requires cash-flow and cost-basis evidence; deposits, withdrawals and internal transfers are not trading performance. A portfolio report is not a tax determination.
 
