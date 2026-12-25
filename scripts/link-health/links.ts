@@ -49,12 +49,13 @@ export function classifyHref(href: string): LinkKind {
   const path = url.pathname.toLowerCase();
   if (host === "x.com" || host === "twitter.com") return "social";
   if (host === "wallet-mcp.coinbase.com") return "mcp";
+  // A placeholder names no real address, so only the host can be judged.
+  if (/\{[^}]+\}/.test(value)) return "api";
   if (host.startsWith("mcp.") || host.includes(".mcp.") || /(?:^|\/)mcp(?:\/|$)/.test(path)) return "mcp";
   if (host === "api-v2.pendle.finance" && path === "/core/docs") return "documentation";
   if (isDocsHost(host)) return "documentation";
   // api., pro-api., iris-api., api-v2. and x.api.y name an API host; api-docs. does not.
   if (
-    /\{[^}]+\}/.test(value) ||
     /(?:^|[.-])(?:open)?api(?:-v\d+)?\./.test(host) ||
     ["agents.coinbase.com", "kong.yearn.fi", "li.quest"].includes(host)
   ) {
@@ -229,8 +230,9 @@ export async function probeHref(
       init.body = mcpInitialize;
     }
     const response = await fetchImpl(href.replace(/\{[^}]+\}/g, "x"), init);
-    // A guide about MCP has the same kind of path as an endpoint, but only answers as a page.
-    if (kind === "mcp" && (response.status === 404 || response.status === 410)) {
+    // A guide about MCP has the same kind of path as an endpoint, but only answers as a page. Hosts refuse
+    // the POST with any of these codes, whether or not the page exists.
+    if (kind === "mcp" && [404, 405, 410, 422].includes(response.status)) {
       return await probeHref(href, "documentation", options);
     }
     return { statusCode: response.status };

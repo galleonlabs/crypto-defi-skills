@@ -165,11 +165,13 @@ describe("MCP probing", () => {
 
   test("an MCP address is dead only when it is neither an endpoint nor a page", async () => {
     const page = "https://docs.etherscan.io/build-with-ai/mcp";
-    const server = (get: number) => (async (_url: string | URL | Request, init?: RequestInit) =>
-      new Response("", { status: init?.method === "POST" ? 404 : get })) as typeof fetch;
-    expect(await probeHref(page, "mcp", { timeoutMs: 1000, fetchImpl: server(200) })).toEqual({ statusCode: 200 });
-    const dead = await probeHref(page, "mcp", { timeoutMs: 1000, fetchImpl: server(404) });
-    expect(evaluateProbe("mcp", dead).status).toBe("broken");
+    const probe = (href: string, post: number, get: number) => probeHref(href, "mcp", { timeoutMs: 1000, fetchImpl: (async (_url: string | URL | Request, init?: RequestInit) =>
+      new Response("", { status: init?.method === "POST" ? post : get })) as typeof fetch });
+    for (const post of [404, 405, 410, 422]) {
+      expect(await probe(page, post, 200)).toEqual({ statusCode: 200 });
+      expect(evaluateProbe("mcp", await probe(page, post, 404)).status, String(post)).toBe("broken");
+    }
+    expect(classifyHref("https://mcp.example.com/{API_KEY}/mcp")).toBe("api");
   });
 
   test("does not POST documentation pages", async () => {
