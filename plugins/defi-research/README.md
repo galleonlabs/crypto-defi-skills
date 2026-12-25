@@ -12,7 +12,7 @@ A portable ChatGPT/Codex research plugin with four read-only data skills: token 
 
 > Screen Ethereum USDC yields above $10m TVL. Separate base yield from rewards, cite the sources and explain the exit checks still needed.
 
-Expect exact asset identity, dated evidence and explicit limitations. Public research needs no funded wallet. CoinGecko MCP is keyless; DefiLlama public REST access is separate from its paid OAuth MCP. AIXBT and authenticated account connections are optional and are not configured by this plugin.
+The yield question reads DefiLlama's free yields service, which DefiLlama says it will shut down soon. Expect exact asset identity, dated evidence and explicit limitations. Public research needs no funded wallet. CoinGecko MCP is keyless; DefiLlama public REST access is separate from its paid OAuth MCP. AIXBT and authenticated account connections are optional and are not configured by this plugin.
 
 ## Install the release
 
