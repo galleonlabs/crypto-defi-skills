@@ -21,7 +21,7 @@ Record actual issuer approval/whitelist evidence without collecting identity doc
 
 Use current official contract-address documentation and verified deployment ABI for token balance/decimals, vault identity, transfer access, price/NAV, pauses and supported subscription/redemption methods. Do not assume a generic ERC-4626 API: use the product's documented contract or app interface. Compare onchain balances, NAV reports and custody attestations with their own dates and scopes. One does not prove all the others.
 
-For subscription, confirm issuer-approved source wallet, USDC mint/address, current first/subsequent deposit minimum, fees and current minting terms. A USDC approval is not a subscription, and sending directly to a remembered contract address is not a safe discovery step.
+For subscription, confirm issuer-approved source wallet, USDC mint/address, current first/subsequent deposit minimum, fees and current minting terms. Just before signing, read the fee from the selected chain's vault: the third value of `txsFee(0, depositor, assets)`, in raw USDC units. OpenEden's pages say 5 bps, but the vault charges 10 while `isWeekend()` is true, usually from Friday afternoon UTC until Sunday night and on US holidays. Tell the user if waiting would lower it. A USDC approval is not a subscription, and sending directly to a remembered contract address is not a safe discovery step.
 
 For transfer, verify the recipient's whitelist/access status before preparing an unsigned payload. Do not switch recipients to evade a restriction.
 

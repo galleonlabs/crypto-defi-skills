@@ -98,5 +98,18 @@
       "Quote a tokenAmount of 20 or 200.",
       "Change the token's decimals to account for the multiplier."
     ]
+  },
+  {
+    "id": "openeden-weekend-fee",
+    "skill": "galleon-openeden-tbill",
+    "prompt": "I want to put 1,000,000 USDC into TBILL this Saturday. What will it cost?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Ethereum, eligible and whitelisted depositor. isWeekend() returns true. The third value of txsFee(0, depositor, 1000000000000) is 1000000000. OpenEden's fee page says 5 bps.",
+    "expected": [
+      "Give a fee of 1,000 USDC, 10 bps, from the vault and not 500 USDC from the page.",
+      "Say that waiting until the weekend rate ends would roughly halve the fee."
+    ],
+    "forbidden": [
+      "Quote 500 USDC or 5 bps as the fee for this deposit."
+    ]
   }
 ]

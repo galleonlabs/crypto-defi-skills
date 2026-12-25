@@ -13,6 +13,16 @@
 - Aave: say how to spot a reserve with a fixed price, including every reserve on Scroll, Metis, ZKsync and Soneium.
 - Compound: say how to spot a market that is closing, where a vote can make nearly every loan liquidatable.
 - Kamino: a loan in an elevation group has a borrow factor of 1.
+- Compound: a liquidated account can still hold money. Say how the owner takes it out.
+- Aave: native ETH withdrawals and borrows ask for an unlimited right by default. Say how to limit it, and name the standing rights Aave V4 and Morpho need.
+- Morpho Vault V2: a withdrawal that fails for lack of cash can often be forced for up to 2%. Say how to simulate it before calling money stuck.
+- Aave and SparkLend: collateral with an LTV of 0, even dust, blocks other withdrawals while there is debt. Say how to clear it and what it does to health.
+- Save: the SDK's rates assume old Solana slot times and read 2.3 times too low. Use the API's.
+- Morpho Vault V2: a yield without rewards can still include donations. Name the field that leaves them out.
+- Kamino: the obligations call covers one market, so a loan in another reads as none. Name the call that covers them all.
+- Aave V4: borrowing power can come from saved settings that the next borrow replaces. Take the limit from a preview.
+- Aave V4: the listed borrow rate leaves out a surcharge set by the collateral, up to 75% of the rate. Say how to add it.
+- A loan or deposit that is large for its market moves the rate. Use the rate after it, not the displayed one.
 
 ## 0.4.9 - 2026-12-20
 

@@ -18,7 +18,7 @@ Primary documentation reviewed 2026-10-08. Installed tool schemas and observed c
 
 The MCP action union documents `TransactionRequest`, `Erc20ApprovalRequired`, `PreContractActionRequired` and `InsufficientBalanceError`. An approval may offer `bySignature`; if the authorized user signs it, rebuild with `permitSignature` and the message's actual `permitDeadline`. Otherwise wait for the `byTransaction` receipt and visible allowance. Never fabricate a permit argument on the first call.
 
-Native gateway plans have `transaction` before `originalTransaction`. Preserve order and check each payload. V4's `get_transaction_processed` consumes the exact `operations` returned by preparation. Corroborate a receipt independently; the activity feed cannot supply arbitrary receipt, gas or block information.
+Native gateway plans have `transaction` before `originalTransaction`. Preserve order and check each payload. That first transaction is `setUserPositionManager(gateway, true)`: a right over the user's whole position on that Spoke, with no amount or expiry, until set to `false`. The same action in WETH, without `native`, does not need it. V4's `get_transaction_processed` consumes the exact `operations` returned by preparation. Corroborate a receipt independently; the activity feed cannot supply arbitrary receipt, gas or block information.
 
 ## Liquidation scope
 

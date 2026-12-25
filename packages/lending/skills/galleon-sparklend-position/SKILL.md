@@ -26,7 +26,7 @@ Read underlying liquidity held by the reserve's spToken (its aToken-interface re
 - Supply uses `supply(asset, amount, onBehalfOf, referralCode)` with underlying allowance. Check whether first supply automatically enables collateral in the current configuration.
 - Borrow uses `borrow(asset, amount, interestRateMode, referralCode, onBehalfOf)`. Check the live rate-mode flag; implemented stable-rate code does not mean a reserve enables stable borrowing. A different debt owner requires explicit credit-delegation evidence.
 - Repay uses `repay(asset, amount, interestRateMode, onBehalfOf)`; approval alone does not reduce debt. Repay with aTokens is a different path and requires the same reserve asset.
-- Withdrawal uses `withdraw(asset, amount, recipient)`. Simulate its post-withdraw health and liquidity; do not reuse an earlier maximum after prices or accrued debt change.
+- Withdrawal uses `withdraw(asset, amount, recipient)`. Simulate its post-withdraw health and liquidity; do not reuse an earlier maximum after prices or accrued debt change. While the account has debt, enabled collateral with a reserve LTV of 0 (DAI, sDAI, sUSDS and LBTC among others on 2026-12-25) blocks withdrawing any collateral with an LTV above 0, with error `57`. Offer the user the choice of withdrawing all of it or switching it off first; either lowers health and cannot be undone while its LTV is 0.
 
 Use current and shocked prices plus accrued interest over the requested horizon. State the user's health floor separately from the protocol liquidation boundary. Do not change eMode, collateral toggles, debt owner or amount merely to pass a preview.
 

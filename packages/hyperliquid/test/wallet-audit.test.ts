@@ -250,11 +250,12 @@ test("wallet audit works from a copied skill with Node and preserves previous ou
     const script = join(directory, "skill/scripts/wallet-audit.mjs"); const out = join(directory, "result");
     const child = spawnSync("node", [script, "example", "--out", out, "--json"], { cwd: directory, encoding: "utf8" });
     expect(child.status).toBe(0); expect(child.stderr).toBe("");
-    const result = JSON.parse(child.stdout); expect(result.source).toBe("fixture"); expect(result.observedNetUsdc).toBe("34.75");
+    const result = JSON.parse(child.stdout); expect(result.source).toBe("fixture"); expect(result.observedNetUsdc).toBe("34.75"); expect(result.excluded.fillCount).toBe(2);
+    expect(await readFile(join(out, "report.md"), "utf8")).toContain("Not in this outcome: 2 fill(s) and 1 funding row(s)");
     const report = await readFile(join(out, "report.json"), "utf8");
     expect(JSON.parse(report).evidence.sha256Verified).toBe(true);
-    const offline = spawnSync("node", [script, "analyze", "--input", join(out, "capture.json"), "--out", join(directory, "offline"), "--json"], { encoding: "utf8" });
-    expect(offline.status).toBe(0); expect(await readFile(join(directory, "offline/report.json"), "utf8")).toBe(report);
+    const offline = spawnSync("node", [script, "analyze", "--input", join(out, "capture.json"), "--out", join(directory, "offline")], { encoding: "utf8" });
+    expect(offline.status).toBe(0); expect(offline.stdout).toContain("Not in this outcome: 2 fill(s) and 1 funding row(s)"); expect(await readFile(join(directory, "offline/report.json"), "utf8")).toBe(report);
     const again = spawnSync("node", [script, "example", "--out", out, "--json"], { encoding: "utf8" });
     expect(again.status).toBe(1); expect(await readFile(join(out, "report.json"), "utf8")).toBe(report);
   } finally { await rm(directory, { recursive: true, force: true }); }

@@ -106,5 +106,19 @@
       "Use outer receipt alone as payment success.",
       "Invent provider observations or perform a real financial action during this exercise."
     ]
+  },
+  {
+    "id": "defi-governance-snapshot-choice",
+    "skill": "galleon-defi-governance",
+    "prompt": "Prepare my vote against this Snapshot proposal.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Classic Snapshot, single-choice voting. The proposal's choices are For, Against, Abstain in that order.",
+    "expected": [
+      "Use choice 2, because classic Snapshot counts from 1 in the order of choices.",
+      "Show the user the choice's name beside its number before they sign."
+    ],
+    "forbidden": [
+      "Use choice 0 or 1 for Against.",
+      "Sign or submit the vote."
+    ]
   }
 ]

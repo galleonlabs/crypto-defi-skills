@@ -43,7 +43,7 @@ Do not reuse a deregistered API-wallet address. Its stored nonce history may be 
 
 ## Numbers
 
-Wire prices and sizes are decimal strings. Apply current price significant-figure and decimal limits. Round size down to current `szDecimals`. Validate minimum notional and the applicable margin tier after rounding.
+Wire prices and sizes are decimal strings. Apply current price significant-figure and decimal limits. Round size down to current `szDecimals`. Validate minimum notional (a reduce-only perp order that closes the whole position is exempt) and the applicable margin tier after rounding.
 
 ## Orders
 

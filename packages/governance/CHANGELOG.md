@@ -5,6 +5,9 @@
 - Safe API Kit 6 moved every read. Give the new calls beside the ones for v4 and v5.
 - Safe: deleting a proposal does not cancel it, and pending transactions belong to the Queue Service before the old endpoints go on 19 January 2027.
 - Read the clock of an older Governor that has no `clock()`. On Arbitrum One it counts Ethereum blocks.
+- Give the last execution time of a queued proposal when the Timelock has one.
+- Snapshot numbers its choices from 1, while Governor contracts and Snapshot X count from 0.
+- A quorum of 0 usually means a wrong argument. Say what the Optimism and ZKsync Governors expect.
 
 ## 0.2.4 - 2026-12-20
 

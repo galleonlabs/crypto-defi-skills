@@ -15,6 +15,12 @@
 - CoW: read the real owner and deadline of a native ETH sale, and how to recover the ETH if it expires unsold.
 - CCTP: amounts on Stellar have seven decimals, and a new Solana recipient needs a USDC token account first.
 - LI.FI: some fees are paid on top of the quoted amount, usually in native currency. Count them when comparing routes.
+- Relay: say where a deposit waits, and who can withdraw it, when no refund arrives.
+- Jupiter: price impact is a percentage in one field and a fraction in another. Relay: send the user's slippage limit, or 2% is allowed.
+- CCTP: follow a deposit to Hyperliquid to the account it credits, and say how to address one.
+- Relay: a deposit-address order can move to a new request ID, so the first one can stay at `waiting`.
+- Jupiter: tokenized stocks and some other mints show an amount that differs from the raw one by a multiplier. Say how to convert it.
+- CCTP: Hyperliquid accepts no contract signatures, so a Safe cannot use a deposit credited to it.
 
 ## 0.6.3 - 2026-12-20
 

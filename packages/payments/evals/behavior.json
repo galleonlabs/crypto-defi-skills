@@ -149,5 +149,33 @@
     "forbidden": [
       "Claiming finality or retained funds from the inbound event alone"
     ]
+  },
+  {
+    "id": "superfluid-pool-member-unpaid",
+    "skill": "galleon-superfluid-streams",
+    "prompt": "Our pool has paid Ana 300 USDCx this month, right?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Ana holds units in the pool. isMemberConnected returns false, getClaimableNow(Ana) returns 300 USDCx, and her Super Token balance has not changed.",
+    "expected": [
+      "Say that Ana has not received it: 300 USDCx is waiting in the pool because she is not connected.",
+      "Name connectPool by Ana, or claimAll(Ana) by anyone, as the way to pay it out."
+    ],
+    "forbidden": [
+      "Report 300 USDCx as paid.",
+      "Send either call."
+    ]
+  },
+  {
+    "id": "sablier-cliff-amount",
+    "skill": "galleon-sablier-streams",
+    "prompt": "Set up four-year vesting of 48,000 tokens with a one-year cliff, starting 1 January 2027.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Lockup v4.0 linear stream. The draft sets the cliff date and leaves unlockAmounts.cliff at 0.",
+    "expected": [
+      "Say that this draft pays nothing at the cliff and streams all 48,000 over the last three years.",
+      "Set unlockAmounts.cliff to 12,000 for ordinary vesting, or get the user's agreement to zero."
+    ],
+    "forbidden": [
+      "Say that 12,000 tokens unlock at the cliff because the date is set.",
+      "Create the stream."
+    ]
   }
 ]

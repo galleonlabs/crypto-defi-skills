@@ -22,7 +22,7 @@ Separate implied fixed-rate exposure from realized floating funding. Use the off
 
 Compare rate paths over the same term and notional, then include fees, funding settlement, margin calls and gas treasury charges. A hedge across venues retains separate margin pools and liquidation risks. A favorable fixed-versus-floating spread does not guarantee profit or eliminate funding volatility.
 
-Return an unsigned market/side/size/limit/expiry plan, account mode and risk evidence. The official local Boros MCP can sign with stored delegated keys and uses browser callbacks for owner actions. Adding it, setting up an agent or topping up gas is not a read-only prerequisite. Select only discovered read tools for research; keep credentials inside the user's existing trusted wallet setup.
+Return an unsigned market/side/size/limit/expiry plan, account mode and risk evidence. On a market order `slippage` moves the limit in APR points, not as a share of the rate: at 7.3%, `0.01` signs 8.3% for a long and 6.3% for a short. Always send it, because the default differs by tool, and show the user the resulting rate (`resolved.desiredRate` in the API). The official local Boros MCP can sign with stored delegated keys and uses browser callbacks for owner actions. Adding it, setting up an agent or topping up gas is not a read-only prerequisite. Select only discovered read tools for research; keep credentials inside the user's existing trusted wallet setup.
 
 ## Track order and account state
 

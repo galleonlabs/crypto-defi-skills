@@ -6,6 +6,9 @@
 - EigenLayer: some operators can have slashed stake paid to an address the service chose. Say how to check.
 - EigenLayer: `getWithdrawableShares` leaves out shares already queued for withdrawal.
 - EigenLayer is ending native restaking. Point pod owners at the steps due before 26 January 2027.
+- EigenLayer: a withdrawal request takes deposit shares. Passing withdrawable shares after a slash leaves some behind.
+- EigenLayer: withdrawals queued before the slashing release are missing from the current list. Say how to find and collect them.
+- EigenLayer: the EIGEN strategy's underlying token is bEIGEN. Value it as EIGEN and ask for EIGEN when completing a withdrawal.
 
 ## 0.4.2 - 2026-12-20
 

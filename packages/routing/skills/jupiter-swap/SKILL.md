@@ -14,9 +14,9 @@ Produce a Jupiter quote or a Solana swap outcome. Choose the v2 `/order` path fo
 
 ## Quote without wallet authority
 
-Collect input/output mint addresses, mint decimals, raw input amount, desired recipient and optional public taker. Use [reads](references/reads.md). Current docs allow quote-only `/order` without a key or taker, at lower limits. An API key can raise limits; discovering the docs MCP does not establish a trading connection.
+Collect input/output mint addresses, mint decimals, raw input amount, desired recipient and optional public taker. Tokenized stocks and some other Token-2022 mints carry a display multiplier in `scaledUiAmountConfig` (`newMultiplier` once its effective time has passed). Raw amount = shown amount × 10^decimals / multiplier. Jupiter's `usdPrice` is per shown token, and wallets are meant to show that amount too; `amount`, `outAmount` and token balances in transaction metadata leave the multiplier out. Use [reads](references/reads.md). Current docs allow quote-only `/order` without a key or taker, at lower limits. An API key can raise limits; discovering the docs MCP does not establish a trading connection.
 
-Without taker, expect a quote and null transaction. Adding taker can construct an assembled transaction. Inspect router, fee basis, price impact, input/output amounts, slippage, request ID and expiry information. Track SOL gas/rent and any extra payer separately from SPL token spend.
+Without taker, expect a quote and null transaction. Adding taker can construct an assembled transaction. Inspect router, fee basis, price impact, input/output amounts, slippage, request ID and expiry information. On `/order` read `priceImpact`, in percent: `-6.85` is a 6.85% loss. `/build` returns only `priceImpactPct`, a fraction where a loss is positive (`0.068`). An `/order` quote without a taker shows `slippageBps` 0; with one, Jupiter picks it unless you send your own, which can narrow routing. Show the loss and slippage, and stop if either exceeds the user's limit. Track SOL gas/rent and any extra payer separately from SPL token spend.
 
 ## Inspect the transaction boundary
 

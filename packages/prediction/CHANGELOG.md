@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7 - 2026-12-25
+
+- Polymarket Combos have no market page or order book, and one ready to redeem can still say `OPEN`. Say where to list them and how to read what they pay.
+
 ## 0.1.6 - 2026-12-20
 
 - The order-book summary reports an order covered exactly by the visible levels as complete, instead of missing a rounding remainder.

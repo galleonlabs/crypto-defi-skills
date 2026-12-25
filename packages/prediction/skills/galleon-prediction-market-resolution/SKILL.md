@@ -5,7 +5,7 @@ license: MIT
 compatibility: Official public market data and read-only chain/explorer access. No signer or funded wallet required.
 metadata:
   author: Galleon Labs
-  version: "0.1.6"
+  version: "0.1.7"
 ---
 
 # Reconcile prediction resolution
@@ -14,9 +14,9 @@ Separate the event outcome, oracle decision, recorded payout, redemption and rec
 
 ## Decision loop
 
-1. Resolve market ID, condition ID, version, outcome identifier and owner address. Confirm CTF `v1` versus PositionManager `v2`, chain, deployed ledger, collateral and proxy/funder ownership. Field presence alone is not a reliable version discriminator. Use [the official ledger references](references/settlement.md).
+1. Resolve market ID, condition ID, version, outcome identifier and owner address. Confirm CTF `v1` versus PositionManager `v2`, chain, deployed ledger, collateral and proxy/funder ownership. Field presence alone is not a reliable version discriminator. A Combo (V2 module 3: the top byte of its position ID is 3) has no Gamma market or order book, and `/v2/positions` leaves it out. List a wallet's Combos and their legs at `https://data-api.polymarket.com/v2/positions/combos?user=<wallet>`, following `next_cursor`. Go by `redeemable`: a Combo ready to redeem can still have `status` `OPEN`. Use [the official ledger references](references/settlement.md).
 2. Read the complete rules and resolution source. For UMA, distinguish proposed, challenged, escalated and finalized. Resolve the actual request and bond/challenge parameters from current state. For Chainlink TWAP, compare the specified feed and lookback at the start/end; do not substitute a spot or unrelated oracle price. Recheck additional context and ties.
-3. Verify finalized payout on the correct ledger at a recorded block. For CTF, read denominator and outcome numerators; zero denominator means unresolved. For V2, use current PositionManager resolution/payout reads and version-specific events. Do not transplant CTF reads to V2 or infer full payout from a binary label. Split payouts can exist; negative-risk rules differ.
+3. Verify finalized payout on the correct ledger at a recorded block. For CTF, read denominator and outcome numerators; zero denominator means unresolved. For V2, use current PositionManager resolution/payout reads and version-specific events. A Combo emits no `ConditionResolved`; read `getPayout(positionId, amount)` on PositionManager. Yes pays the product of its legs' payouts, so a redeemable Combo can pay less than $1 a share. A revert means unresolved; 0 means it lost. Do not transplant CTF reads to V2 or infer full payout from a binary label. Split payouts can exist; negative-risk rules differ.
 4. Read the holder's canonical balance and any pending redemption state. Calculate entitlement from the verified outcome fraction and actual holdings, identifying fee/rounding/collateral units. A claimable amount is not received collateral; do not double-count a redeemed token and its released backing.
 5. If a redemption hash or receipt was supplied, verify chain, success, canonical block/finality, ledger burn and collateral recipient/balance change. Automated redemption may exist: reconcile it before suggesting any new action. Index ERC-1155 transfers once, using lifecycle events as context rather than another balance change.
 6. Report resolved/unresolved/disputed, payout fraction, claimable/paid/unknown and evidence identifiers. If submission timed out, track the existing hash and owner state before recommending retry. Do not propose/dispute outcomes, sign messages, call redeem, or perform money movement during this research procedure.

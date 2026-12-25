@@ -25,7 +25,7 @@ those choices exist.
 | Action | Inputs and checks beyond network/account/market | Do not demand |
 | --- | --- | --- |
 | Entry or exposure increase | Side, order type, price bound, risk and aggregate limits, stop/invalidation, stressed fills, fees, leverage/margin, horizon and resulting protection | A provider subscription when equivalent tools are already available |
-| Reduce or close | Verified current side/size, requested fraction or quantity, reduce-only, worst exit price/slippage, fees, remainder protection and open-order interaction | A new entry signal or an invented risk-per-trade percentage |
+| Reduce or close | Verified current side/size, requested fraction or quantity, reduce-only (perps), worst exit price/slippage, fees, remainder protection and open-order interaction | A new entry signal or an invented risk-per-trade percentage |
 | Cancel | Exact live order ID/client ID and scope, whether it is protective or a parent, remaining exposure/protection and race with fills | Entry price, new notional, or a new stop-distance sizing calculation |
 | Modify or replace protection | Exact existing order, requested changed fields, current position, post-change risk, and replacement sequence | Rebuilding unrelated strategy settings |
 | Leverage or isolated margin | Current mode/value, exact requested mode/value or signed margin delta, balance and liquidation effect, aggregate risk | A fictitious entry order or order client ID for a non-order action |

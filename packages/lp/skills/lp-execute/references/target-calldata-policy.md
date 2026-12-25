@@ -10,7 +10,8 @@ Decode the outer selector and every nested call. Verify:
 
 - target and function are needed for the confirmed action
 - token addresses and token0/token1 order match the pool
-- recipient and refund address are the user's wallet unless explicitly confirmed otherwise
+- recipient and refund address are the user's wallet unless explicitly confirmed otherwise. In Uniswap v4 position actions, `0x0000000000000000000000000000000000000001` means the caller, so it passes when the user calls the PositionManager directly; `0x0000000000000000000000000000000000000002` is the PositionManager itself. Accept it only if the same batch then sweeps the tokens to the user; otherwise anyone can take them
+- a v3 or Slipstream `collect` to `0x0` pays the position manager. Accept it only if the same multicall then sends both tokens to the user with `unwrapWETH9` and `sweepToken`; otherwise anyone can take them
 - amounts, minimums, limits, ticks, fee, hook data, deadline, and native value match the plan
 - no unexpected transfer, permit, delegatecall, approval, arbitrary call, bridge, swap, sweep, unwrap, or fee recipient exists
 

@@ -20,13 +20,13 @@ Read `state`, `proposalSnapshot`, `proposalDeadline`, `clock` and `CLOCK_MODE` w
 
 ## Read voting and payload risk
 
-Inspect proposer/eligibility, voting power at the proposal snapshot, counting mode, quorum at the required historical timepoint and vote totals. Cactus GraphQL requires an API key; missing access does not prevent public contract reads through existing RPC. Avoid unsupported GraphQL fields and paginate indexed data.
+Inspect proposer/eligibility, voting power at the proposal snapshot, counting mode, quorum at the required historical timepoint and vote totals. A quorum of 0 usually means a wrong argument, not a met quorum. Optimism's Governor takes the proposal ID instead of a timepoint, and ZKsync's Governors take a timestamp; given a block number, both return 0 without failing. On Optimism a 0 for the right proposal ID is real only for an optimistic proposal, which passes unless enough votes are against it. Cactus GraphQL requires an API key; missing access does not prevent public contract reads through existing RPC. Avoid unsupported GraphQL fields and paginate indexed data.
 
 Decode every target call, value and delegate/upgrade/permission change. Resolve recipient, affected contract, implementation and cross-chain dependencies. Compare payload with the description and identify any mismatch before preparing a vote or execution handoff. Passing quorum is a voting result, not proof the payload is safe or executed.
 
 ## Track queue, readiness and execution
 
-Resolve the actual Timelock role/delay and whether this Governor requires a queue. Read queue/ETA, cancellation and readiness state. A succeeded proposal can still be unqueued, delayed or canceled. Permissionless method availability does not grant user authority to execute it.
+Resolve the actual Timelock role/delay and whether this Governor requires a queue. Read queue/ETA, cancellation and readiness state. A succeeded proposal can still be unqueued, delayed or canceled. If the Timelock's `GRACE_PERIOD()` returns a value (14 days on Compound and Uniswap), also give the deadline: execution must happen before ETA plus that period, or `state` becomes `Expired` and a new proposal is needed. OpenZeppelin's `TimelockController` never expires a queued proposal, so give no deadline there. For any other timelock, check its code before giving or ruling out a deadline. Permissionless method availability does not grant user authority to execute it.
 
 Return the exact unsigned action and required value only within requested scope. For an executed proposal inspect receipt/events and affected contract state. Cross-chain messages can leave destination work pending after source execution. If a send or queue response is ambiguous, reconcile the original proposal/operation identity before repeating.
 

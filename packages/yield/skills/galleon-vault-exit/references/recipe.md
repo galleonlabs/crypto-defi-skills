@@ -32,7 +32,7 @@ cast call "$VAULT" 'maxWithdraw(address)(uint256)' "$OWNER" --from "$CALLER" --r
 cast call "$VAULT" 'maxRedeem(address)(uint256)' "$OWNER" --from "$CALLER" --rpc-url "$RPC_URL" --block "$BLOCK"
 ```
 
-Some implementations do not compute these limits: Morpho Vault V2 always returns 0, while Symbiotic Core V2 and Ethena sUSDe return the full balance even when an exit would revert. For those, simulate the exact exit from the holder instead. Otherwise choose the smaller supported portion in the requested unit. Then use exactly one corresponding preview with raw `ASSETS` or `SHARES` for that portion:
+Some implementations do not compute these limits: Morpho Vault V2 always returns 0 and Maple's syrup tokens nearly always do, while Symbiotic Core V2 and Ethena sUSDe return the full balance even when an exit would revert. For those, simulate the exact exit from the holder instead (on Maple, `requestRedeem(shares, owner)`). Otherwise choose the smaller supported portion in the requested unit. Then use exactly one corresponding preview with raw `ASSETS` or `SHARES` for that portion:
 
 ```sh
 cast call "$VAULT" 'previewWithdraw(uint256)(uint256)' "$ASSETS" --from "$CALLER" --rpc-url "$RPC_URL" --block "$BLOCK"
@@ -40,6 +40,8 @@ cast call "$VAULT" 'previewRedeem(uint256)(uint256)' "$SHARES" --from "$CALLER" 
 ```
 
 For example, a 1,000-share request with a 400-share limit leaves 600 shares outside the supported portion. A full-size preview of 1,089 assets cannot price the partial exit. A separate `previewRedeem(400)` returning 435.6 assets supports that estimate, subject to the recorded block, simulation and any required slippage guard.
+
+`eth_call` on `redeem` returns only the amount the vault reports. To see whether the asset arrives, use `eth_simulateV1` where the RPC supports it, with `balanceOf(receiver)` on the asset before and after the exit.
 
 ## Asynchronous claim state
 

@@ -18,7 +18,7 @@ Resolve chain, deployed product/version, stream or campaign identity, exact toke
 
 Choose Flow for an open-ended rate/debt model; choose Lockup for prefunded linear, dynamic or tranched vesting. A campaign's claim and clawback policy is a separate module; a claimed stream may have its own Lockup rights. Do not convert a pause request into permanent termination.
 
-For creation, resolve deposit, exact rate/schedule, start/end/cliff, cancelability, transferability, withdrawal rights, total approved budget and any fee. Reuse already supplied terms. A past Flow start can create retroactive debt; a future start and `startTime: 0` are different intents. Read-only explanation needs no wallet connection.
+For creation, resolve deposit, exact rate/schedule, start/end/cliff, cancelability, transferability, withdrawal rights, total approved budget and any fee. Since Lockup v2.0 a linear stream pays nothing extra at the cliff unless `unlockAmounts.cliff` is set (`cliffUnlockPercentage` in a campaign); the rest then streams from the cliff to the end. Sablier's own cliff example leaves it at 0. For ordinary vesting set the share earned by then, such as 25% for a one-year cliff in four years, and show the user the amount. Reuse already supplied terms. A past Flow start can create retroactive debt; a future start and `startTime: 0` are different intents. Read-only explanation needs no wallet connection.
 
 ## Compute the actual obligation
 

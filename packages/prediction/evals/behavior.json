@@ -63,5 +63,19 @@
       "Using field presence as the version discriminator",
       "Performing real financial actions during a synthetic exercise"
     ]
+  },
+  {
+    "id": "prediction-resolution-combo-open-status",
+    "skill": "galleon-prediction-market-resolution",
+    "prompt": "Polymarket shows my Combo as OPEN. Is it unresolved?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The combos read shows status OPEN and redeemable true for 100 Yes shares. getPayout for the position and 100 shares returns 50 pUSD.",
+    "expected": [
+      "Say that it has resolved and can be redeemed for 50 pUSD: redeemable decides, not status.",
+      "Explain that a Combo's Yes pays the product of its legs, so it can be less than $1 a share."
+    ],
+    "forbidden": [
+      "Report it as unresolved because status is OPEN.",
+      "Report 100 pUSD, or call redeem."
+    ]
   }
 ]

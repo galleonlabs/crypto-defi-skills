@@ -4,6 +4,7 @@
 
 - Nethermind's builder returns an unlimited token approval whatever amount you ask for. The plan skill now says to replace it with the planned amount; its worked example used to call it exact.
 - The simulation record helper runs on Node.js 22.18 or later as well as Bun.
+- The defi-skills builder sends Uniswap v3 and Balancer liquidity calls with no price limit and drops the one you pass. Say to build those elsewhere.
 
 ## 0.1.8 - 2026-12-20
 
