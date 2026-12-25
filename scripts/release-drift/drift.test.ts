@@ -141,6 +141,20 @@ describe("git inspection", () => {
     expect(report.packs[0]?.changed).toEqual(["packages/loud/skills/demo/SKILL.md"]);
     expect(report.packs[0]?.unpublished).toEqual(["packages/loud/evals/routing.json"]);
   });
+
+  test("reports drift when a published file moves into an unpublished folder", async () => {
+    const root = await repo();
+    await writePack(root, "moved", "moved-skills", "0.1.0", "stable");
+    await writeFileIn(root, "packages/moved/skills/demo/check.test.ts", "// ships with the skill\n");
+    await mkdir(resolve(root, "packages/moved/test"), { recursive: true });
+    commitAll(root, "release");
+    tag(root, "moved-skills@0.1.0");
+    run(root, ["git", "mv", "packages/moved/skills/demo/check.test.ts", "packages/moved/test/check.test.ts"]);
+    commitAll(root, "stop shipping the test");
+    const report = inspectPacks(root, [pack("moved", "moved-skills", "0.1.0")]);
+    expect(report).toMatchObject({ drift: 1 });
+    expect(report.packs[0]?.changed).toEqual(["packages/moved/skills/demo/check.test.ts"]);
+  });
 });
 
 function pack(id: string, name: string, version: string) {

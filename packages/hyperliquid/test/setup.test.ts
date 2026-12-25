@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { cp, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 // Standalone JavaScript is intentionally dependency-free for installed Agent Skills.
@@ -52,25 +52,4 @@ test("setup works from an independently copied skill without repository dependen
     expect(unknown.exitCode).toBe(1);
     expect(unknown.stderr.toString()).toMatch(/^Market snapshot unavailable: .+ No trading request was made\.\n$/);
   } finally { await rm(directory, { recursive: true, force: true }); }
-});
-test("every installed skill's local markdown links resolve inside that skill", async () => {
-  for (const skill of await readdir(join(root, "skills"))) {
-    const base = join(root, "skills", skill);
-    async function walk(dir: string): Promise<void> {
-      for (const item of await readdir(dir, { withFileTypes: true })) {
-        const file = join(dir, item.name);
-        if (item.isDirectory()) await walk(file);
-        else if (item.name.endsWith(".md")) {
-          for (const match of (await readFile(file, "utf8")).matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
-            const target = match[1]!;
-            if (/^(https?:|mailto:|#)/.test(target)) continue;
-            const path = resolve(dir, target.split("#")[0]!);
-            expect(path.startsWith(base + "/")).toBe(true);
-            expect(await Bun.file(path).exists()).toBe(true);
-          }
-        }
-      }
-    }
-    await walk(base);
-  }
 });

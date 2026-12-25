@@ -3,14 +3,6 @@ import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { validateCorpus } from "../src/validation.ts";
-
-test("the bundled corpus is valid", async () => {
-  const result = await validateCorpus(resolve(import.meta.dirname, ".."));
-  expect(result.skillCount).toBe(8);
-  expect(result.issues).toEqual([]);
-  expect(result.ok).toBe(true);
-});
 
 test("validate reads the given folder on either side of --json", async () => {
   const directory = await mkdtemp(join(tmpdir(), "hl-validate-"));

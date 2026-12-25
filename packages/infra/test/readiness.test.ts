@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, jest, test } from "bun:test";
 import { credentialPresence, diagnoseRpc, type Transport } from "../src/index.js";
 const now = 1_800_000_000_000;
 const url = "https://rpc.example/v2/private-secret?token=private-secret";
@@ -76,11 +76,17 @@ test("unresponsive transport times out without another request", async () => {
   let count = 0;
   let requestSignal: AbortSignal | null | undefined;
   const transport: Transport = async (_, init) => { count++; requestSignal = init?.signal; return new Promise<Response>(() => {}); };
-  const result = await diagnoseRpc({ rpcUrl: url, chainId: 1 }, transport, now);
-  expect(result).toEqual({ ok: false, code: "request_failed", requests: 1 });
+  jest.useFakeTimers();
+  try {
+    const pending = diagnoseRpc({ rpcUrl: url, chainId: 1 }, transport, now);
+    jest.advanceTimersByTime(4_999);
+    expect(requestSignal?.aborted).toBe(false);
+    jest.advanceTimersByTime(1);
+    expect(await pending).toEqual({ ok: false, code: "request_failed", requests: 1 });
+  } finally { jest.useRealTimers(); }
   expect(count).toBe(1);
   expect(requestSignal?.aborted).toBe(true);
-}, 7_000);
+});
 test("CLI failures never reproduce unknown secret-bearing arguments", async () => {
   const processResult = Bun.spawn([process.execPath, "src/cli.ts", "doctor", "--unknown-private-secret"], { cwd: import.meta.dir + "/..", stdout: "pipe", stderr: "pipe", env: { PATH: process.env.PATH ?? "" } });
   const [stdout, stderr, status] = await Promise.all([new Response(processResult.stdout).text(), new Response(processResult.stderr).text(), processResult.exited]);
