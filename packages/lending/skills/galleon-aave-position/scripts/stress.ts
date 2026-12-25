@@ -1,5 +1,7 @@
 // MIT, copyright Galleon Labs. Offline scenario arithmetic, not protocol simulation.
+import { realpathSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 export interface Scenario {
   collateralBase: string;
@@ -46,7 +48,12 @@ export function stress(input: Scenario) {
   };
 }
 const usage = "Usage: node scripts/stress.ts <scenario.json>\nOffline common-base Aave stress arithmetic; no network or wallet calls.\n";
-if (import.meta.main) {
+// import.meta.main does not work on Node 23.6 to 24.2, where the script would exit 0 without a word.
+function isMain(): boolean {
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]!) === fileURLToPath(import.meta.url); }
+  catch { return false; }
+}
+if (isMain()) {
   const args = process.argv.slice(2);
   if (args.length === 1 && (args[0] === "--help" || args[0] === "-h")) {
     process.stdout.write(usage);
@@ -55,7 +62,7 @@ if (import.meta.main) {
     process.exitCode = 1;
   } else {
     try {
-      process.stdout.write(`${JSON.stringify(stress(JSON.parse(await readFile(args[0]!, "utf8"))), null, 2)}\n`);
+      process.stdout.write(`${JSON.stringify(stress(JSON.parse((await readFile(args[0]!, "utf8")).replace(/^\uFEFF/, ""))), null, 2)}\n`);
     } catch (error) {
       const message = error instanceof SyntaxError || (error instanceof Error && error.message.startsWith("JSON Parse error"))
         ? "invalid JSON input"

@@ -1,7 +1,8 @@
 /** Copyright (c) 2026 Galleon Labs. MIT licensed; see ../LICENSE. */
 import { open } from "node:fs/promises";
-import { constants } from "node:fs";
+import { constants, realpathSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
 
 export const AREAS = [
   "controls",
@@ -889,7 +890,12 @@ export async function load(path: string): Promise<unknown> {
     await file.close();
   }
 }
-if (import.meta.main) {
+// import.meta.main does not work on Node 23.6 to 24.2, where the script would exit 0 without a word.
+function isMain(): boolean {
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]!) === fileURLToPath(import.meta.url); }
+  catch { return false; }
+}
+if (isMain()) {
   try {
     const [command, ...args] = process.argv.slice(2);
     let result: unknown;
