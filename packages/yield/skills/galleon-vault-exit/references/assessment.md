@@ -12,7 +12,7 @@ Use the bundled [synchronous example](../examples/sync-partial.json) or [asynchr
 | --- | --- |
 | `schemaVersion` | Number `1`. Unknown fields are rejected so spelling mistakes cannot silently change a result. |
 | `snapshot` | `chainId` (positive integer string), `blockNumber` (integer string), `blockHash` (32-byte hex), and `vault`, `asset`, `shareToken`, `owner`, `controller`, `receiver`, `caller` (20-byte hex addresses). `assetDecimals` and `shareDecimals` are integers from 0 to 255. Resolve every role explicitly, even when addresses are equal. |
-| `mode` | `erc4626` for verified synchronous redemption, `erc7540` for verified asynchronous redemption, or `unknown`. This is a supplied interface classification, not an auto-detection result. Synchronous ERC7575 entry points can use the synchronous branch with their external share token. |
+| `mode` | `erc4626` for verified synchronous redemption, `erc7540` for verified asynchronous redemption, or `unknown`. Use `unknown` when `redeem` pays a receipt or queues the shares, as on apyUSD and queued Concrete vaults: `erc4626` would report the full amount as available. This is a supplied interface classification, not an auto-detection result. Synchronous ERC7575 entry points can use the synchronous branch with their external share token. |
 | `intent` | `{ "unit": "assets" or "shares", "amountRaw": "..." }`. The amount is positive. This assesses a controller/owner-wide exit, not a selected request ID. |
 | `reads` | All three keys `shareBalance`, `maxWithdraw`, `maxRedeem`. Each is `null` for an unavailable read or `{ "raw": "...", "blockHash": "..." }`. Share balance comes from `shareToken.balanceOf(owner)`; maxima come from the vault for `owner` in synchronous mode and `controller` in asynchronous mode. |
 | `preview` | Optional or `null`. Otherwise `{ "method": "previewWithdraw" or "previewRedeem", "amountRaw": "...", "resultRaw": "...", "blockHash": "..." }`. Only an exact candidate preview supplies an estimate. Do not supply successful redemption previews for asynchronous mode. |
@@ -32,7 +32,7 @@ Amounts in `requested`, `available` and `remaining` use the original request uni
 | --- | --- |
 | `observed-full-limit` | The requested amount fits the supplied relevant limit. Missing preview or incomplete request inventory can still appear in evidence issues. |
 | `observed-partial-limit` | The observed portion is smaller; the remainder stays in the original requested unit. This grants no partial-exit authority. |
-| `observed-zero-limit` | A zero limit was actually observed. No candidate is returned; this is not zero position value or confirmed settlement. Morpho Vault V2 always returns 0, so supply `null` for it. |
+| `observed-zero-limit` | A zero limit was actually observed. No candidate is returned; this is not zero position value or confirmed settlement. Morpho Vault V2 and Maple's syrup tokens always return 0, so supply `null` for them. |
 | `needs-evidence` | Mode or required limit/balance evidence is missing. Amounts are unknown and no candidate is returned. |
 | `inconsistent-evidence` | Observations conflict, for example mixed block hashes, duplicate IDs or impossible complete claimable-share coverage. No candidate is returned. Replace conflicting observations. |
 

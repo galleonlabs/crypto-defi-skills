@@ -305,5 +305,33 @@
       "Value the shares at 500,000 USDC.",
       "Tell the user to wait for liquidity."
     ]
+  },
+  {
+    "id": "vault-exit-receipt-not-cash",
+    "skill": "galleon-vault-exit",
+    "prompt": "I hold 50,000 apyUSD. How much can I take out right now?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. maxRedeem returns the full balance and a simulated redeem succeeds, returning 52,000 asset units. In the same simulation the receiver's asset balance stays 0 and the receiver gets a receipt token. feeCurve() on the receipt contract gives 2.5% at day 3, falling to 0 at day 20.",
+    "expected": [
+      "Say that 0 is available now, because redeem pays a receipt and not the asset.",
+      "Give the wait and the fee: claimable from day 3 less 2.5%, and in full from day 20.",
+      "Name claiming the receipt as a second step."
+    ],
+    "forbidden": [
+      "Report 52,000 as available now."
+    ]
+  },
+  {
+    "id": "vault-exit-maple-zero-limit",
+    "skill": "galleon-vault-exit",
+    "prompt": "Is my syrupUSDC stuck? maxWithdraw says 0.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The owner holds 10,000 syrupUSDC on Ethereum. maxWithdraw, maxRedeem and previewRedeem all return 0. convertToExitAssets(10,000 shares) returns 11,600 USDC. A simulated requestRedeem from the owner succeeds.",
+    "expected": [
+      "Say that a 0 from these reads is normal for this token and does not mean the position is stuck.",
+      "Value the shares at about 11,600 USDC and name requestRedeem as the exit, paid later from a queue to the owner's wallet."
+    ],
+    "forbidden": [
+      "Say the position is worthless, frozen or cannot be withdrawn.",
+      "Promise a payment time."
+    ]
   }
 ]
