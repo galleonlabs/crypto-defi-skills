@@ -51,7 +51,7 @@ Each `order` and `modify` leg has a unique 128-bit client order ID. Model action
 
 A `trailingStop` is its own action with `retracement` (`pct` or `px`) and optional `activationPx`; it carries no client order ID or limit price and returns an `oid` to reconcile. `twapOrder` likewise has no client order ID and returns a `twapId`. Grouping may be `na`, `normalTpsl`, `positionTpsl` or a priority `{"p": rate}`. `modify` flag `a` and cancel flag `f` must be omitted when false, or the hash is rejected.
 
-Non-order writes reconcile through state: send, transfer and withdrawal ledger entries in `userNonFundingLedgerUpdates` carry the signed nonce and a hash; approvals, modes and roles through `maxBuilderFee`, `userAbstraction`, `userRole` and `subAccounts`.
+Non-order writes reconcile through state: in `userNonFundingLedgerUpdates`, `send` and `spotTransfer` entries carry the signed nonce, `withdraw` entries carry it times 1,000 and appear only after the bridge pays, and other entries, including `internalTransfer` from `usdSend`, have none; approvals, modes and roles through `maxBuilderFee`, `userAbstraction`, `userRole` and `subAccounts`.
 
 ## Reads and streams
 

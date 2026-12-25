@@ -19,14 +19,14 @@ Interpret top-level action rejection separately from per-order statuses. A batch
 
 ## Reconcile
 
-Use the catalog's verification reads. For orders: client order ID or order ID, detailed open orders, fills from the send window, positions, balances, leverage, and margin. For sends, transfers, withdrawals and staking: the `userNonFundingLedgerUpdates` entry carrying the signed nonce, plus both affected balances. Persist each observation and its time.
+Use the catalog's verification reads. For orders: client order ID or order ID, detailed open orders, fills from the send window, positions, balances, leverage, and margin. For sends, transfers, withdrawals, vaults and staking: the `userNonFundingLedgerUpdates` entry, plus both affected balances. `send` and `spotTransfer` entries carry the signed nonce. A `withdraw` entry appears only after the bridge has paid, with the signed nonce times 1,000 and the amount after the fee. Other entries, including `internalTransfer` from `usdSend`, have no nonce: match type, amount, destination and time. Persist each observation and its time.
 
 ## Unknown result
 
 A timeout, disconnect, 5xx, or exception after transmission means the action may have arrived.
 
 1. Do not resend.
-2. Query the action's identity (client order IDs; for a TWAP, its `twapId` in TWAP streams and slice fills; for a trailing stop, its `oid` in open orders; for other actions, ledger entries with its nonce) and the resulting account state.
+2. Query the action's identity (client order IDs; for a TWAP, its `twapId` in TWAP streams and slice fills; for a trailing stop, its `oid` in open orders; for other actions, the ledger entry described under Reconcile) and the resulting account state.
 3. If found, continue from the observed state.
 4. If absent, keep the result unknown. Negative reads do not prove non-arrival.
 5. Once the signed expiry has passed, repeat reconciliation. The original action is then incapable of late acceptance under the documented expiry rule.
