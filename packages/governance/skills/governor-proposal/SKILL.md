@@ -20,7 +20,7 @@ Read `state`, `proposalSnapshot`, `proposalDeadline`, `clock` and `CLOCK_MODE` w
 
 ## Read voting and payload risk
 
-Inspect proposer/eligibility, voting power at the proposal snapshot, counting mode, quorum at the required historical timepoint and vote totals. Cactus GraphQL requires an API key; missing access does not prevent public contract reads through existing RPC. Avoid unsupported GraphQL fields and paginate indexed data.
+Inspect proposer/eligibility, voting power at the proposal snapshot, counting mode, quorum at the required historical timepoint and vote totals. A quorum of 0 usually means a wrong argument, not a met quorum. Optimism's Governor takes the proposal ID instead of a timepoint, and ZKsync's Governors take a timestamp; given a block number, both return 0 without failing. On Optimism a 0 for the right proposal ID is real only for an optimistic proposal, which passes unless enough votes are against it. Cactus GraphQL requires an API key; missing access does not prevent public contract reads through existing RPC. Avoid unsupported GraphQL fields and paginate indexed data.
 
 Decode every target call, value and delegate/upgrade/permission change. Resolve recipient, affected contract, implementation and cross-chain dependencies. Compare payload with the description and identify any mismatch before preparing a vote or execution handoff. Passing quorum is a voting result, not proof the payload is safe or executed.
 
