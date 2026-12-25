@@ -14,7 +14,7 @@ Produce a route comparison or reconcile a single Relay request. Start recovery f
 
 ## Read a versioned quote
 
-Collect source/destination chains, exact currency identities, raw input or output amount, user, recipient and trade type. Use current `/quote/v3` in [reads](references/reads.md); `/quote`, `/quote/v2` and `/price` are deprecated and retire on 2027-02-23. `/quote/v3` requires a valid `x-api-key` from private configuration and answers 401 `UNAUTHORIZED_QUOTE` without one; respect the configured app limits. On 401/403 report missing access without changing account or payment scope.
+Collect source/destination chains, exact currency identities, raw input or output amount, user, recipient and trade type. Check the destination chain's own site for a closure notice: on 2026-12-25 Relay still listed Scroll and Eclipse as open, after both had announced they were closing. Use current `/quote/v3` in [reads](references/reads.md); `/quote`, `/quote/v2` and `/price` are deprecated and retire on 2027-02-23. `/quote/v3` requires a valid `x-api-key` from private configuration and answers 401 `UNAUTHORIZED_QUOTE` without one; respect the configured app limits. On 401/403 report missing access without changing account or payment scope.
 
 Preserve top-level requestId and every step in order. A quote can require signatures, approvals and transactions on different chains; inspect each step's kind and exact payer before handoff. Step ids can repeat, so tell steps apart by position and kind. Verify returned amount bounds, route, `fees`, `originGas` and expected duration. Keep native gas additional to input separate from fees already included in output.
 

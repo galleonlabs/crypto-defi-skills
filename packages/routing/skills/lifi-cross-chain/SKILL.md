@@ -14,7 +14,7 @@ Produce a route comparison with a minimum destination amount and a source-to-des
 
 ## Quote one exact intent
 
-Collect source/destination chain IDs, exact token addresses, raw input amount, sender, recipient, slippage fraction, maximum cost and deadline. Resolve destination gas needs separately from the bridged token. A USDC receipt cannot pay native gas by itself.
+Collect source/destination chain IDs, exact token addresses, raw input amount, sender, recipient, slippage fraction, maximum cost and deadline. Check the destination chain's own site for a closure notice: on 2026-12-25 LI.FI still quoted Scroll, whose public network was due to close on 6 January 2027. Resolve destination gas needs separately from the bridged token. A USDC receipt cannot pay native gas by itself.
 
 Use the official `/v1/quote` recipe in [recipes](references/recipes.md). Quote returns one executable Step with `transactionRequest`; broader `/advanced/routes` comparison yields route steps whose transaction data must be obtained through `/advanced/stepTransaction` when ready. Do not assume a route list already contains executable calldata or precompute later steps from stale balances.
 

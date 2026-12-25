@@ -23,7 +23,7 @@ Read `isBorrowCollateralized(account)` and `isLiquidatable(account)`, plus suppl
 
 Compound III uses `withdraw(baseToken, amount)` to remove base supply and then create debt if the withdrawal exceeds the positive base balance. If supply is 400 and withdrawal is 1,000, the new debt is about 600 before accrual, not 1,000. A new borrow must satisfy the configured minimum position size. Do not increase an amount merely to meet `baseBorrowMin` without authorization for the larger debt.
 
-Calculate two limits separately: borrow capacity from borrowCollateralFactor and liquidation capacity from liquidateCollateralFactor. Passing liquidation capacity is insufficient for a new borrow. Simulate the actual withdrawal to handle accrued indices, rounding and configuration exactly; an offchain budget alone is not acceptance.
+Calculate two limits separately: borrow capacity from borrowCollateralFactor and liquidation capacity from liquidateCollateralFactor. Passing liquidation capacity is insufficient for a new borrow. Simulate the actual withdrawal to handle accrued indices, rounding and configuration exactly; an offchain budget alone is not acceptance. If every collateral's `supplyCap` is 0, Compound is closing that market: plan repayment, not a new borrow. A vote can cut `liquidateCollateralFactor` to almost nothing and make nearly every loan liquidatable with no price move, as on Scroll USDC and Mantle USDe in November 2026.
 
 Repaying uses `supply(baseToken, amount)`. It reduces debt first; excess becomes base supply. Collateral supply is different and does not repay debt. An ERC20 approval permits supply, while Comet manager `allow` grants account-management authority. A direct self-action should not silently introduce a manager or Bulker approval.
 

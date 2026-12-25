@@ -10,6 +10,8 @@
 - Euler: read a falling liquidation limit and its target, and never send tokens to a derived sub-account address.
 - Kamino: divide the `Sf` amounts by 2^60.
 - Save: say how to install the SDK when it fails to load.
+- Aave: say how to spot a reserve with a fixed price, including every reserve on Scroll, Metis, ZKsync and Soneium.
+- Compound: say how to spot a market that is closing, where a vote can make nearly every loan liquidatable.
 
 ## 0.4.9 - 2026-12-20
 
