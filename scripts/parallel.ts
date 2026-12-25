@@ -19,13 +19,15 @@ export function capture(command: string, args: string[], cwd: string): Promise<{
 
 /**
  * Runs independent jobs a few at a time. Each returns its output, printed in one piece when it
- * finishes. A failure never hides the others: every job runs, then this throws naming those that failed.
+ * finishes; the start line names a job that hangs. A failure never hides the others: every job runs, then
+ * this throws naming those that failed.
  */
 export async function inParallel(jobs: { name: string; run: () => Promise<string> }[]): Promise<void> {
   const waiting = [...jobs];
   const failed: string[] = [];
   async function worker() {
     for (let job = waiting.shift(); job; job = waiting.shift()) {
+      process.stdout.write(`${job.name}: started\n`);
       try {
         process.stdout.write(`${job.name}: passed\n${await job.run()}`);
       } catch (error) {
