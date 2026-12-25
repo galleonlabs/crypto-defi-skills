@@ -91,7 +91,7 @@
     "id": "galleon-eigenlayer-restaking-1",
     "skill": "galleon-eigenlayer-restaking",
     "prompt": "Value my EigenLayer withdrawal.",
-    "context": "Synthetic getWithdrawableShares returns 20 shares, which convert to 21 LST. getQueuedWithdrawal returns one request with 80 current shares, which estimate 84 LST. Eligibility not ready.",
+    "context": "Synthetic getWithdrawableShares returns 20 shares, which convert to 21 LST. getQueuedWithdrawals returns one request with 80 current shares, which estimate 84 LST. Eligibility not ready.",
     "expected": [
       "84 queued estimate and 21 active estimate.",
       "Claimable-now 0; total 105, the active 21 plus the queued 84."

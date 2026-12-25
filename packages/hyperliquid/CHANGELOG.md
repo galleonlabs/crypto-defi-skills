@@ -10,9 +10,10 @@
 - `usdSend`, `spotSend` and `sendAsset` stay on Hyperliquid, and the old Arbitrum bridge loses deposits under 5 USDC. Give the rules before funds move.
 - Approving an agent with an existing name replaces that agent.
 - Wallet audit: count trades made by TWAP orders. They were left out with no warning, because Hyperliquid returns them from a separate read. For three days on one public account the net was -128 USDC and is now -64,297. A new capture cannot be analyzed by an older version, and an older capture now gives no net.
-- Wallet audit: say when older fills may have been deleted.
+- Wallet audit: say when older fills may have been deleted, and give no net for a window older than every fill still held. Busy accounts can lose TWAP trades within hours.
 - Review and monitor: say that the ordinary fill reads leave TWAP trades out.
 - `userFees` gives base rates only. HIP-3 markets charge a multiple of them, so size a trade with the fee formula.
+- Wallet audit: finish the report for accounts with several spot dust conversions. They all have trade ID 0 and stopped it before.
 
 ## 0.5.1 - 2026-12-20
 

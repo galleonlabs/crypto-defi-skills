@@ -141,6 +141,20 @@ test("TWAP trades count in PnL, fees and volume, and a capture without them has 
   expect(() => analyzeCapture(malformed)).toThrow();
 });
 
+test("capture pages TWAP rows and reads the oldest fills", async () => {
+  const page = manyFills().map((fill) => ({ fill: { ...fill, hash: `0x${"0".repeat(64)}` }, twapId: 7 }));
+  const other = mockFetch([[]]);
+  const c = await captureWallet(fixture.scope, { maxPages: 1, now: clock(), fetchImpl: (url: string, init: any) => JSON.parse(init.body).type === TWAP ? new Response(JSON.stringify(page)) : other(url, init) });
+  const r = analyzeCapture(c);
+  expect(r.outcome.fillCount).toBe(500); expect(r.coverage.gaps).toEqual([`${TWAP}: page-budget`]);
+});
+
+test("spot dust conversions share trade ID 0 and do not stop the report", () => {
+  const c = copy(); change(c, "userFillsByTime", (rows) => { for (const oid of [999101, 999102]) rows.push({ ...rows[0], coin: "@230", tid: 0, oid }); });
+  const r = analyzeCapture(c);
+  expect(r.outcome.observedNetUsdc).toBe("34.75"); expect(r.coverage.excluded.fillCount).toBe(4);
+});
+
 test("a full read of the oldest fills that starts inside the window reports possible deletions", () => {
   const audit = (type: string, count: number, time: number) => {
     const c = copy(); const e = c.evidence.find((e: any) => e.type === type && JSON.parse(e.requestText).startTime === 0);
@@ -148,6 +162,10 @@ test("a full read of the oldest fills that starts inside the window reports poss
     const r = analyzeCapture(c); expect(r.outcome.observedNetUsdc).toBe("34.75"); return r.coverage.gaps;
   };
   const { startTime } = fixture.scope;
+  // Fills held only from after the window give no net.
+  const late = copy(); const e = late.evidence.find((e: any) => e.type === TWAP && JSON.parse(e.requestText).startTime === 0);
+  e.responseText = JSON.stringify(Array.from({ length: 2000 }, () => ({ fill: { time: fixture.scope.endTime + 1 } }))); e.responseSha256 = sha256(e.responseText);
+  const lost = analyzeCapture(late); expect(lost.outcome.observedNetUsdc).toBeNull(); expect(renderReport(lost)).toContain("read the gaps below first");
   for (const type of ["userFillsByTime", TWAP]) {
     expect(audit(type, 2000, startTime + 1)).toEqual([expect.stringContaining(`${type}: the oldest fill still held is from ${new Date(startTime + 1).toISOString()}`)]);
     expect(audit(type, 2000, startTime)).toEqual([]);
