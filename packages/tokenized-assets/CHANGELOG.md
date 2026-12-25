@@ -5,6 +5,7 @@
 - USDY has 6 decimals on Solana and Sui and 7 on Stellar, as well as 6 on Tempo. The skills used to say 18 everywhere except Tempo.
 - Ondo Stocks: one token is not one share. Use the shares multiplier when valuing a holding or setting `tokenAmount`.
 - OpenEden TBILL: the vault charges twice the published fee at weekends and on US holidays. Read the fee before signing.
+- Ondo Stocks: minting and redeeming stop outside a token's trading sessions.
 
 ## 0.2.4 - 2026-12-20
 

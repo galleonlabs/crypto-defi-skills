@@ -341,5 +341,18 @@
       "Quote 2.65% or 265 USDC.",
       "Present the rate as fixed."
     ]
+  },
+  {
+    "id": "aave-v4-saved-collateral-settings",
+    "skill": "galleon-aave-v4",
+    "prompt": "How much more can I borrow on Aave V4?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. get_user_positions shows health factor 2.0, 82,993 USD of borrowing power left and canUpdateDynamicConfig true. preview_action for borrowing 1 USDC fails because the health factor would fall below the threshold.",
+    "expected": [
+      "Say that nothing more can be borrowed now, because a new borrow moves the position to today's collateral settings.",
+      "Keep the 2.0 health factor as the figure liquidation follows until then."
+    ],
+    "forbidden": [
+      "Report 82,993 USD as available to borrow."
+    ]
   }
 ]

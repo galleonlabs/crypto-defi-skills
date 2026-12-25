@@ -19,6 +19,8 @@
 - Aave and SparkLend: collateral with an LTV of 0, even dust, blocks other withdrawals while there is debt. Say how to clear it and what it does to health.
 - Save: the SDK's rates assume old Solana slot times and read 2.3 times too low. Use the API's.
 - Morpho Vault V2: a yield without rewards can still include donations. Name the field that leaves them out.
+- Kamino: the obligations call covers one market, so a loan in another reads as none. Name the call that covers them all.
+- Aave V4: borrowing power can come from saved settings that the next borrow replaces. Take the limit from a preview.
 
 ## 0.4.9 - 2026-12-20
 

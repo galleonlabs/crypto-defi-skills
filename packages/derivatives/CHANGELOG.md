@@ -12,6 +12,7 @@
 - Say in the broad skill too that Jupiter's Beta markets are separate from the ones its CLI reads.
 - GMX: read the price limit from the payload being signed. TWAP and stop-loss orders have none, and a stop entry can be built so that it cannot fill.
 - Boros: slippage is in APR points, not a share of the rate.
+- GMX: gold, oil and stock markets charge more and liquidate sooner outside US market hours. Give both liquidation prices for a position held past the close.
 
 ## 0.2.7 - 2026-12-20
 
