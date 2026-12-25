@@ -14,6 +14,8 @@
 - Review and monitor: say that the ordinary fill reads leave TWAP trades out.
 - `userFees` gives base rates only. HIP-3 markets charge a multiple of them, so size a trade with the fee formula.
 - Wallet audit: finish the report for accounts with several spot dust conversions. They all have trade ID 0 and stopped it before.
+- Wallet audit: name the HIP-3, spot and outcome activity that the net leaves out, in the report, the JSON result and the terminal line. A wallet that trades only there used to read as 0 with no note.
+- The sign of a position's `cumFunding` is the opposite of `userFunding`.
 
 ## 0.5.1 - 2026-12-20
 

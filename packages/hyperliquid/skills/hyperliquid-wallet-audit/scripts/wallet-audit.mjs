@@ -3,7 +3,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { existsSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { analyzeCapture, captureWallet, renderReport } from "./audit-engine.mjs";
+import { analyzeCapture, captureWallet, excludedNote, renderReport } from "./audit-engine.mjs";
 
 function parse(args) {
   const result = new Map();
@@ -83,8 +83,8 @@ Exit 0: report produced, including explicit partial coverage. Exit 1: invalid in
   try { report = analyzeCapture(capture); }
   catch (error) { if (command === "capture") await persist(out, capture, null); throw error; }
   await persist(out, capture, report);
-  const result = { ok: true, source: report.source, coverage: report.coverage.status, completeWindow: report.coverage.completeWindow, observedNetUsdc: report.outcome.observedNetUsdc, files: { capture: join(out, "capture.json"), report: join(out, "report.json"), markdown: join(out, "report.md"), evidence: join(out, "evidence") } };
-  process.stdout.write(flags.has("json") ? `${JSON.stringify(result, null, 2)}\n` : `Audit written: ${result.files.markdown}\nCoverage: ${result.coverage}; complete window unverified. Observed net: ${result.observedNetUsdc ?? "unavailable"} USDC (${result.source}).\n`);
+  const result = { ok: true, source: report.source, coverage: report.coverage.status, completeWindow: report.coverage.completeWindow, observedNetUsdc: report.outcome.observedNetUsdc, excluded: report.coverage.excluded, files: { capture: join(out, "capture.json"), report: join(out, "report.json"), markdown: join(out, "report.md"), evidence: join(out, "evidence") } };
+  process.stdout.write(flags.has("json") ? `${JSON.stringify(result, null, 2)}\n` : `Audit written: ${result.files.markdown}\nCoverage: ${result.coverage}; complete window unverified. Observed net: ${result.observedNetUsdc ?? "unavailable"} USDC (${result.source}).\n${result.excluded.coins.length ? `${excludedNote(result.excluded)}\n` : ""}`);
   return result;
 }
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {

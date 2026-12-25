@@ -17,6 +17,8 @@
 - LI.FI: some fees are paid on top of the quoted amount, usually in native currency. Count them when comparing routes.
 - Relay: say where a deposit waits, and who can withdraw it, when no refund arrives.
 - Jupiter: price impact is a percentage in one field and a fraction in another. Relay: send the user's slippage limit, or 2% is allowed.
+- CCTP: follow a deposit to Hyperliquid to the account it credits, and say how to address one.
+- Relay: a deposit-address order can move to a new request ID, so the first one can stay at `waiting`.
 
 ## 0.6.3 - 2026-12-20
 

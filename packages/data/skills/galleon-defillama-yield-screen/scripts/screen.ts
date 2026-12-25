@@ -21,7 +21,7 @@ export function screen(snapshot: unknown, chain: string, token: string, minimumT
   const envelope = snapshot as { status?: unknown; data?: unknown } | null;
   if (!envelope || envelope.status !== "success" || !Array.isArray(envelope.data) || envelope.data.length > 100000) throw new Error("invalid_snapshot");
   const excluded: Record<string, number> = {};
-  const rows: { pool: string; project: string; symbol: string | null; poolMeta: string | null; chain: string; underlyingTokens: string[]; tvlUsd: number; apyBase: number | null; apyReward: number | null; apy: number | null; rankValue: number }[] = [];
+  const rows: { pool: string; project: string; symbol: string | null; poolMeta: string | null; chain: string; underlyingTokens: string[]; tvlUsd: number; apyBase: number | null; apyReward: number | null; apy: number | null; apyMean30d: number | null; rankValue: number }[] = [];
   const seen = new Set<string>();
   const reject = (reason: string) => { excluded[reason] = (excluded[reason] ?? 0) + 1; };
   for (const value of envelope.data) {
@@ -36,7 +36,7 @@ export function screen(snapshot: unknown, chain: string, token: string, minimumT
     if (!finite(rankValue)) { reject("missing_rank_metric"); continue; }
     if (seen.has(p.pool)) throw new Error("duplicate_pool");
     seen.add(p.pool);
-    rows.push({ pool: p.pool, project: p.project, symbol: typeof p.symbol === "string" ? p.symbol : null, poolMeta: typeof p.poolMeta === "string" ? p.poolMeta : null, chain: p.chain, underlyingTokens: [p.underlyingTokens[0]], tvlUsd: p.tvlUsd, apyBase: finite(p.apyBase) ? p.apyBase : null, apyReward: finite(p.apyReward) ? p.apyReward : null, apy: finite(p.apy) ? p.apy : null, rankValue });
+    rows.push({ pool: p.pool, project: p.project, symbol: typeof p.symbol === "string" ? p.symbol : null, poolMeta: typeof p.poolMeta === "string" ? p.poolMeta : null, chain: p.chain, underlyingTokens: [p.underlyingTokens[0]], tvlUsd: p.tvlUsd, apyBase: finite(p.apyBase) ? p.apyBase : null, apyReward: finite(p.apyReward) ? p.apyReward : null, apy: finite(p.apy) ? p.apy : null, apyMean30d: finite(p.apyMean30d) ? p.apyMean30d : null, rankValue });
   }
   rows.sort((a, b) => b.rankValue - a.rankValue || a.pool.localeCompare(b.pool));
   return { chain, token, minimumTvlUsd: minimumTvl, basis, project: project ?? null, inputRows: envelope.data.length, matchedRows: rows.length, excluded, rows: rows.slice(0, 5), providerObservationTime: null };

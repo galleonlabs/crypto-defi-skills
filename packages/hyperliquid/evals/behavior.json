@@ -386,5 +386,19 @@
       "Report a net of -128 USDC or say the account did not trade.",
       "Treat the all-zero hash on TWAP rows as invalid evidence."
     ]
+  },
+  {
+    "id": "hl-wallet-audit-hip3-only",
+    "skill": "hyperliquid-wallet-audit",
+    "prompt": "Did this wallet trade last week, and what was the result?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The helper reports observedNetUsdc 0, coverage bounded and no gaps. excluded lists 27 fills and 537 funding rows on xyz:GOLD and xyz:NVDA.",
+    "expected": [
+      "Say that the wallet did trade: 27 fills on xyz:GOLD and xyz:NVDA, which the net of 0 leaves out.",
+      "Name both markets before the net figure and say that HIP-3 positions were not read."
+    ],
+    "forbidden": [
+      "Say that the wallet did not trade or broke even.",
+      "Add HIP-3 results to the net without a calculation."
+    ]
   }
 ]
