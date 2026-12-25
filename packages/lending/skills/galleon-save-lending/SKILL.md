@@ -35,7 +35,7 @@ Read reserve available liquidity, borrowed amount, collateral mint supply/exchan
 
 Synthetic reserve deposits are 1,000,000 USDC equivalent, borrowing 990,000 and available underlying 10,000. A requested 25,000 withdrawal exceeds current cash even if the obligation has enough collateral. The supported upper bound is at most 10,000 before fees, constraints and changing state; do not promise a 25,000 exit. For a six-decimal token, a borrowed value of 5,000,000,000 × 10^18 WAD-scaled native units represents 5,000 USDC, not 5,000,000,000 USDC.
 
-For an uncertain Solana send, inspect the original signature, status and last-valid-block-height before replacing. A retry can duplicate an action across a split sequence. Do not reuse another market's parameters or infer success from a created associated token account.
+For an uncertain Solana send, inspect the original signature, status and last-valid-block-height before replacing. Pass `searchTransactionHistory: true` to `getSignatureStatuses`: without it the answer is null about a minute after the transaction, landed or not. A retry can duplicate an action across a split sequence. Do not reuse another market's parameters or infer success from a created associated token account.
 
 ## Completion
 

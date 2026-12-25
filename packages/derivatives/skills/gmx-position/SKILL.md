@@ -18,6 +18,8 @@ Collect chain, public account, market, side, collateral token, intended size and
 
 Read prices, market configuration, available trading capacity, current positions and orders. Confirm data age and JIT-aware capacity for the requested side/size. Measure collateral and margin with protocol math, retaining raw USD/token units. Include position fees, borrowing, signed funding, price impact, execution/keeper gas and any relay charges separately. A displayed leverage limit does not guarantee current capacity.
 
+Also read the user's GMX Account, a balance on Arbitrum that the position, order and wallet reads leave out. A close pays into it, not the wallet, when the order or trade record shows a `srcChainId` other than 0. For each token, call `getUint(keccak256(abi.encode(keccak256(abi.encode("MULTICHAIN_BALANCE")), account, token)))` on the DataStore `0xFD70de6b91282D8017aA4E741e9Ae325CAb992d8`. The user withdraws it in the GMX app, where received funding also waits to be claimed.
+
 Most commodity, stock and index markets, such as GOLD, WTIOIL and SPY, use stricter off-hours settings from their US market close until just after it reopens, and the API returns only the settings in force now. Fees rise, and GOLD, SILVER, WTIOIL and BRENTOIL positions are liquidated once the collateral left falls below 0.8% of position size instead of 0.5% (2026-12-25), so the liquidation price moves with no price change. For a position held past the close, also give the liquidation price at GMX's [off-hours figures](https://docs.gmx.io/docs/trading/tradfi-markets/).
 
 ## Bound the unsigned plan

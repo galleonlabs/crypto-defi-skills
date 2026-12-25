@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable agent instructions. Optional Zerion, DeBank, CoinGecko, DefiLlama and protocol reads require supported coverage and the user's own access. No custody, transaction execution or recurring scheduler is bundled.
 metadata:
   author: Galleon Labs
-  version: "0.2.5"
+  version: "0.2.6"
 ---
 
 # DeFi portfolio and treasury
@@ -21,9 +21,10 @@ Use [provider interfaces](references/providers.md) to fetch bounded account data
 ## Reconcile before aggregating
 
 - Identify each position by chain namespace/ID, account, exact token or native-asset identity, protocol deployment, position ID and valuation block/time. Preserve provider IDs as opaque identifiers; a ticker or cross-chain logo is not a key.
-- Represent quantities as base-unit integers plus decimals, or exact decimal strings. Keep conversion rates, units and sources. Avoid binary float rounding when reconciling raw balances or debt.
+- Represent quantities as base-unit integers plus decimals, or exact decimal strings. Keep conversion rates, units and sources. Avoid binary float rounding when reconciling raw balances or debt. On Solana, tokenized stocks and other mints with `scaledUiAmountConfig` have a display multiplier. In a balance read, `uiAmountString` includes it and the raw amount does not. Nor does `uiAmountString` in a transaction's token balances. Value `uiAmountString` at Jupiter's `usdPrice`: CoinGecko and DefiLlama price some of these tokens, such as Ondo's, per raw token.
 - Classify wallet holdings, supplied collateral, borrowed liabilities, LP/vault shares, staking/restaking receipts, locked positions, pending withdrawals/bridges and unclaimed rewards separately.
 - Choose a valuation representation: receipt shares or their attributable underlying exposure. Never add both to equity. Break an LP position into underlying exposures for allocation without also counting its total value again. Reconcile provider overlap and internal account transfers.
+- On some chains the gas coin is also a token, and `eth_getBalance` and the token's `balanceOf` return the same money: USDC on Arc and USDT0 on Stable (18 decimals native, 6 as a token), CELO on Celo, POL on Polygon. Count it once; if unsure, compare both reads for a few funded accounts at one block. A wrapped coin such as WETH is separate money. One transfer can also appear twice in history, as native value plus a token log or as two logs on Arc; record one flow.
 - Show gross assets, debt and net equity. Keep leverage/notional exposure separate from equity; a derivative's notional is not cash value. Price stablecoins from evidence rather than assuming a dollar peg.
 
 For receipt tokens, debt, pending states and performance calculations, apply [accounting rules](references/accounting.md). Corroborate material quantities and time-sensitive risk with chain or protocol state at a recorded block. Market APIs provide marks; they do not establish custody or immediate exit proceeds.

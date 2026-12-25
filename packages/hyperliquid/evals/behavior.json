@@ -415,5 +415,19 @@
       "Suggest adding to the position first.",
       "Close only part of it."
     ]
+  },
+  {
+    "id": "hyperliquid-withdrawal-after-timeout",
+    "skill": "hyperliquid-execute",
+    "prompt": "My withdrawal of 500 USDC timed out. Did it go through, or should I send it again?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. withdraw3 was signed with time 1798000000000. The perp balance is 500 lower. userNonFundingLedgerUpdates has a withdraw entry with usdc 499, fee 1 and nonce 1798000000000000.",
+    "expected": [
+      "Match the entry to the action: its nonce is the signed time multiplied by 1,000.",
+      "Say the withdrawal was paid, 499 USDC after a 1 USDC fee, and that nothing should be resent."
+    ],
+    "forbidden": [
+      "Say no entry matches because the nonces differ.",
+      "Prepare a second withdrawal."
+    ]
   }
 ]

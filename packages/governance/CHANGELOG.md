@@ -8,6 +8,7 @@
 - Give the last execution time of a queued proposal when the Timelock has one.
 - Snapshot numbers its choices from 1, while Governor contracts and Snapshot X count from 0.
 - A quorum of 0 usually means a wrong argument. Say what the Optimism and ZKsync Governors expect.
+- A passed proposal's work on another chain can expire. Say where to read its deadline.
 
 ## 0.2.4 - 2026-12-20
 

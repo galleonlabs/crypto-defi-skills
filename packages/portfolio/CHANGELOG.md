@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6 - 2026-12-25
+
+- Count a gas coin that is also a token once, such as USDC on Arc or CELO on Celo.
+- Value tokenized stocks on Solana with their display multiplier. Without it a holding could read ten times too low or too high.
+
 ## 0.2.5 - 2026-12-13
 
 - Tighten README and skill wording, and point redirected documentation links at their current URLs.

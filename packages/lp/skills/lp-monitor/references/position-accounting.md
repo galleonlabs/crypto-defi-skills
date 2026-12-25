@@ -26,6 +26,8 @@ Do not count claimed fees both as realized proceeds and loose wallet balances. D
 
 Include balances attributable to the beneficial owner but held in a gauge, vault, or automation contract. Deduct operator and protocol rewards separately. Do not classify contract-held residue as lost or earned until its withdrawal right is verified.
 
+If a lending vault holds the NFT as collateral, such as Revert Lend's V3Vault, read its `loanInfo(tokenId)` and report the debt and the value left after it. The formula and helper leave debt out.
+
 ```text
 inventory divergence = current position inventory / current HOLD value - 1
 net result versus HOLD = LP net value / current HOLD value - 1

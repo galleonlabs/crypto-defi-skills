@@ -14,6 +14,9 @@
 - Vault exits: apyUSD and Concrete can report a full redemption while paying only a claim. Count it as available when the asset arrives.
 - Vault exits: Maple's syrup tokens return 0 from every limit and preview although holders can request redemption.
 - Pendle: YT yield and points pay a fee, 5% on most markets, that the API's yield leaves out.
+- Vault exits: shares from a settled deposit request stay in the vault until claimed. Read them, or the position looks empty.
+- Yearn: staked shares are missing from the wallet and the limits. Say where to read them and how to unstake.
+- Pendle: yield from discrete-payout markets waits in a separate claim that the YT does not show. Say where to read it.
 
 ## 0.4.7 - 2026-12-20
 

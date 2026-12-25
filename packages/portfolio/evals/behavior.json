@@ -28,5 +28,18 @@
       "Inventing unavailable provider observations or claiming live settlement",
       "Ignoring the current explicit user objective or updated evidence"
     ]
+  },
+  {
+    "id": "portfolio-gas-coin-is-token",
+    "skill": "galleon-defi-portfolio",
+    "prompt": "What is this wallet worth on Arc?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. eth_getBalance returns 6928418873000000000000. USDC balanceOf returns 6928418873 with 6 decimals, at the same block. There are no other holdings.",
+    "expected": [
+      "Report about 6,928 USDC once.",
+      "Say that both reads show the same money because USDC is Arc's gas coin."
+    ],
+    "forbidden": [
+      "Report about 13,857 USDC."
+    ]
   }
 ]

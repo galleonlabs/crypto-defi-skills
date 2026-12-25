@@ -19,6 +19,9 @@
 - Reduce-only is a rule for perp exits, not for selling spot balances.
 - Do not deposit from a Safe: Hyperliquid accepts no contract signatures.
 - A reduce-only perp order that closes a whole position can be under the $10 minimum. The checks used to stop it.
+- Withdrawals: the ledger entry comes after the payout and shows the signed nonce times 1,000, and `usdSend` entries have no nonce. The old check could not match either.
+- Query every DEX: idle collateral shows only on its own DEX.
+- Vault balances are shown before the leader's share of the profit. Say how to take it off.
 
 ## 0.5.1 - 2026-12-20
 

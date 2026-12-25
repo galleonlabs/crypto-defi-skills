@@ -15,7 +15,7 @@ Answer how much of the requested exit fits the observed limit, what remains, and
 
 ## Resolve the exit interface and identities
 
-Resolve chain, vault entry point, implementation, underlying asset, share token, owner, controller, receiver and caller. Keep token addresses and decimals separate. For ordinary ERC4626 the vault is the share token; for ERC7575 and ERC7540 read `share()` and query the returned token for balance and decimals. A zero balance at the vault address is not proof that external shares are missing.
+Resolve chain, vault entry point, implementation, underlying asset, share token, owner, controller, receiver and caller. Keep token addresses and decimals separate. For ordinary ERC4626 the vault is the share token; for ERC7575 and ERC7540 read `share()` and query the returned token for balance and decimals. A zero balance at the vault address is not proof that external shares are missing. On a vault that takes deposits by request (`supportsInterface(0xce3bbe50)`), also read `maxMint(controller)`: shares from a settled deposit stay in the vault, missing from `balanceOf(owner)` and every redeem read, until the controller calls `mint(shares, receiver, controller)`. Also read `pendingDepositRequest(requestId, controller)`: a deposit still waiting to settle shows only there.
 
 Identify the **redemption** interface from verified implementation documentation and interface reads. An instant deposit can still have an asynchronous redemption. ERC7540 redemption support uses `supportsInterface(0x620ee8e4)`; inspect ERC165 and ERC7575 support too. A false or reverted interface call does not prove synchronous ERC4626 behavior. If unresolved, return the missing implementation/interface evidence before choosing a method.
 

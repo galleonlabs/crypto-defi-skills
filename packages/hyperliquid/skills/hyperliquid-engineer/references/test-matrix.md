@@ -28,7 +28,7 @@
 ## Non-order actions
 
 - every allowlisted action maps to one signing scheme and signer; an API wallet offered for an owner-only action fails before signing
-- send, transfer and withdrawal reconciled by ledger nonce and hash; unknown result resolved only after the nonce window or a `noop` on the same signer and nonce
+- send, transfer and withdrawal reconciled by the ledger rules in [API invariants](api-invariants.md); unknown result resolved only after the nonce window or a `noop` on the same signer and nonce
 - `agentSendAsset` with a destination other than the source is rejected
 - staking queue and lock-up, vault lock-up and leader minimum, sub-account ownership
 - outcome split, merge, merge-question and negate amounts, including `null` as max only when approved

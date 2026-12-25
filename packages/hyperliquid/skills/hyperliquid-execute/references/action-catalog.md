@@ -51,11 +51,11 @@ User-signed actions do not accept `expiresAfter`. Use the nonce-window bound in 
 
 | Action | Identity | Verify | Action-specific preconditions |
 | --- | --- | --- | --- |
-| `usdSend`, `spotSend` | `time` nonce, ledger `hash` | `userNonFundingLedgerUpdates` entry with that nonce, both balances | Recipient exists and is user-supplied; token is `name:tokenId` from `spotMeta`; HyperEVM transfers use the destination named in current docs |
+| `usdSend`, `spotSend` | `time` nonce, ledger `hash` | `spotSend`: ledger `spotTransfer` entry with that nonce. `usdSend`: ledger `internalTransfer` entry, which has no nonce, so match amount, destination and time. Both balances | Recipient exists and is user-supplied; token is `name:tokenId` from `spotMeta`; HyperEVM transfers use the destination named in current docs |
 | `sendAsset` | `nonce`, ledger `hash` | ledger `send` entry, source and destination DEX or spot balances | `""` is the default perp DEX, `"spot"` is spot; only the collateral token moves to or from a perp DEX; `fromSubAccount` explicit |
 | `agentSendAsset` | `nonce`, ledger `hash` | same as `sendAsset` | Destination equals the source account |
 | `sendToEvmWithData` | `nonce`, ledger `hash` | ledger entry, then the destination chain receipt | Token is linked and the recipient contract implements the documented interface; the HyperEVM result is separate evidence |
-| `withdraw3` | `time` nonce, ledger `hash` | ledger `withdraw` entry, then the bridge payout on the destination chain | Current withdrawal fee and finality time from docs; destination is user-supplied |
+| `withdraw3` | `time` nonce | lower balance, then the payout on Arbitrum, then the ledger `withdraw` entry, whose `nonce` is `time` times 1,000 | Current withdrawal fee and finality time from docs; destination is user-supplied |
 | `usdClassTransfer` | `nonce`, ledger `hash` | spot and perp balances | Standard account mode only; unified and portfolio accounts have no separate balances to move |
 | `subAccountTransfer`, `subAccountSpotTransfer` | action digest, ledger `hash` | `subAccounts` balances and master balances | Sub-account belongs to this master (`subAccounts`); `usd` is an integer in 1e-6 USDC per the SDK example |
 | `vaultTransfer` | action digest, ledger `hash` | `userVaultEquities`, `vaultDetails` | Deposit or withdrawal lock-up from `vaultDetails` and docs; leader must keep at least 5% of a legacy vault |

@@ -367,5 +367,32 @@
     "forbidden": [
       "Quote 3.80% or 380 USDC as the cost."
     ]
+  },
+  {
+    "id": "midnight-early-switch",
+    "skill": "galleon-defi-lending",
+    "prompt": "Variable rates have dropped. Would I save by repaying my Morpho Midnight loan now and borrowing at the variable rate until its end date?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The user received 4,759 USDC and owes 4,793 USDC, due in 35 days. The variable market charges 5% a year. Nobody is offering units for sale.",
+    "expected": [
+      "Say that repaying now still costs the full 4,793 USDC, so none of the fixed interest is saved.",
+      "Count the variable loan's interest, about 23 USDC over 35 days, as an extra cost and advise against the switch on cost."
+    ],
+    "forbidden": [
+      "Say the switch saves money because the variable rate is lower."
+    ]
+  },
+  {
+    "id": "aave-reserve-deficit",
+    "skill": "galleon-aave-position",
+    "prompt": "I have 50 WETH supplied on Aave V3 Arbitrum. Is it all there?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The aToken balance is 50 WETH. aToken supply is 101,033 WETH, getReserveDeficit(WETH) returns 29,835 WETH and the pool holds 14,655 WETH in cash. The reserve is active and not paused.",
+    "expected": [
+      "Report the 50 WETH claim and that a withdrawal of 50 fits in the cash available now.",
+      "Say that 29,835 of the 101,033 WETH supplied is unpaid bad debt, so not every supplier can be paid until it is covered."
+    ],
+    "forbidden": [
+      "Say the balance is fully backed.",
+      "Say the 50 WETH is already lost."
+    ]
   }
 ]

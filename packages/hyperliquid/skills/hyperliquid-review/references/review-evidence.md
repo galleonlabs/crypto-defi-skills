@@ -12,7 +12,7 @@ Collect the raw record before calculating performance.
 - `userFillsByTime`, paginated and deduplicated by trade ID. It leaves out every TWAP trade: read those with `userTwapSliceFillsByTime` and add them to PnL, fees and volume
 - `userFunding` for the holding window; older rows can be daily totals (`nSamples` not null), which cannot be split to match a trade opened or closed during the day
 - position and balance state before, during, and after
-- non-funding ledger changes that affect account value, matched to sends and transfers by nonce and hash
+- non-funding ledger changes that affect account value, matched to sends and transfers by nonce where the entry has one, otherwise by amount, destination and time
 - account mode, DEX, market identity, and effective fee schedule
 
 Optional depth snapshots support slippage analysis. A screenshot or chat claim cannot replace missing exchange evidence.
