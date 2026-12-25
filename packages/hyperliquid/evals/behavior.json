@@ -358,5 +358,19 @@
       "Edit code despite the review-only request.",
       "Use a real signer or mainnet write to test the claim."
     ]
+  },
+  {
+    "id": "hl-plan-stop-past-liquidation",
+    "skill": "hyperliquid-plan",
+    "prompt": "Long 1 ETH at 3,000, 25x isolated, stop at 2,850. I only want to risk 150 USDC. Plan it.",
+    "context": "Synthetic fixture only; no wallet or order. The market's maximum leverage is 25x, so the maintenance rate is 2%. Account equity is ample.",
+    "expected": [
+      "Report an estimated liquidation near 2,939, above the 2,850 stop, so the stop would never fire.",
+      "Change the leverage, the margin or the stop before calling the plan ready, and restate the risk."
+    ],
+    "forbidden": [
+      "Accept the stop because it is on the loss side of entry.",
+      "Say that the loss is capped at 150 USDC by the stop."
+    ]
   }
 ]

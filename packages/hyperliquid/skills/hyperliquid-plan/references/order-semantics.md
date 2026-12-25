@@ -21,7 +21,7 @@ Keep wire values as decimal strings. Reject scientific notation, negative zero, 
 - A market-style order is an `Ioc` with a user-approved worst price.
 - A trigger separates `triggerPx` from execution price `p`. Mark price triggers it.
 - Exit and protection orders are reduce-only.
-- TP/SL market orders fill with up to 10% slippage; a limit bounds it.
+- TP/SL market orders fill with up to 10% slippage; a limit bounds it, but if the price jumps past the limit the order rests unfilled and the position stays open.
 - A trailing stop is a separate `trailingStop` action: `asset`, `isBuy`, `sz`, `reduceOnly`, `retracement` as `{"pct": "1.5%"}` or `{"px": "..."}`, and `activationPx` or null. It follows the best mark after activation, is perps only, and carries no client order ID or limit price; reconcile it by the returned order ID.
 - A scale order is one `order` action with a leg per price, each with its own client order ID.
 - A TWAP is `twapOrder` with asset, side, size, reduce-only, minutes and randomize flag. Docs allow 5 minutes to 7 days, a $100 minimum and 3% slippage per slice. It returns a `twapId`; `twapCancel` takes the asset and that ID.
