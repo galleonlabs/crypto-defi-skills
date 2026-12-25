@@ -15,7 +15,7 @@ The token tuple is SY, PT, YT. Discover current API paths and query parameters i
 
 10,000 accounting-asset units buy 10,200 PT with 90 days remaining. Gross hold return is 2%; simple annualized equivalent is approximately 8.11%, effective annualized approximately 8.36%. Neither figure includes gas, fees, a depeg or redemption restrictions. If exit/redemption costs total 30 units, net maturity proceeds are 10,170 units and net holding return is 1.7%. An exact-size early sale quote of 9,950 units is a realized loss of 50 units relative to entry, despite a positive displayed fixed yield.
 
-If the accounting asset is USDe and the output is sUSDe, convert through the actual SY exchange rate and supported redemption path; do not promise 10,200 sUSDe or USD. If expiry has passed but the underlying has a withdrawal cooldown, distinguish `PT redeemed` from `desired liquid output received`.
+If the accounting asset is USDe and the output is sUSDe, compute raw SY out as raw PT × 1e18 / the YT's `pyIndexCurrent()`, then follow the supported redemption path; do not promise 10,200 sUSDe or USD. If expiry has passed but the underlying has a withdrawal cooldown, distinguish `PT redeemed` from `desired liquid output received`.
 
 ## Primary sources checked 2026-09-27
 

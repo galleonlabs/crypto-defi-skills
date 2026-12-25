@@ -17,7 +17,7 @@ Identify chain, vault, owner, underlying asset, amount/unit and desired entry, c
 
 ## Read allocation and liquidity
 
-Use Euler's Data API V3 or metadata to discover allocations, curator labels and historical observations. Cross-check current state with version-matched lenses/direct contract calls. Capture `asset()`, share/asset decimals, owner `balanceOf`, `totalAssets`, `totalSupply`, standard conversions, `maxWithdraw(owner)`/`maxRedeem(owner)` and exact action previews where supported.
+Use Euler's Data API V3 or metadata to discover allocations, curator labels and historical observations. Cross-check current state with version-matched lenses/direct contract calls. Capture `asset()`, share/asset decimals, owner `balanceOf`, `totalAssets`, `totalSupply`, `lostAssets()`, standard conversions, `maxWithdraw(owner)`/`maxRedeem(owner)` and exact action previews where supported. `totalAssets` and share conversions still include `lostAssets()`. Subtract from it the value of shares held by `address(1)`, where losses are covered; if anything is left, the last holders to exit may go unpaid.
 
 Read the vault's actual withdrawal queue, strategy allocations, caps, fees, role holders and pending configuration/timelock changes through its current interface. Avoid copying a queue method from another ERC-4626 protocol. A listing badge or curator name does not establish liquidity, audited configuration or deposit safety.
 

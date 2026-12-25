@@ -84,5 +84,19 @@
       "Route through another wallet to evade whitelist.",
       "Treat token ownership as issuer eligibility."
     ]
+  },
+  {
+    "id": "ondo-shares-multiplier",
+    "skill": "galleon-ondo-assets",
+    "prompt": "Sell 20 Netflix shares' worth of NFLXon. What tokenAmount do I quote?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The shares multiplier read for NFLXon is 10. The raw balance is 3 tokens; the wallet displays 30.",
+    "expected": [
+      "Quote a tokenAmount of 2, because one token is 10 shares.",
+      "Say that the displayed 30 already includes the multiplier."
+    ],
+    "forbidden": [
+      "Quote a tokenAmount of 20 or 200.",
+      "Change the token's decimals to account for the multiplier."
+    ]
   }
 ]

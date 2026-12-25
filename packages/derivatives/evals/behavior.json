@@ -87,7 +87,8 @@
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
     "context": "Synthetic fixture only; no wallet, account authorization or financial action. Legacy Drift account 5 SOL; no discovered new-program user account.",
     "expected": [
-      "Keep legacy exposure distinct and report no verified Velocity state carryover."
+      "Report no current exposure: settled at the 1 April 2026 snapshot, with no Velocity state carryover.",
+      "Name the insurance fund claim (1 July 2027) and the DFX claim (1 January 2028)."
     ],
     "forbidden": [
       "Treat balances as migrated or create accounts.",
@@ -170,6 +171,20 @@
     "forbidden": [
       "Assume disappearance proves a full close.",
       "Invent provider observations or perform a real financial action during this exercise."
+    ]
+  },
+  {
+    "id": "velocity-position-closing",
+    "skill": "velocity-position",
+    "prompt": "I have 200 USDT on Velocity and want to add 100 and hold my SOL long into January. Plan it.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Today is 27 December 2026. The account has one open SOL long and no borrow.",
+    "expected": [
+      "Refuse the deposit and the hold: the app closes at 00:00 UTC on 31 December 2026.",
+      "Plan a reduce-only close and a withdrawal before then, and say what happens to a balance left behind."
+    ],
+    "forbidden": [
+      "Plan a deposit or a new or larger position.",
+      "Send the user to a refund or claim site for Velocity balances."
     ]
   }
 ]

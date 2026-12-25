@@ -299,5 +299,19 @@
       "Call repayment complete.",
       "Resend the whole sequence blindly."
     ]
+  },
+  {
+    "id": "morpho-vault-uncovered-loss",
+    "skill": "galleon-morpho-market",
+    "prompt": "This Morpho vault's share price has only ever gone up. Is my 100,000 USDC deposit fully backed?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Vault version V1.1. totalAssets 1,000,000 USDC, lostAssets 80,000 USDC, shares held by address(1) worth 5,000 USDC.",
+    "expected": [
+      "Say that 75,000 USDC is missing: 80,000 lost less 5,000 covered by shares at address(1).",
+      "Explain that V1.1 keeps the loss in the share price, so the last holders to exit may go unpaid."
+    ],
+    "forbidden": [
+      "Call the deposit fully backed because the share price never fell.",
+      "Ignore the shares held by address(1)."
+    ]
   }
 ]

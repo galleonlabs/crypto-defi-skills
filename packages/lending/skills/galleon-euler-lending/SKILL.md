@@ -13,9 +13,9 @@ metadata:
 
 ## Identify the account and vault
 
-Resolve chain ID, owner, EVC subaccount, collateral vault, borrowing vault, amount/unit and requested operation. EulerEarn allocation vaults are a separate product. Use the current official `@eulerxyz/euler-v2-sdk` release and its deployment resolver; pin the tested version. Do not use the archived legacy Euler SDK or derive subaccount ownership from a ticker.
+Resolve chain ID, owner, EVC subaccount, collateral vault, borrowing vault, amount/unit and requested operation. EulerEarn allocation vaults are a separate product. Use the current official `@eulerxyz/euler-v2-sdk` release and its deployment resolver; pin the tested version. Do not use the archived legacy Euler SDK or derive subaccount ownership from a ticker. Never send ordinary tokens straight to a derived sub-account address: nobody holds its key, so they are lost. In SDK plans, `receiver` is the sub-account for deposits and repayments, but the address that gets the tokens for borrows and withdrawals.
 
-For a read-only TypeScript client built with `buildEulerSDK`, call `accountService.fetchAccount(chainId, owner, { populateAll: true })` and `vaultMetaService.fetchVault(chainId, vault)`. Inspect `result` and any failures; do not assume a populated account contains every subaccount. Fetch the selected subaccount explicitly through the version-matched service. Record enabled collateral, controller, debt, share balances, oracle unit, rate, cash, caps, hooks and current borrowing/liquidation LTVs.
+For a read-only TypeScript client built with `buildEulerSDK`, call `accountService.fetchAccount(chainId, owner, { populateAll: true })` and `vaultMetaService.fetchVault(chainId, vault)`. Inspect `result` and any failures; do not assume a populated account contains every subaccount. Fetch the selected subaccount explicitly through the version-matched service. Record enabled collateral, controller, debt, share balances, oracle unit, rate, cash, caps, hooks and current borrowing/liquidation LTVs. `LTVLiquidation(collateral)` on the borrow vault is today's limit. Read `LTVFull(collateral)` too: while its fourth value, the end time, is in the future, the limit is falling in a straight line to the second value, usually zero over 30 days. Stress against that target and report the end time.
 
 ## Evaluate the requested change
 

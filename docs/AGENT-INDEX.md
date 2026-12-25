@@ -182,10 +182,10 @@ Prefer the named protocol procedure when it matches the task and deployment. Use
 
 | Skill | Use when | Routing / authority boundary |
 | --- | --- | --- |
-| [`galleon-defi-derivatives`](../packages/derivatives/skills/galleon-defi-derivatives/SKILL.md) | Inspect derivatives positions or plan/reconcile venue actions | GMX, Derive, Velocity (formerly Drift) and Boros lifecycle/margin/funding; preserve venue-specific mechanics |
+| [`galleon-defi-derivatives`](../packages/derivatives/skills/galleon-defi-derivatives/SKILL.md) | Inspect derivatives positions or plan/reconcile venue actions | GMX, Derive, Jupiter and Boros lifecycle/margin/funding; preserve venue-specific mechanics. Velocity: exit only |
 | [`gmx-position`](../packages/derivatives/skills/gmx-position/SKILL.md) | Inspect GMX V2 positions and pending requests | Collateral/margin, funding/borrowing costs, keeper request state and executed/cancelled outcome evidence |
 | [`derive-options`](../packages/derivatives/skills/derive-options/SKILL.md) | Review Derive options risk and margin | Contract unit/payoff, portfolio margin, collateral, expiry/settlement terms and order/fill evidence requirements |
-| [`velocity-position`](../packages/derivatives/skills/velocity-position/SKILL.md) | Check Velocity or legacy Drift position support | Current service status, supported account reads, position/margin evidence and explicit unsupported or legacy boundaries |
+| [`velocity-position`](../packages/derivatives/skills/velocity-position/SKILL.md) | Exit Velocity before it closes, or find old Drift claims | Closing dates, exit steps, returned balances and claim deadlines; no new positions |
 | [`pendle-boros`](../packages/derivatives/skills/pendle-boros/SKILL.md) | Inspect Boros margin and rate exposure | Implied-versus-realized rate exposure, margin, accrued funding and liquidation/settlement constraints |
 | [`jupiter-perps`](../packages/derivatives/skills/jupiter-perps/SKILL.md) | Inspect a Jupiter Perps position and exit request | Position leverage, liquidation/fee assumptions, custody liquidity and request/settlement state |
 

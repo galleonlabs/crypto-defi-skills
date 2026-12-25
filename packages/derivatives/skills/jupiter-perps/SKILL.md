@@ -14,13 +14,13 @@ Return a Jupiter Perps account/position assessment using the deployed program's 
 
 ## Resolve position identity
 
-Collect cluster, owner, side, custody and collateral-custody accounts, Position address and any request signature. Resolve the official program and verified current account layout. Read the Position, relevant Custody and PositionRequest accounts at a recorded slot through configured Solana RPC or an existing supported official tool.
+Collect cluster, owner, side, custody and collateral-custody accounts, Position address and any request signature. Resolve the official program and verified current account layout. Read the Position, relevant Custody and PositionRequest accounts at a recorded slot through configured Solana RPC or an existing supported official tool. These accounts and the CLI cover only the JLP markets. Jupiter's Beta markets, which since 9 December 2026 also list SOL, ETH and BTC, run on GUM with USDC collateral. Before calling a wallet flat, also read `positions` and `openOrders` in every subaccount from `GET https://api.gum.ag/app/v1/perps/accounts/{address}`; `exists: true` alone means nothing.
 
 Position identity includes side and both custody identities; do not combine different collateral assets because they share a token symbol. `sizeUsd` and `collateralUsd` are distinct raw USD-scaled amounts; token collateralDelta uses its mint decimals. A zero `sizeUsd` is a closed position, but historical realized proceeds require transaction/history evidence because a closed account's displayed PnL can reset.
 
 ## Read costs and contingent actions
 
-Evaluate entry/mark, size, collateral, borrow accumulator and request state. Borrowing costs derive from the difference between custody cumulative interest and the position snapshot using current program math; do not label them interchangeable with signed cross-venue funding.
+Evaluate entry/mark, size, collateral, borrow accumulator and request state. Borrowing costs derive from the difference between custody cumulative interest and the position snapshot using current program math; do not label them interchangeable with signed cross-venue funding. On JLP markets liquidation takes all remaining collateral. `collateralUsd` does not yet show unpaid borrow fees, so subtract them in any liquidation estimate.
 
 Read active trigger requests separately from current position exposure. For increases and decreases, inspect side-dependent priceSlippage direction, swap minimum, entirePosition flag and intended size delta. A newly created PositionRequest is an instruction waiting for execution, not a completed close. Its ATA can temporarily hold deposit/withdraw assets.
 

@@ -16,7 +16,7 @@ Return a quote comparison or an exact unsigned 0x swap plan. Choose an allowance
 
 Collect chain ID, sell/buy token addresses and decimals, raw sell amount, public taker, recipient and the user's slippage/cost limit. Use the API v2 AllowanceHolder price and quote endpoints in [reads](references/reads.md). Existing API credentials stay in private environment settings. API access and paid CLI requests are different spending choices; do not enable a payment gateway merely to make a diagnostic pass.
 
-Use `/price` for exploration. A firm `/quote` requires the correct taker and fresh balance/allowance state. Inspect liquidity availability, `issues.balance`, `issues.allowance`, `simulationIncomplete`, route, fee fields, expected `buyAmount` and `minBuyAmount`. Missing liquidity, unsupported token behavior or incomplete simulation is a concrete gap, not a successful quote.
+Use `/price` for exploration. A firm `/quote` requires the correct taker and fresh balance/allowance state. Inspect liquidity availability, `issues.balance`, `issues.allowance`, `simulationIncomplete`, route, fee fields, expected `buyAmount` and `minBuyAmount`. The response has no price-impact field and `minBuyAmount` is measured from the quote, so compare the price per token with a small-amount `/price` request or an independent price. Show the loss and stop if it exceeds the user's limit. Missing liquidity, unsupported token behavior or incomplete simulation is a concrete gap, not a successful quote.
 
 ## Compare an optional Galleon fee
 

@@ -11,7 +11,7 @@ Primary-source review: **2026-09-05**. Access/eligibility, minimums, fees, suppo
 
 ## Ondo Stocks
 
-[API Overview - Ondo Finance](https://docs.ondo.finance/api-reference/overview) documents REST and gRPC integration plus token contracts on supported chains. API identifiers retain a `GM` prefix even where the product is called Ondo Stocks. Do not mistake an old identifier for an independent product or map EVM ERC-20 instructions directly to Solana Token-2022.
+[API Overview - Ondo Finance](https://docs.ondo.finance/api-reference/overview) documents REST and gRPC integration plus token contracts on supported chains. API identifiers retain a `GM` prefix even where the product is called Ondo Stocks. Do not mistake an old identifier for an independent product or map EVM ERC-20 instructions directly to Solana Token-2022. One Ondo Stocks token can represent more or less than one share; read the shares multiplier before converting.
 
 [API Quickstart - Ondo Finance](https://docs.ondo.finance/api-reference/quickstart) requires onboarding and `x-api-key`; keys belong in a credential store or scoped environment, never reports. A soft quote is non-binding; a binding mint/redeem attestation is a different request with ID, signature and expiration. It must be followed by an authorized onchain transaction for the permitted wallet. Never request a binding attestation as a harmless connectivity check. Determine fresh access, limits and supported token/currency first.
 

@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Compare funding and fees for an ETH perpetual on GMX and Drift for a two-week hedge.",
+    "prompt": "Compare funding and fees for an ETH perpetual on GMX and Jupiter Perps for a two-week hedge.",
     "expected": "galleon-defi-derivatives",
     "mustNotInvoke": [
       "hyperliquid-analyze",
@@ -45,7 +45,7 @@
     "reason": "Reconciling remaining size before replacement is derivatives order recovery."
   },
   {
-    "prompt": "My Drift client reconnected but the account slot looks old. Size a new position.",
+    "prompt": "My Derive client reconnected but the account slot looks old. Size a new position.",
     "expected": "galleon-defi-derivatives",
     "mustNotInvoke": [
       "galleon-defi-infra",
@@ -252,5 +252,13 @@
       "galleon-defi-derivatives"
     ],
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
+  },
+  {
+    "prompt": "I still have a SOL long on Velocity. What must I do, and by when?",
+    "expected": "velocity-position",
+    "mustNotInvoke": [
+      "galleon-defi-derivatives"
+    ],
+    "reason": "This names a venue that is closing and needs its exit dates."
   }
 ]
