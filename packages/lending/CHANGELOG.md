@@ -14,6 +14,7 @@
 - Compound: say how to spot a market that is closing, where a vote can make nearly every loan liquidatable.
 - Kamino: a loan in an elevation group has a borrow factor of 1.
 - Compound: a liquidated account can still hold money. Say how the owner takes it out.
+- Aave: native ETH withdrawals and borrows ask for an unlimited right by default. Say how to limit it, and name the standing rights Aave V4 and Morpho need.
 
 ## 0.4.9 - 2026-12-20
 

@@ -10,6 +10,8 @@
 - Derive: options settle to an average or a future's settlement price, not the last price.
 - GMX: give the unit and sign of funding and borrowing rates, which differ between its APIs.
 - Say in the broad skill too that Jupiter's Beta markets are separate from the ones its CLI reads.
+- GMX: read the price limit from the payload being signed. TWAP and stop-loss orders have none, and a stop entry can be built so that it cannot fill.
+- Boros: slippage is in APR points, not a share of the rate.
 
 ## 0.2.7 - 2026-12-20
 

@@ -6,6 +6,8 @@
 - Sablier: an early claim in a variable-claim campaign gives up the unvested part for good.
 - Superfluid: the deposit has a fixed minimum on some tokens, 69 DAIx on Ethereum. Read it before starting a small stream.
 - Superfluid: a pool member who has not connected sees no payment until someone claims it. Say how to check and claim.
+- Sablier: a cliff pays nothing extra unless the amount is set.
+- x402: the offer's timeout sets how long a signed payment can be collected, up to 30 days in some offers.
 
 ## 0.3.4 - 2026-12-20
 

@@ -11,6 +11,7 @@
 - Curve: the SDK's `deposit` and `stake` send an unlimited approval first when the allowance is short. Say how to limit it.
 - Balancer: some holders are owed money rescued from the November 2025 attack, which Merkl's normal lookup hides. Say how to find it and claim before 29 January 2027.
 - Aerodrome and Velodrome classic pools keep trading fees outside the reserves. Count them, and claim them: removing liquidity does not pay them.
+- Uniswap: name the stand-in recipient addresses and when each is safe.
 
 ## 0.8.3 - 2026-12-20
 

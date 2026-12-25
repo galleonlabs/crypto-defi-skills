@@ -6,7 +6,7 @@ Capture source URLs, chain/space/governor, proposal ID/hash, proposer, observed 
 
 ## Action receipt
 
-Before signing, verify the exact voter or Safe, alias/delegate authority, domain/chain, proposal, choice and public reason. For delegated policies record allowed organization/actions, spend/exposure constraints and expiry; prose alone does not enforce them. Store the minimum redacted action identifier locally. For a vote check the recorded choice and power; for proposal publication check the exact text/payload; for queue/execution check contract status and resulting effects.
+Before signing, verify the exact voter or Safe, alias/delegate authority, domain/chain, proposal, choice and public reason. Classic Snapshot numbers choices from 1 in the order of the proposal's `choices`, so with For, Against, Abstain, 2 is Against. Basic and single-choice send one number, approval and ranked a list, weighted and quadratic weights keyed by number. Snapshot X and standard Governor contracts take 0 for Against, 1 for For and 2 for Abstain. For delegated policies record allowed organization/actions, spend/exposure constraints and expiry; prose alone does not enforce them. Store the minimum redacted action identifier locally. For a vote check the recorded choice and power; for proposal publication check the exact text/payload; for queue/execution check contract status and resulting effects.
 
 ## Cases
 

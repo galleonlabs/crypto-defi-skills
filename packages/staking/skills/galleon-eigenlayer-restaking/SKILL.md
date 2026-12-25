@@ -25,7 +25,7 @@ For deposit preparation, verify exact strategy/token pairing, token decimals, am
 
 ## Queue and complete correctly
 
-1. For post-slashing-release requests, read `getQueuedWithdrawalRoots(staker)` and `getQueuedWithdrawal(root)`; retain the returned withdrawal struct and its separately returned current shares. Older requests need their release-specific events/interface. Preserve staker, withdrawer, strategies, scaled shares, nonce and start block.
+1. `queueWithdrawals` takes deposit shares: pass the `getDeposits` figure for a full exit, or convert part with `convertToDepositShares`. After a slash, passing withdrawable shares is accepted but leaves some restaked. For post-slashing-release requests, read `getQueuedWithdrawalRoots(staker)` and `getQueuedWithdrawal(root)`; retain the returned withdrawal struct and its separately returned current shares. Older requests need their release-specific events/interface. Preserve staker, withdrawer, strategies, scaled shares, nonce and start block.
 2. Separate active shares, queued shares, claimable underlying and already completed amounts. Slashing and conversion changes can reduce realizable proceeds.
 3. Read `minWithdrawalDelayBlocks()` and compare the stored start block with the current block, then check allocation-dependent restrictions and pause flags. Simulate `completeQueuedWithdrawal(withdrawal, tokens, receiveAsTokens)` with the returned struct and one token entry per strategy. The reviewed interface sends tokens to the caller/withdrawer; an arbitrary receiver requires a separate reviewed transfer.
 4. Queueing and completing are separate transactions. Completion into tokens differs from restaking as shares. Inspect the receiver and do not silently choose a different form.

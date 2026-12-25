@@ -6,6 +6,7 @@
 - Safe: deleting a proposal does not cancel it, and pending transactions belong to the Queue Service before the old endpoints go on 19 January 2027.
 - Read the clock of an older Governor that has no `clock()`. On Arbitrum One it counts Ethereum blocks.
 - Give the last execution time of a queued proposal when the Timelock has one.
+- Snapshot numbers its choices from 1, while Governor contracts and Snapshot X count from 0.
 
 ## 0.2.4 - 2026-12-20
 

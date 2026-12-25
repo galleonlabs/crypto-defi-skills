@@ -22,6 +22,8 @@ cast calldata 'approve(address,uint256)' "$SPENDER" "$AMOUNT_BASE_UNITS"
 
 Leave it unlimited only if the user asks for that, and say so in the plan.
 
+Its Uniswap v3 liquidity calls and Balancer joins and exits carry zero minimums, so they accept any price, and `uniswap_lp_mint` is always full range. A `slippage` or tick range you pass is dropped without an error (0.3.0). Build these with the protocol's own SDK and the user's limits.
+
 The published source describes manually maintained addresses and single-hop Uniswap/Balancer routes. Discover chain/action support and cross-check current deployments rather than treating the static resource file as chain proof. `build` and optional LLM-backed `chat` are different paths. Certain resolvers need provider credentials; report the missing variable name without collecting its value in chat.
 
 ## Aave official unsigned path
