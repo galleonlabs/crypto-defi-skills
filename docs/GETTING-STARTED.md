@@ -30,11 +30,11 @@ For Aave V4, use [`galleon-aave-v4`](../packages/lending/skills/galleon-aave-v4/
 
 ### Try the arithmetic without a wallet
 
-After a project-local Codex skill install, try the bundled example from the same directory. It needs Bun and synthetic inputs only.
+After a project-local Codex skill install, try the bundled example from the same directory. It uses made-up inputs and the same Node.js as the installer. Bun works too.
 
 ```bash
 skill=.agents/skills/galleon-aave-position
-bun "$skill/scripts/stress.ts" "$skill/scripts/scenario.example.json"
+node "$skill/scripts/stress.ts" "$skill/scripts/scenario.example.json"
 ```
 
 For a source checkout, set `skill=packages/lending/skills/galleon-aave-position` instead.

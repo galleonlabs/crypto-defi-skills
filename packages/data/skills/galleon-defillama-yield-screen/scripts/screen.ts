@@ -1,4 +1,6 @@
+import { realpathSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 const finite = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 const base58Alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
@@ -40,7 +42,12 @@ export function screen(snapshot: unknown, chain: string, token: string, minimumT
   return { chain, token, minimumTvlUsd: minimumTvl, basis, project: project ?? null, inputRows: envelope.data.length, matchedRows: rows.length, excluded, rows: rows.slice(0, 5), providerObservationTime: null };
 }
 
-if (import.meta.main) {
+// import.meta.main does not work on Node 23.6 to 24.2, where the script would exit 0 without a word.
+function isMain(): boolean {
+  try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]!) === realpathSync(fileURLToPath(import.meta.url)); }
+  catch { return false; }
+}
+if (isMain()) {
   try {
     const [file, chain, token, minimum, basis, project] = process.argv.slice(2);
     if (!file || !chain || !token || minimum === undefined || !basis || !["base", "total"].includes(basis) || ![7, 8].includes(process.argv.length)) throw new Error("invalid_arguments");

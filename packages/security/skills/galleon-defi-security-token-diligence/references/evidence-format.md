@@ -4,12 +4,12 @@ These helpers check a bounded EVM dossier and compare revisions. They do not aud
 
 ## Commands
 
-Run commands from this skill's directory. Keep outputs in a private investigation directory outside the skills repository:
+Run commands from this skill's directory with Node.js 22.18 or later. Bun works too, and is required if the skill sits inside `node_modules`. Keep outputs in a private investigation directory outside the skills repository:
 
 ```sh
-bun scripts/evidence.ts collect "$CHAIN_ID" "$TOKEN_ADDRESS" > /private/investigation/snapshot.json
-bun scripts/evidence.ts validate /private/investigation/report.json
-bun scripts/evidence.ts compare /private/investigation/before.json /private/investigation/after.json
+node scripts/evidence.ts collect "$CHAIN_ID" "$TOKEN_ADDRESS" > /private/investigation/snapshot.json
+node scripts/evidence.ts validate /private/investigation/report.json
+node scripts/evidence.ts compare /private/investigation/before.json /private/investigation/after.json
 ```
 
 Set `CHAIN_ID` to the requested positive decimal chain ID and `TOKEN_ADDRESS` to the exact requested EVM token address. These are public investigation inputs, not credentials. Supply an already configured provider URL through `DEFI_RPC_URL` in the process environment; never paste credentials into command arguments or reports. A read can consume provider quota. Use the provider and quota already authorized for the investigation.

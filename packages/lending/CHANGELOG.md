@@ -3,6 +3,7 @@
 ## 0.4.10 - 2026-12-25
 
 - Morpho's Actions API needs an API key.
+- The Aave stress example runs on Node.js 22.18 or later as well as Bun.
 
 ## 0.4.9 - 2026-12-20
 

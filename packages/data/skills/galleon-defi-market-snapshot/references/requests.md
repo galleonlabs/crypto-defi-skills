@@ -9,7 +9,7 @@ The self-contained Node 20+ helper has two commands. The npm corpus CLI exposes 
 - `--ids`: 1–10 distinct lowercase CoinGecko IDs, each up to 100 characters. Default `bitcoin,ethereum`; ticker-only identification is not performed.
 - `--provider`: `both` (default), `coingecko` or `defillama` for the aggregate sources. `coinbase-compare` compares CoinGecko with one Coinbase Exchange USD last trade. Supply one of `bitcoin`, `ethereum` or `solana`. This mode defaults to Bitcoin. Unsupported or multiple IDs fail before network access with `unsupported_venue_product`.
 - `--max-age`: 1–86,400 seconds. Default 300; a provider observation more than 60 seconds in the future fails.
-- `--max-skew`: 0–3,600 seconds. Default 120. Only aligned fresh rows get a numerical price spread.
+- `--max-skew`: 0–3,600 seconds. Default 120. Only aligned fresh rows get a numerical price spread. DefiLlama prices can be close to five minutes old, so a default run often reports `unaligned`. Run it again shortly, or pass `--max-skew 300` if a five-minute gap is acceptable.
 
 CoinGecko uses the public `https://api.coingecko.com/api/v3/simple/price` endpoint with bounded IDs, USD and `include_last_updated_at=true`. DefiLlama uses `https://coins.llama.fi/prices/current/` with `coingecko:<id>` keys. There is at most one request per provider. No environment values are read.
 

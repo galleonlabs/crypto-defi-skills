@@ -3,6 +3,7 @@
 ## 0.2.12 - 2026-12-25
 
 - Safe API Kit 6 reads pending proposals and executed history through separate clients and service URLs.
+- Say that the evidence helpers run on Node.js 22.18 or later as well as Bun.
 
 ## 0.2.11 - 2026-12-20
 
