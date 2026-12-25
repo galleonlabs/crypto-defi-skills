@@ -14,6 +14,8 @@ Produce an unsigned withdrawal plan for one Balancer position, with minimum outp
 
 Balancer is winding down ([BIP-928](https://forum.balancer.fi/t/7107), approved 2026-09-29). Since 2026-10-30 every pool that can be paused is withdrawals only and bug bounty coverage has ended. The V3 Vault has been paused since 2026-11-30. Do not prepare a deposit. Some older V2 pools still accept joins onchain; that is not a reason to add liquidity.
 
+Also check for money rescued from the November 2025 V2 attack, which some holders from that time are owed even if they have since withdrawn. Read `https://api.merkl.xyz/v4/users/<address>/rewards?chainId=1,10,100,137,8453,42161&test=true`. Without `test=true` most of these claims are hidden, as they are on Merkl's site. Ignore test tokens such as `aglaMerkl`. Where `claimed` is below `amount`, prepare `claim` on Merkl's distributor `0x3Ef3D8bA38EBe18DB133cEc108f4D14CE00Dd9Ae` on that chain, sent by the owner, and simulate it. Claim before 29 January 2027, the earliest date Merkl's policy lets it [reclaim unclaimed rewards](https://docs.merkl.xyz/distribute-with-merkl/fee-model). Balancer's own window ends in early February ([BIP-923](https://forum.balancer.fi/t/7091)). On Gnosis, GnosisDAO keeps anything unclaimed after about 20 March ([terms](https://gnosis-balancer-claim.eth.link/)).
+
 ## Identify the position
 
 Collect chain, owner, token address, amount and accepted slippage, then establish what the token is:

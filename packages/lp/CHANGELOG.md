@@ -9,6 +9,7 @@
 - VFAT: only the `quote_*` tools return calldata. `prepare_*` returns a reference to a stored plan.
 - Aerodrome and Velodrome: the staked-liquidity helpers exist only on early Optimism gauges, not on newer ones.
 - Curve: the SDK's `deposit` and `stake` send an unlimited approval first when the allowance is short. Say how to limit it.
+- Balancer: some holders are owed money rescued from the November 2025 attack, which Merkl's normal lookup hides. Say how to find it and claim before 29 January 2027.
 
 ## 0.8.3 - 2026-12-20
 
