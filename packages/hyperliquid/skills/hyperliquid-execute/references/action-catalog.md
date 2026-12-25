@@ -74,10 +74,10 @@ User-signed actions do not accept `expiresAfter`. Use the nonce-window bound in 
 | `userSetAbstraction`, `agentSetAbstraction` | target user plus value | `userAbstraction` | Agent form uses `i`, `u`, `p`; unified and portfolio modes cap daily actions; pending orders, borrow and builder effects reviewed |
 | `userDexAbstraction`, `agentEnableDexAbstraction` | user plus value | `userAbstraction` | Deprecated by docs in favor of the abstraction actions above; use only to reverse an existing legacy state |
 | `createSubAccount` | name | `subAccounts` lists the new address | Volume eligibility and count limit from current docs |
-| `convertToMultiSigUser` | user set, threshold, nonce | response; docs list no signer-set read, so report as partially verified | Authorized users exist, at most 10; the HyperEVM account stays under the original key and CoreWriter stops working |
+| `convertToMultiSigUser` | user set, threshold, nonce | `userToMultiSigSigners` (`user`; in the official SDK, not the Info docs) returns `authorizedUsers` and `threshold`; compare both with the ticket. `null` means the account is not multi-sig | Authorized users exist, at most 10; the HyperEVM account stays under the original key and CoreWriter stops working |
 | `multiSig` | leader, multi-sig user, nonce, inner digest | the inner action's verification | Inner action passes its own row; every signature collected first |
 | `setReferrer` | code | `referral.referredBy` | Code supplied by the user |
-| `evmUserModify` | value | docs list no read; report as partially verified | HyperEVM block-mode effect explained |
+| `evmUserModify` | value | `eth_usingBigBlocks` (the user's address) on the HyperEVM JSON-RPC returns `true` or `false` | HyperEVM block-mode effect explained |
 
 ## Deployer and validator
 

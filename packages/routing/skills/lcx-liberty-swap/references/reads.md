@@ -28,7 +28,7 @@ Read `data.quote`: `quoteId`, `input` and `output` (raw amounts with `decimals`;
 
 `POST /v1/build` body: `quoteId`, `recipient`, `slippageBps` equal to the quote's, optional `deadlineSecs` (default 300, maximum 3600). Read `data.swap` (`chainId`, `to`, `data`, `value` as a decimal string), `minAmountOut`, `deadline`, `routerDeployed` and `simulation` (`status`, and `delivered` with `deliveredVsQuotedBps` when it ran, or `why` when it was skipped).
 
-`POST /v1/swap` takes the quote body plus `taker` and returns the quote and transaction together; use it only when the user has already accepted the terms, and run the same [handoff check](handoff.md) on its transaction.
+`POST /v1/swap` takes the quote body plus `taker` and returns the quote and transaction together, with the transaction in `data.transaction` (`to`, `data`, `value`). The output always goes to `taker` and the route is same-chain only, so use `/v1/quote` and `/v1/build` for a different recipient or chain. If `transaction.routerDeployed` is false there is nothing to send. Use it only when the user has already accepted the terms, and run the same [handoff check](handoff.md) on its transaction.
 
 `GET /v1/allowance?chainId=…&token=…&taker=…&amount=…` returns whether an approval is required, the current allowance and the exact `spender`.
 

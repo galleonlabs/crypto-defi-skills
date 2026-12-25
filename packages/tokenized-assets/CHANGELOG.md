@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 - 2026-12-25
+
+- USDY has 6 decimals on Solana and Sui and 7 on Stellar, as well as 6 on Tempo. The skills used to say 18 everywhere except Tempo.
+
 ## 0.2.4 - 2026-12-20
 
 - Ondo: document the `USDY_InstantManager` route and where it is deployed.

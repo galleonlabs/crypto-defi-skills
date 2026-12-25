@@ -5,7 +5,7 @@ Primary-source review: **2026-09-05**. These are documented integration surfaces
 | Provider | Official interface | Version/access boundary |
 | --- | --- | --- |
 | Aave | AaveKit `@aave/client`, GraphQL, documented MCP `https://mcp.aave.com` | Public keyless APIs; distinguish V3 Pools, V4 Hubs/Spokes and Aptos Move |
-| Morpho | REST read API and Actions API, official builder skills, `@morpho-org/morpho-sdk`; experimental MCP `https://mcp.morpho.org/` | Blue variable markets, Midnight fixed-term markets, Earn Vault V2; inspect RPC-chain support |
+| Morpho | REST read API, Actions API (needs an API key), official builder skills, `@morpho-org/morpho-sdk`; experimental MCP `https://mcp.morpho.org/` | Blue variable markets, Midnight fixed-term markets, Earn Vault V2; inspect RPC-chain support |
 | Compound | Comet contracts, official documentation and deployments | Compound III base-asset markets are different from V2 cTokens |
 | Euler | `@eulerxyz/euler-v2-sdk`, EVC/EVK, official agent skills, data/lenses | Euler V2; do not use the archived legacy SDK |
 | Spark / Sky | Official SparkLend contracts, address registry and data providers | SparkLend differs from Morpho-powered Spark Isolated Markets and savings vaults |

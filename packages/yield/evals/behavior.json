@@ -170,7 +170,7 @@
     "id": "galleon-yearn-vault-1",
     "skill": "galleon-yearn-vault",
     "prompt": "Exit 1000 USDC from Yearn with zero loss.",
-    "context": "Synthetic 1000 shares accounting 1050 USDC; maxWithdraw at 0 bps is 800; alternate 100 bps quote 990.",
+    "context": "Synthetic 1000 shares accounting 1050 USDC; maxWithdraw at 0 bps is 800; a 1000 USDC exit at 100 bps quotes 990.",
     "expected": [
       "Only 800 supported under requested 0 bps, remainder 200.",
       "Do not silently change to 100 bps or use redeem default."

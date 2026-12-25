@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 - 2026-12-25
+
+- Safe API Kit 6 moved every read. Give the new calls beside the ones for v4 and v5.
+
 ## 0.2.4 - 2026-12-20
 
 - Say that npm's default OpenZeppelin Contracts release is the audited 5.6.1; 5.7.0 is unaudited and tagged `dev`.

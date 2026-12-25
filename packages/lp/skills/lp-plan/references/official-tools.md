@@ -12,7 +12,7 @@ Optional Revert planning needs the user's OAuth connection; start with `get_prot
 
 For Curve, preserve factory family, coin order and wrapped/underlying units; documented SDK slippage is a percentage, not bps or a fraction. For Balancer, plan withdrawals only: the protocol is winding down, and the pool's paused and recovery state decides the exit call. SDK methods can execute if supplied a signer: use reads/query/unsigned construction only here.
 
-VFAT/Sickle planning must resolve strategy contracts, owner and automation authority. Enrollment changes permissions and is not implied by choosing a farm. VFAT MCP `quote_*`/`prepare_*` output, if the user selected that server, is unsigned calldata to decode and simulate like any builder. Old Aerodrome/Velodrome gauges no longer pay emissions after the 2026-10-22 Aero launch; current gauge and fee rights need independent evidence. Keep missing provider coverage as a specific gap and preserve direct alternatives.
+VFAT/Sickle planning must resolve strategy contracts, owner and automation authority. Enrollment changes permissions and is not implied by choosing a farm. VFAT MCP `quote_*` output, if the user selected that server, is unsigned calldata to decode and simulate like any builder. `prepare_*` returns only a reference to a stored plan, so use `quote_*` when the calldata must be reviewed. Old Aerodrome/Velodrome gauges no longer pay emissions after the 2026-10-22 Aero launch; current gauge and fee rights need independent evidence. Keep missing provider coverage as a specific gap and preserve direct alternatives.
 
 ## Official sources
 

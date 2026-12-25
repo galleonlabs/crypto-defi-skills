@@ -4,7 +4,7 @@ description: "Use when reviewing Ondo Stocks, OUSG or USDY access, quotes, token
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.2.4"
+  version: "0.2.5"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -23,7 +23,7 @@ Record current issuer terms, product deployment, token standard, custody/backing
 
 **OUSG:** read current qualified-access status and instant/non-instant route limits. Instant USDC redemption is atomic only when that route is available and within its current limits. Non-instant settlement follows issuer processing and business-day cutoffs; record request and actual payment separately. Do not promise a date solely from a typical processing window.
 
-**USDY:** verify the specific offering, supported chain, onboarding, transfer restrictions and issuer redemption route. Onboarded addresses can mint and redeem onchain through `USDY_InstantManager` on Ethereum, BSC and Tempo; a caller missing from OndoIDRegistry reverts with `UserNotRegistered`. USDY has 18 decimals, except 6 on Tempo. Do not reuse OUSG minimums or Stocks attestation payloads. Secondary-market availability does not prove direct redemption eligibility.
+**USDY:** verify the specific offering, supported chain, onboarding, transfer restrictions and issuer redemption route. Onboarded addresses can mint and redeem onchain through `USDY_InstantManager` on Ethereum, BSC and Tempo; a caller missing from OndoIDRegistry reverts with `UserNotRegistered`. USDY has 18 decimals on Ethereum, BSC, Arbitrum, Mantle, Plume and Sei, 6 on Tempo, Solana and Sui, and 7 on Stellar. Read the decimals from the deployed token before building a raw amount. Do not reuse OUSG minimums or Stocks attestation payloads. Secondary-market availability does not prove direct redemption eligibility.
 
 ## Produce a usable decision
 

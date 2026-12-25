@@ -41,9 +41,9 @@ Do not hardcode the API host, chain list, or endpoint contract as timeless. Load
 
 For a manual wallet handoff, the planner may generate a link to the Uniswap position creation interface. The link prefills terms; it does not approve, sign, submit, or prove a position was created.
 
-At the reviewed source version, the create route is `https://app.uniswap.org/positions/create` and accepts the protocol version (`protocolVersion`, default v4), chain, ordered currencies, fee data, range state, deposit state, and an optional v4 hook. Treat this query contract as mutable and verify it against the current official skill before use.
+The create route is `https://app.uniswap.org/positions/create`, which now redirects to `/positions/add/new` and keeps the query. It accepts the protocol version (`protocolVersion`, default v4), chain, currencies in either order (the app sorts them into token0 and token1), fee data, range state, deposit state, and an optional v4 hook. The range is `minTick` and `maxTick`; the app ignores `minPrice` and `maxPrice` and opens its own default range. Check this contract against the interface's [`urlParsers.ts`](https://github.com/Uniswap/interface/blob/main/apps/web/src/features/Liquidity/parsers/urlParsers.ts) before use. On 2026-12-24 Uniswap's planner skill still showed the price fields.
 
-Use the bundled helper to avoid malformed JSON query values:
+Use the bundled helper to avoid malformed JSON query values. Pass it the `tickLower` and `tickUpper` printed by `range.mjs`. The app may leave the deposit amount empty, so have the user enter and check it:
 
 ```bash
 node scripts/uniswap-link.mjs --help

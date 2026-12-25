@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-infra-skills",
-  "version": "0.4.10",
+  "version": "0.4.11",
   "description": "RPC, wallet and Hermes infrastructure skills with read-only readiness diagnostics.",
   "type": "module",
   "license": "MIT",
@@ -53,7 +53,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "bun scripts/build.ts",
+    "build": "bun ../../scripts/build-content-pack.ts",
     "check": "bun run style && bun run typecheck && bun test && bun run validate && bun run build",
     "prepack": "bun run check",
     "style": "bun ../../scripts/check-style.ts",

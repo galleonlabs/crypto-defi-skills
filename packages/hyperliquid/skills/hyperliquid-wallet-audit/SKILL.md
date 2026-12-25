@@ -4,7 +4,7 @@ description: "Capture and audit a public Hyperliquid wallet's bounded fills, fee
 license: MIT
 compatibility: "Requires Node.js 20 or newer for bundled dependency-free scripts. Live capture uses the public Hyperliquid Info API and a public user-account address; offline analysis needs only a capture file."
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
   protocol: "hyperliquid"
 ---
 
@@ -28,7 +28,7 @@ For a live diagnostic, bind the actual user, subaccount or vault address, networ
 node scripts/wallet-audit.mjs capture \
   --address 0x1111111111111111111111111111111111111111 \
   --network mainnet \
-  --start 2026-10-01T00:00:00Z --end 2026-10-02T00:00:00Z \
+  --start 2026-10-01T00:00:00Z --end 2026-10-01T23:59:59.999Z \
   --max-pages 10 --out ./wallet-audit-live --json
 ```
 

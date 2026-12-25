@@ -176,10 +176,10 @@ test("portable Uniswap link script builds a reviewable custom-range URL", () => 
     "3000",
     "--tick-spacing",
     "60",
-    "--min-price",
-    "2800",
-    "--max-price",
-    "3600",
+    "--tick-lower",
+    "-197400",
+    "--tick-upper",
+    "-195600",
     "--amount",
     "1",
     "--exact-field",
@@ -198,8 +198,9 @@ test("portable Uniswap link script builds a reviewable custom-range URL", () => 
     isDynamic: false,
   });
   expect(JSON.parse(url.searchParams.get("priceRangeState") ?? "")).toEqual(
-    expect.objectContaining({ fullRange: false, minPrice: "2800", maxPrice: "3600" }),
+    expect.objectContaining({ priceInverted: false, fullRange: false, minTick: -197400, maxTick: -195600 }),
   );
+  expect(output.url).not.toMatch(/minPrice|maxPrice/);
 });
 
 test("portable Uniswap link script rejects a v2 fee payload", () => {
@@ -284,9 +285,9 @@ test("portable Uniswap link script opens the version it was asked for", () => {
   }
 });
 
-test("portable Uniswap link script rejects reversed or equal range bounds", () => {
+test("portable Uniswap link script flips inverted ticks and rejects bounds the app would misread", () => {
   const script = resolve(import.meta.dirname, "../skills/lp-plan/scripts/uniswap-link.mjs");
-  const result = run(script, [
+  const link = (range: readonly string[]) => run(script, [
     "--version",
     "v3",
     "--chain",
@@ -299,14 +300,23 @@ test("portable Uniswap link script rejects reversed or equal range bounds", () =
     "500",
     "--tick-spacing",
     "10",
-    "--min-price",
-    "1.0000000000000000001",
-    "--max-price",
-    "1.0000000000000000000",
+    ...range,
     "--json",
   ]);
-  expect(result.status).toBe(1);
-  expect(JSON.parse(result.stdout).error.message).toBe("--min-price must be below --max-price");
+  const inverted = link(["--tick-lower", "-200", "--tick-upper", "100", "--price-inverted", "--initial-price", "1234"]);
+  const url = new URL(JSON.parse(inverted.stdout).url);
+  expect(JSON.parse(url.searchParams.get("priceRangeState") ?? "")).toEqual(
+    expect.objectContaining({ priceInverted: true, minTick: -100, maxTick: 200, initialPrice: "1234", isInitialPriceDirty: true }),
+  );
+  for (const [range, message] of [
+    [["--tick-lower", "100", "--tick-upper", "100"], "--tick-lower must be below --tick-upper"],
+    [["--tick-lower", "105", "--tick-upper", "200"], "--tick-lower must be a multiple of --tick-spacing"],
+    [["--min-price", "2800", "--max-price", "3600"], "the Uniswap app ignores price bounds; pass --tick-lower and --tick-upper from range.mjs"],
+  ] as const) {
+    const result = link(range);
+    expect(result.status).toBe(1);
+    expect(JSON.parse(result.stdout).error.message).toBe(message);
+  }
 });
 
 test("portable range script and the package agree on current ticks beyond +/-20,000", async () => {

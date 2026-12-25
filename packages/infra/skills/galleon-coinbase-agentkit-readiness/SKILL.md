@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable instructions. Live recipes require an existing official provider or public HTTPS access.
 metadata:
   author: Galleon Labs
-  version: "0.4.10"
+  version: "0.4.11"
 ---
 
 # Coinbase AgentKit readiness
@@ -16,7 +16,7 @@ Find the exact missing capability between “AgentKit installed” and “this e
 
 1. Identify the user's product: CDP API Key Wallet, AgentKit wallet provider, hosted Wallet MCP, or an older email-authenticated Agentic Wallet (`awal`) installation, which Coinbase is retiring (withdraw by 15 January 2027). They have different authentication and lifecycle behavior. A Coinbase exchange API key is not automatically a CDP wallet credential.
 2. Inspect installed package versions and the existing application's selected provider, network ID, account address and exposed action list. Use [the inspection recipe](references/inspection.md). Reuse its environment without displaying values. Public market research does not require a wallet.
-3. Match the expected account to its owner and the requested network. Distinguish Base mainnet `base` / 8453 from `base-sepolia` / 84532. A smart account and its owner EOA are different identities; a funded owner does not prove the smart account can pay gas.
+3. Match the expected account to its owner and the requested network. Distinguish Base mainnet (AgentKit network ID `base-mainnet`; CDP SDK and Wallet MCP value `base`) / 8453 from `base-sepolia` / 84532. AgentKit's CDP wallet providers use `base-sepolia` when no network ID is set. A smart account and its owner EOA are different identities; a funded owner does not prove the smart account can pay gas.
 4. Test only the reads required for the task: public chain identity, head timestamp and existing account balance; optionally authenticated retrieval of the exact existing CDP account. Record what was actually tested. Missing signer credentials do not block a public balance read.
 5. Inventory action providers. Separate reads, signing, transfers, swaps, approvals and paid x402 calls. Inspect schemas/source; never infer read-only behavior from a friendly action name. Expose only the operations needed by the current application. Keep broader financial authority behind the application's explicit policy and confirmation mechanism.
 6. Return the report below. If the blocker is an absent key, wrong network, unsupported action or account mismatch, name that blocker and the smallest correction. Do not “repair” readiness by creating or funding an account.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.3"
+  version: "0.8.4"
 ---
 
 # VFAT Sickle
@@ -26,7 +26,7 @@ For harvest, compound, rebalance or exit, list the exact route and each charge's
 
 ## Plan without adding authority
 
-A deposit can deploy a Sickle and transfer assets; automation enrollment can authorize future actions. Display these effects as distinct decisions. Use the chosen official UI, VFAT MCP `quote_*`/`prepare_*` output or a verified contract builder for unsigned preparation; each is a proposal to decode and simulate. Inspect every batched target, spender, recipient and native value, including strategy-registry support. Never enroll automation merely because the user asked for a yield comparison.
+A deposit can deploy a Sickle and transfer assets; automation enrollment can authorize future actions. Display these effects as distinct decisions. Use the chosen official UI, VFAT MCP `quote_*` calldata or a verified contract builder for unsigned preparation; each is a proposal to decode and simulate. Inspect every batched target, spender, recipient and native value, including strategy-registry support. Never enroll automation merely because the user asked for a yield comparison.
 
 For an existing exit, track any unstake, withdraw, swap and reward stages. Completion needs receipts and Sickle/EOA balances agreeing with the requested output; successful harvest does not prove principal exited. On unsupported strategy, missing owner evidence, stale farm data or ambiguous send, return the unresolved state and reconcile existing hashes before another action.
 

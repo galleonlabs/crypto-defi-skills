@@ -26,7 +26,7 @@ cast call "$POOL" 'getPausedState()(bool,uint256,uint256)' --rpc-url "$RPC_URL"
 cast call "$VAULT" 'getPoolTokens(bytes32)(address[],uint256[],uint256)' "$POOL_ID" --rpc-url "$RPC_URL"
 ```
 
-A revert on `inRecoveryMode()` means the pool predates it and has only its standard exits. For those, `QUERIES.queryExit` returns what the pool will pay. Outside the proportional and recovery kinds, exit encodings differ by pool type: composable stable, FX and Element pools each have their own section in the guide.
+A revert on `inRecoveryMode()` means the pool has no recovery mode, only its standard exits. `QUERIES.queryExit` returns what most pools will pay, but FX and Element pools do not support it, and they do not answer `getPausedState()` either. Exit encodings differ by pool type, including the proportional one: composable stable uses kind 2, not 1, and FX and Element pools take no exit kind. Follow that pool type's section in the guide.
 
 ## Gauge
 

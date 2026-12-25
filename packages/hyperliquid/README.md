@@ -88,7 +88,7 @@ Version 0.2.0 renames `hyperliquid-research` to `hyperliquid-analyze` and `hyper
 
 Reinstall to get the current names. Update saved prompts and harness configuration, then remove the old installed directories only after checking for local edits. No alias skills are retained. Other skills and credentials are unaffected by the repository rename.
 
-Pin `galleon-hyperliquid-skills@0.5.1` for a reproducible npm release, or use `@latest` for the current published package. Skill installers and deployers should pin a reviewed source revision and inspect changes before upgrading.
+Pin `galleon-hyperliquid-skills@0.5.2` for a reproducible npm release, or use `@latest` for the current published package. Skill installers and deployers should pin a reviewed source revision and inspect changes before upgrading.
 
 ## CLI
 
@@ -96,7 +96,7 @@ Pin `galleon-hyperliquid-skills@0.5.1` for a reproducible npm release, or use `@
 hl-skills catalog
 hl-skills validate .
 hl-skills audit example --out ./wallet-audit-example --json
-hl-skills audit capture --address <public-account> --network mainnet --start 2026-10-01T00:00:00Z --end 2026-10-02T00:00:00Z --out ./wallet-audit-live --json
+hl-skills audit capture --address <public-account> --network mainnet --start 2026-10-01T00:00:00Z --end 2026-10-01T23:59:59.999Z --out ./wallet-audit-live --json
 hl-skills audit analyze --input ./wallet-audit-live/capture.json --out ./wallet-audit-reproduced --json
 hl-skills risk --side long --equity 10000 --risk-percent 0.5 --entry 3000 --stop 2900 --stop-slippage-bps 10 --entry-fee-bps 1.5 --exit-fee-bps 4.5 --size-decimals 4 --json
 hl-skills funding --side short --notional 25000 --rate 0.0000125 --interval-hours 1 --hours 24 --json

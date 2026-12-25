@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only EVM RPC and official protocol APIs or UI. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.3"
+  version: "0.8.4"
 ---
 
 # Aerodrome Slipstream
@@ -36,7 +36,7 @@ Current upstream includes `depositTimestamp(tokenId)` and gauge-factory `penalty
 - **Stake:** verify ownership, matching pool, alive gauge and positive liquidity. Prepare NFT-specific `approve(gauge,tokenId)` if needed, then gauge `deposit(tokenId)`. Re-read custody and depositor membership. Do not substitute an ERC-20 approve or require blanket `setApprovalForAll`.
 - **Claim:** use the owner's `getReward(uint256 tokenId)` overload. The `getReward(address account)` overload can be voter-restricted. Include reward token, expected net amount, penalty assumptions and gas cost.
 - **Exit gauge:** gauge `withdraw(tokenId)` returns custody and may collect emissions/fees in the verified implementation. Confirm ownerOf and membership before any manager operation; do not assume a second claim remains necessary.
-- **Remove liquidity:** after withdrawal, use the deployed manager's decrease and collect interface with minimums, recipient and deadline. Some newer versions support special staked-liquidity operations; use them only after verifying that implementation. A normal wallet-owned manager recipe cannot simply operate on a gauge-owned NFT.
+- **Remove liquidity:** after withdrawal, use the deployed manager's decrease and collect interface with minimums, recipient and deadline. Early Velodrome gauges on Optimism have `increaseStakedLiquidity` and `decreaseStakedLiquidity`; both were removed from the source in April 2024, although the Slipstream specification still describes them. Use them only after finding them in that gauge's verified code. A normal wallet-owned manager recipe cannot simply operate on a gauge-owned NFT.
 - **Recenter:** withdraw, remove, collect, rebalance if requested, mint a new range, then optionally stake. Keep each dependent ID and amount unresolved until observed or atomically simulated.
 
 The skill is independently usable through reads and an unsigned official UI/tool handoff. Installation does not authorize signing, approvals or transfers. For an explicitly requested action, use an existing authorized wallet tool, exact terms and simulation; never build a signer here. Do not resend an uncertain deposit or withdrawal. Read the original receipt and both custody records first.

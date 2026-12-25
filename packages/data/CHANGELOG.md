@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.4 - 2026-12-25
+
+- AIXBT: `trend` measures public attention, not a 0-100 forecast. Topic lists filtered by project, and a topic's linked projects, need no key.
+- GoldRush: the general Streaming API docs are offline until January 2027.
+
 ## 0.8.3 - 2026-12-20
 
 - The yield screen rejects an empty or non-plain minimum TVL. An unset shell variable used to remove the size floor without a word. Its output now shows the chain, token and minimum it used.

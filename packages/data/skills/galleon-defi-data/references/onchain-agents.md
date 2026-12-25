@@ -18,7 +18,7 @@ Before execution, inspect SQL, data lineage, chain/time filters, schema and rele
 
 ## GoldRush indexed and streaming data
 
-[Official agent skill overview](https://goldrush.dev/docs/goldrush-agent-skills/overview/) separates foundational API, streaming API, CLI and x402 access. A broad advertised chain count does not guarantee a selected endpoint's chain, token or protocol-position coverage. Read the exact method schema and current pagination/cost contract.
+[Official agent skill overview](https://goldrush.dev/docs/goldrush-agent-skills/overview/) separates foundational API, CLI and x402 access. The general Streaming API docs are offline and due back in January 2027; the Hyperliquid WebSocket API is documented now (checked 2026-12-25). A broad advertised chain count does not guarantee a selected endpoint's chain, token or protocol-position coverage. Read the exact method schema and current pagination/cost contract.
 
 Preserve chain/account, endpoint, provider data timestamp, block height, retrieval time, page/cursor and decimal metadata. Websocket events and a historical portfolio snapshot are different evidence; record subscription state, dropped/disconnected intervals and last provider event. Reconnect does not fill missed events unless the official recovery mechanism does so. Key-backed quota and wallet-backed x402 purchases have separate authority; no automatic paid retry belongs in a free data lookup.
 

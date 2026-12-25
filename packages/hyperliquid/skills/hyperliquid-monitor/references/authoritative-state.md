@@ -10,6 +10,7 @@ Every account-scoped read in the [Info endpoint](https://hyperliquid.gitbook.io/
 |---|---|
 | Account mode | `userAbstraction`. `userDexAbstraction` is still documented but the API rejected it on 2026-12-13 |
 | Address role: user, agent and its master, vault, sub-account and its master | `userRole` |
+| Extra signing key besides the address's own | `userAuthState`; `slhPubKey` is `null` when none is set |
 | Sub-accounts and their balances | `subAccounts` |
 | Perp positions and cross margin | `clearinghouseState`, with `dex` where needed |
 | Spot balances and holds, including outcome tokens | `spotClearinghouseState` |

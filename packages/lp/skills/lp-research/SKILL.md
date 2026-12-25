@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Install-compatible rename notice. Not a second analysis workflow."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.3"
+  version: "0.8.4"
   renamed-to: "lp-analyze"
 ---
 

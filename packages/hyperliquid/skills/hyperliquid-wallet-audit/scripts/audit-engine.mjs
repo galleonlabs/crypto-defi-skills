@@ -8,6 +8,8 @@ export const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 const RESPONSE_LIMIT = 8388608;
 const TOTAL_RESPONSE_LIMIT = 67108864;
 const SNAPSHOTS = ["userRole", "userAbstraction", "clearinghouseState", "spotClearinghouseState", "frontendOpenOrders"];
+const HOUR_MS = 3600000;
+const DAY_MS = 24 * HOUR_MS;
 const TYPES = [...SNAPSHOTS, "userFillsByTime", "userFunding"];
 function object(value, label) { if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${label} must be an object`); return value; }
 function array(value, label) { if (!Array.isArray(value)) throw new Error(`${label} must be an array`); return value; }
@@ -164,12 +166,21 @@ export function analyzeCapture(capture) {
     for (const m of [total, market(coin)]) { m.fills += 1; m.closedPnl += closedPnl; m.notional += notional; addFee(m.feeByToken, token, fee); addFee(m.builderFeeByToken, token, builder); if (token === "USDC") { if (fee > 0n) m.positiveUsdcFees += fee; else m.rebatesUsdc -= fee; } const liquidity = row.crossed ? m.taker : m.maker; liquidity.fills += 1; liquidity.notional += notional; }
     const m = market(coin); if (m.initialObservedPosition === null) m.initialObservedPosition = { size: amount(startPosition), time: row.time, meaning: "position before first observed fill; window opening inventory and its earlier costs remain unknown" };
   }
+  const straddling = { count: 0, usdc: 0n };
   for (const row of funding.rows) {
     const delta = object(row.delta, "funding.delta"); const coin = text(delta.coin, "funding.coin"); if (delta.type !== "funding") throw new Error("unexpected non-funding delta");
     const value = decimal(delta.usdc, "funding.usdc"); decimal(delta.szi, "funding.szi"); decimal(delta.fundingRate, "funding.fundingRate");
     if (!isDefaultPerp(coin)) { excluded.fundingCount += 1; excluded.coins.add(coin); continue; }
+    // Old rows are one total per coin and UTC day, stamped at the day's start and covering payments from
+    // 00:00 to 23:00. nSamples counts those payments but not their hours, so a partial day cannot be split.
+    if (delta.nSamples != null && row.time + 23 * HOUR_MS >= scope.endTime) { straddling.count += 1; straddling.usdc += value; continue; }
     total.funding += value; market(coin).funding += value;
   }
+  if (straddling.count) gaps.push(`userFunding: ${straddling.count} daily total(s) include payments after the window end; ${amount(straddling.usdc)} USDC left out of funding and net. End the window at 23:59:59.999 UTC to include whole days`);
+  // The API omits a daily total stamped before startTime, so nothing in the response shows the loss.
+  // Days were seen to turn into totals from about 7 days after they ended; an hourly row proves this one has not.
+  const openingDayEnd = scope.startTime - scope.startTime % DAY_MS + DAY_MS;
+  if (data.has("userFunding") && scope.startTime % DAY_MS && Date.parse(capture.startedAt) - openingDayEnd >= 6 * DAY_MS && !funding.rows.some((row) => row.delta.nSamples == null && row.time < openingDayEnd)) gaps.push("userFunding: the window opens after 00:00 UTC on a day that may be stored as one daily total, which the API then omits; funding for that day may be missing. Start the window at 00:00 UTC");
   const history = {};
   for (const type of ["userFillsByTime", "userFunding"]) {
     const supplied = object(capture.history?.[type], `history.${type}`); const entries = capture.evidence.filter((entry) => entry.type === type);

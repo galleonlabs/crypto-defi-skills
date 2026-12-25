@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.8 - 2026-12-25
+
+- Yearn: correct the worked example. With `max_loss = 100` a redeem worth 1,050 cannot return 990; the vault rejects anything below 1,039.50.
+- Morpho's Actions API needs an API key.
+
 ## 0.4.7 - 2026-12-20
 
 - Vault exits: name the vaults whose `maxWithdraw` and `maxRedeem` cannot be trusted, and simulate those exits instead.

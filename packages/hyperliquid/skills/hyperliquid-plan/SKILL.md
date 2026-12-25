@@ -4,7 +4,7 @@ description: "Build an exact unsigned Hyperliquid ticket for any exchange action
 license: MIT
 compatibility: "Requires read-only market and account access for executable plans. The bundled risk script needs Node.js 20 or newer."
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
   protocol: "hyperliquid"
 ---
 

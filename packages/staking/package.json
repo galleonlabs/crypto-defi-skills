@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-staking-skills",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Plan liquid staking, restaking and queued withdrawals.",
   "type": "module",
   "license": "MIT",
