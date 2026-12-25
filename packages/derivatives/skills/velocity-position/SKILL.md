@@ -1,6 +1,6 @@
 ---
 name: velocity-position
-description: "Use when closing a position or withdrawing from Velocity Exchange, which shuts on 31 December 2026, checking what it returned afterwards, or finding what an old Drift account can still claim. Not for new positions or deposits."
+description: "Use when closing a position or withdrawing from Velocity Exchange, which shuts on 31 December 2026, checking what it returned afterwards, or finding what an old Drift account can still claim. Also use it to refuse a new position or deposit there."
 license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # Velocity position
 
-**Velocity is closing: exit only.** Never plan a deposit, borrow or new position. Users can reduce, repay and withdraw until the app closes at 00:00 UTC on 31 December 2026 (the end of 30 December). A large withdrawal can be refused until the market's 24-hour limit frees up, so start early. From 1 to 7 January 2027 Velocity closes open positions at the exchange's price, takes borrows out of collateral and sends the rest to the wallet that owns each account. The owner signs nothing, and there is no claim site. After 7 January, look for the payment in that wallet; if it is missing, use Velocity's Discord. [Closure notice](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down) · [FAQ](https://velocity.exchange/blog/velocity-wind-down-faq)
+**Velocity is closing: exit only.** Never plan a deposit, borrow or new position. Users can reduce, repay and withdraw until the app closes at 00:00 UTC on 31 December 2026 (the end of 30 December). A large withdrawal can be refused until the market's 24-hour limit frees up, so start early. From 1 to 7 January 2027 Velocity closes open positions at the exchange's price, takes borrows out of collateral and sends the rest to the wallet that owns each account. Velocity insurance fund stakes take 13 days to unstake; any left are returned to the wallet too. The owner signs nothing, and there is no claim site. After 7 January, look for the payment in that wallet; if it is missing, use Velocity's Discord. [Closure notice](https://velocity.exchange/blog/velocity-perpetuals-exchange-orderly-wind-down) · [FAQ](https://velocity.exchange/blog/velocity-wind-down-faq)
 
 Return a deployment-specific Velocity position assessment. Official migration guidance says the original Drift program is paused; Velocity has a new program, new account layouts and no transferred onchain state. A legacy Drift address is not a Velocity balance.
 
@@ -20,7 +20,7 @@ Collect cluster, RPC, public owner/subaccount and market. Resolve the current Ve
 
 Verify the mint on spot market 0 against the chosen cluster’s SDK configuration before labeling quote amounts. Velocity mainnet uses USDT, devnet uses dUSDT and legacy Drift mainnet used USDC. A mismatch or missing mint leaves collateral and settlement units unresolved.
 
-An old Drift account is history, not exposure. Its positions were settled at the 1 April 2026 snapshot and nothing moved to Velocity. Two claims remain at https://dfx.drift.trade, using the wallet that controlled the account that day. Insurance fund deposits close at 00:00 UTC on 1 July 2027; unclaimed ones go to the recovery pool. DFX recovery tokens close at 00:00 UTC on 1 January 2028; unclaimed ones are burned. Redeeming DFX is final. Both forms ask the claimant to confirm they are not a US person. Do not create or fund a new account.
+An old Drift account is history, not exposure. Its positions were settled at the 1 April 2026 snapshot and nothing moved to Velocity. Two claims remain at https://dfx.drift.trade, using the wallet that controlled the account that day. The claim for Drift insurance fund deposits closes at 00:00 UTC on 1 July 2027; unclaimed ones go to the recovery pool. DFX recovery tokens close at 00:00 UTC on 1 January 2028; unclaimed ones are burned. Redeeming DFX is final. Both claims release Drift from legal claims and ask the claimant to confirm they are not a US person, so have the user read the terms first. Do not create or fund a new account.
 
 ## Read fresh subscriptions and risk
 

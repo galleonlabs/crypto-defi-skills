@@ -2,7 +2,7 @@
 
 ## 0.3.5 - 2026-12-25
 
-- Superfluid: a vesting schedule that misses its claim date, or three days after the cliff when there is none, pays the recipient nothing. A stream that runs out of balance costs the sender the deposit.
+- Superfluid: a vesting schedule that misses its claim date, or three days after its cliff or start when there is none, pays the recipient nothing. A stream that runs out of balance costs the sender the deposit.
 - Sablier: an early claim in a variable-claim campaign gives up the unvested part for good.
 
 ## 0.3.4 - 2026-12-20

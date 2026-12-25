@@ -6,7 +6,7 @@
 - Read a borrow from `borrowed`. A negative `hold` also appears on accounts with no debt.
 - Name two reads that prove an action worked: `userToMultiSigSigners` after a multi-sig conversion and `eth_usingBigBlocks` after `evmUserModify`.
 - Add `userAuthState`, which shows an extra signing key, to the monitoring reads.
-- A stop past the liquidation price never fires, and a tight stop limit can rest unfilled. Say how to check both.
+- A stop past the liquidation price comes too late, and a tight stop limit can rest unfilled. Say how to check both.
 - Sends stay on Hyperliquid, and the old Arbitrum bridge loses deposits under 5 USDC. Give the rules before funds move.
 - Approving an agent with an existing name replaces that agent.
 

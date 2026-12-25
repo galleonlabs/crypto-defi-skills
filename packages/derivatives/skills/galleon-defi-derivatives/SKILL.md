@@ -70,6 +70,6 @@ For a named protocol task, load its focused skill when installed. Discover it by
 
 - `gmx-position`: reviewing a GMX perpetual position or order through SDK v2, including market capacity, fees, keeper execution and request-id reconciliation.
 - `derive-options`: reviewing Derive v3 option instruments, premium and margin scenarios, or reconciling subaccount orders, fills and session scope.
-- `velocity-position`: closing a position or withdrawing from Velocity Exchange, which shuts on 31 December 2026, checking what it returned afterwards, or finding what an old Drift account can still claim. Not for new positions or deposits.
+- `velocity-position`: closing a position or withdrawing from Velocity Exchange, which shuts on 31 December 2026, checking what it returned afterwards, or finding what an old Drift account can still claim. Also use it to refuse a new position or deposit there.
 - `pendle-boros`: reviewing Boros funding-rate derivatives, implied versus realized rates, margin and delegated-agent scope before any trading action.
 - `jupiter-perps`: inspecting Jupiter Perpetuals position and PositionRequest accounts, borrowing fees, triggers or pending close evidence on Solana.
