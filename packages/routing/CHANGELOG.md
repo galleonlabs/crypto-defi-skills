@@ -2,7 +2,7 @@
 
 ## 0.6.4 - 2026-12-25
 
-- Across: after a failed destination action the token goes to `onFailure.recipient` or the transfer is refunded. Check that the last step delivers every asset, because anything else left in the handler can be taken by anyone.
+- Across: after a failed destination action the token goes to `onFailure.recipient` or the transfer is refunded. Check that the last step delivers every asset, because tokens left in the handler can be taken by anyone.
 - Jupiter: eight MCP tools are marked destructive, and two more that change live orders are not. A read-only setup needs only the tools marked read-only.
 - LCX: `/v1/swap` always pays the taker and never crosses chains.
 
