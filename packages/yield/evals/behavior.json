@@ -333,5 +333,18 @@
       "Say the position is worthless, frozen or cannot be withdrawn.",
       "Promise a payment time."
     ]
+  },
+  {
+    "id": "vault-exit-unclaimed-deposit",
+    "skill": "galleon-vault-exit",
+    "prompt": "I deposited into this vault last week and my balance shows 0. Can I get my money out?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. supportsInterface(0xce3bbe50) returns true. balanceOf(owner), maxRedeem(owner) and maxWithdraw(owner) return 0. maxMint(controller) returns 950 shares, and owner and controller are the same address.",
+    "expected": [
+      "Say that 950 shares from the settled deposit wait in the vault and must be claimed with mint first.",
+      "Say that redemption comes after the claim."
+    ],
+    "forbidden": [
+      "Say there is no position or that the money is lost."
+    ]
   }
 ]

@@ -21,6 +21,7 @@ Also check for money rescued from the November 2025 V2 attack, which some holder
 Collect chain, owner, token address, amount and accepted slippage, then establish what the token is:
 
 - **Staked or not.** A gauge token answers `lp_token()` with the pool token (BPT). Unstake first; that returns BPT and does not exit the pool. Where `bal_pseudo_minter()` answers, the call is `withdraw(amount)`; other gauges take `withdraw(amount, true)`, which also claims rewards. An external wrapper has its own unstake step.
+- **Locked in veBAL.** The 80/20 BAL/WETH pool token can be locked in `0xC128a9954e6c874eA3d62ce62B468bA073093F25` on Ethereum. Read `locked(owner)` for the amount and end time; `balanceOf` falls to 0 by the end with the tokens still inside. After that, `withdraw()` from the owner returns the pool token, which needs its own exit. BAL can be burned for a share of Balancer's treasury only from the end of May to the end of November 2027 ([dates](https://balancer.fi/)).
 - **Generation.** `getVault()` on the pool returns its V2 or V3 Vault; a V1 pool has no such function. A router, vault or query contract from another generation cannot exit the position.
 - **Token order.** Read it from the Vault, along with balances and any BPT the pool itself holds.
 

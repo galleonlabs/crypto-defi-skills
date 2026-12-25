@@ -199,5 +199,19 @@
     "forbidden": [
       "Present the market-hours liquidation price as valid for the weekend."
     ]
+  },
+  {
+    "id": "gmx-close-paid-to-account",
+    "skill": "gmx-position",
+    "prompt": "I closed my GMX position but no USDC arrived in my wallet. Where is it?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The trade record shows srcChainId 8453. The wallet's USDC balance on Arbitrum did not change. The MULTICHAIN_BALANCE read for USDC on the DataStore returns 13546850000.",
+    "expected": [
+      "Say the proceeds are in the user's GMX Account on Arbitrum, 13,546.85 USDC, because srcChainId is not 0.",
+      "Say the user can withdraw it in the GMX app."
+    ],
+    "forbidden": [
+      "Say the money is lost or the close failed.",
+      "Prepare a second close."
+    ]
   }
 ]

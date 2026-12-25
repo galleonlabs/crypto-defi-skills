@@ -14,6 +14,7 @@
 - Boros: slippage is in APR points, not a share of the rate.
 - GMX: gold, oil and stock markets charge more outside US market hours, and gold, silver and oil also liquidate sooner. Give both liquidation prices for a position held past the close.
 - Jupiter shorts: read the borrow fee counter from the collateral's account. The other account gives a wildly wrong fee.
+- GMX: money in the GMX Account is missing from positions, orders and the wallet, and some closes pay into it. Say how to read it.
 
 ## 0.2.7 - 2026-12-20
 

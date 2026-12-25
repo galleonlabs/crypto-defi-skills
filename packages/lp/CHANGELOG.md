@@ -12,6 +12,7 @@
 - Balancer: some holders are owed money rescued from the November 2025 attack, which Merkl's normal lookup hides. Say how to find it and claim before 29 January 2027.
 - Aerodrome and Velodrome classic pools keep trading fees outside the reserves. Count them, and claim them: removing liquidity does not pay them.
 - Uniswap: name the stand-in recipient addresses and when each is safe.
+- Balancer: pool tokens locked in veBAL read as 0 once the lock ends. Say how to find and withdraw them, and when BAL can be exchanged for treasury assets.
 
 ## 0.8.3 - 2026-12-20
 
