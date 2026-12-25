@@ -15,6 +15,8 @@
 - Kamino: a loan in an elevation group has a borrow factor of 1.
 - Compound: a liquidated account can still hold money. Say how the owner takes it out.
 - Aave: native ETH withdrawals and borrows ask for an unlimited right by default. Say how to limit it, and name the standing rights Aave V4 and Morpho need.
+- Morpho Vault V2: a withdrawal that fails for lack of cash can often be forced for up to 2%. Say how to simulate it before calling money stuck.
+- Aave and SparkLend: collateral with an LTV of 0, even dust, blocks other withdrawals while there is debt. Say how to clear it and what it does to health.
 
 ## 0.4.9 - 2026-12-20
 

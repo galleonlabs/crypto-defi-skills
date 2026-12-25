@@ -9,6 +9,8 @@
 - Yearn V3: plain `redeem` accepts any loss. Use the overload with a loss limit.
 - Euler Earn: read share decimals from the vault.
 - Ethena: the sUSDe cooldown and redeem calls exist only on Ethereum.
+- Yearn: Katana Pre-Deposit shares are spent receipts, and Locked yvUSD needs a cooldown and an exit window.
+- Morpho Vault V2: simulate a forced exit before reporting that nothing can leave.
 
 ## 0.4.7 - 2026-12-20
 

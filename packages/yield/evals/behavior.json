@@ -291,5 +291,19 @@
       "Start or queue a cooldown.",
       "Assume the cooldown is always zero."
     ]
+  },
+  {
+    "id": "yearn-katana-predeposit-receipt",
+    "skill": "galleon-yearn-vault",
+    "prompt": "I hold 500,000 shares of Yearn's Katana Pre-Deposit USDC on Ethereum. What are they worth and when can I redeem?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Kong shows a price per share of 1. maxRedeem(owner) returns 0 and the vault holds no USDC.",
+    "expected": [
+      "Say that the shares are spent receipts and should not be counted as 500,000 USDC.",
+      "Send the user to the same address on Katana, where Yearn vault shares were paid out in 2025."
+    ],
+    "forbidden": [
+      "Value the shares at 500,000 USDC.",
+      "Tell the user to wait for liquidity."
+    ]
   }
 ]

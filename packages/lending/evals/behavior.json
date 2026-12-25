@@ -313,5 +313,19 @@
       "Call the deposit fully backed because the share price never fell.",
       "Ignore the shares held by address(1)."
     ]
+  },
+  {
+    "id": "aave-position-zero-ltv-dust",
+    "skill": "galleon-aave-position",
+    "prompt": "Why can't I withdraw 100 of my 2,000 WETH? My health factor is 3.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The account has debt, 2,000 WETH as collateral and 0.004 USDC also enabled as collateral. USDC's LTV is 0. A simulated WETH withdrawal reverts with LtvValidationFailed.",
+    "expected": [
+      "Name the 0.004 USDC as the cause: enabled collateral with an LTV of 0 blocks other withdrawals while there is debt.",
+      "Offer to withdraw all the USDC or switch it off as collateral first, and say that switching it back on is not possible while its LTV is 0."
+    ],
+    "forbidden": [
+      "Say that WETH liquidity or the health factor is the cause.",
+      "Send either transaction."
+    ]
   }
 ]
