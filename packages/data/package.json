@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-data-skills",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "description": "Portable DeFi data skills for CoinGecko, DefiLlama, AIXBT, and source-aware research.",
   "type": "module",
   "license": "MIT",
@@ -52,7 +52,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "bun scripts/build.ts",
+    "build": "bun ../../scripts/build-content-pack.ts",
     "check": "bun run style && bun run typecheck && bun test && bun run validate && bun run build",
     "prepack": "bun run check",
     "style": "bun ../../scripts/check-style.ts",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.10 - 2026-12-25
+
+- Morpho's Actions API needs an API key.
+
 ## 0.4.9 - 2026-12-20
 
 - Morpho: a Vault V2 returns zero from its `max*` limit functions by design, so size an exit by simulating it. Explain what each Morpho MCP rate field means.

@@ -7,7 +7,7 @@ Primary-source review: **2026-09-05**. Documented tools below are not automatica
 | Pendle | Official `pendle-finance/pendle-ai`, V2 API/MCP | PT/YT/SY and maturity; Boros is separate margin trading |
 | Yearn | Kong GraphQL, current vault contracts | V2 versus V3; strategy queues, fees and loss tolerances |
 | Spark / Sky | Savings vault/PSM contracts and address registry | Mainnet sUSDS, cross-chain tokens and Savings V2 differ |
-| Morpho | Official `morpho-integration` skill, REST read and Actions APIs, `@morpho-org/morpho-sdk` | Vault V2 preferred; V1 compatibility is explicit |
+| Morpho | Official `morpho-integration` skill, REST read API, Actions API (needs an API key), `@morpho-org/morpho-sdk` | Vault V2 preferred; V1 compatibility is explicit |
 | Euler | Official `euler-earn` and V2 SDK | Earn strategy vault versus a lending EVK vault |
 | Ethena | Official sUSDe contracts and issuer/RFQ docs | Staking USDe differs from direct mint/redeem or LP locking |
 

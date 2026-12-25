@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 - 2026-12-25
+
+- Safe API Kit 6 reads pending proposals and executed history through separate clients and service URLs.
+
 ## 0.2.11 - 2026-12-20
 
 - The evidence validator rejects a contract address given as a list.

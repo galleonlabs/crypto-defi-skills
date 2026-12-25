@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.8 - 2026-12-25
+
+- GMX: `relay_unknown` is a possible order status that the SDK types leave out, and a reverted relay leaves a signature that can still be used until its deadline. Say what to check before replacing an order.
+- GMX: limit, trigger, edit and cancel requests can stay at `created`, so stop polling there and read the open orders.
+
 ## 0.2.7 - 2026-12-20
 
 - Derive: `public/order_quote` takes a fully signed order, so it is no longer listed as an unsigned read. Withdrawals pay the owner wallet unless a `recipient` is signed.

@@ -128,7 +128,7 @@ Prefer the named protocol procedure when it matches the task and deployment. Use
 | [`jupiter-swap`](../packages/routing/skills/jupiter-swap/SKILL.md) | Review a Jupiter Swap v2 route | Quote route, fees, executable-versus-quote-only status and Solana transaction validity and settlement checks |
 | [`lcx-liberty-swap`](../packages/routing/skills/lcx-liberty-swap/SKILL.md) | Review an LCX Liberty DEX quote and unsigned build | Key check, after-gas floor, spender and router target, quote expiry, simulation state and cross-chain delivery tracking |
 | [`relay-bridge`](../packages/routing/skills/relay-bridge/SKILL.md) | Reconcile a Relay cross-chain route | Quote/step identity, outstanding dependencies, destination delivery and unresolved or refundable state |
-| [`across-bridge`](../packages/routing/skills/across-bridge/SKILL.md) | Review an Across route and destination fill | Quote fees/limits, deposit identity, fill deadline and actual destination token/recipient/amount or refund status |
+| [`across-bridge`](../packages/routing/skills/across-bridge/SKILL.md) | Review an Across route and destination fill | Quote fees/limits, order ID, terminal status and actual destination token/recipient/amount or refund |
 | [`circle-cctp`](../packages/routing/skills/circle-cctp/SKILL.md) | Track a CCTP message through attestation and mint | Burn/message identity, attestation/finality state, destination nonce consumption and actual USDC mint evidence |
 
 ### Payments and streams

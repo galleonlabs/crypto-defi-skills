@@ -20,7 +20,7 @@ Each protocol procedure bundles its exact read recipes and dated primary source 
 
 ## GMX order status, 2026-12-20
 
-[GMX API troubleshooting](https://docs.gmx.io/docs/api/troubleshooting/) explains why order status depends on the host that prepared the order. Its guidance on resending a signed withdrawal after a `503` applies to cross-chain withdrawals. The [SDK v2 examples](https://docs.gmx.io/docs/sdk/v2/examples/) still show `idempotencyKey`. Check the installed SDK and current API schema before using optional fields. This was a documentation check only.
+[GMX API troubleshooting](https://docs.gmx.io/docs/api/troubleshooting/) explains why order status depends on the host that prepared the order. Its guidance on resending a signed withdrawal after a `503` applies to cross-chain withdrawals. The [SDK v2 examples](https://docs.gmx.io/docs/sdk/v2/examples/) no longer show `idempotencyKey` (rechecked 2026-12-25). SDK 2.7.0 removed it; `requestId` identifies the request and `orderKeys` the on-chain orders. Check the installed SDK and current API schema before using optional fields. This was a documentation check only.
 
 ## Upstream recheck, 2026-12-13
 

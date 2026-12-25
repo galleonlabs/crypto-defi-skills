@@ -4,7 +4,7 @@ description: Set up and diagnose DeFi agent infrastructure, RPC access, managed 
 license: MIT
 compatibility: Portable instructions. The optional diagnostic needs public network access and Bun, or Node.js 20+ through the npm CLI.
 metadata:
-  version: "0.4.10"
+  version: "0.4.11"
   author: Galleon Labs
 ---
 

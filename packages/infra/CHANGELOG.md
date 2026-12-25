@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.11 - 2026-12-25
+
+- Wallet MCP: a request ID can belong to a write that was already sent, because only approval mode waits for the user. Say how to read the mode. Coinbase's approval page still describes one mode.
+- Wallet MCP can read other wallets where that is enabled. Where it is not, a headless session returns its own wallet instead, so check the resolved address.
+- AgentKit's network ID for Base is `base-mainnet`; `base` is the CDP SDK and Wallet MCP value.
+- The Alchemy CLI still lists `evm simulate`, but it calls methods Alchemy retired on 30 September 2026.
+
 ## 0.4.10 - 2026-12-20
 
 - Say that Coinbase is retiring Agentic Wallet, Payments MCP and the `awal` CLI, with a 15 January 2027 deadline to withdraw funds. Earlier guidance told agents to keep those wallets and not to move anything.

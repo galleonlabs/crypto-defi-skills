@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.3"
+  version: "0.8.4"
 ---
 
 # Balancer withdrawals
@@ -31,8 +31,9 @@ Check every address against the registry in Balancer's official exit guide, link
 | V3 | `Vault.isPoolInRecoveryMode(pool)` is true | Approve the BPT to the Router, then `Router.removeLiquidityRecovery(pool, exactBptAmountIn, minAmountsOut)`. Quote it with `queryRemoveLiquidityRecovery(pool, exactBptAmountIn)` as an `eth_call` from the zero address |
 | V3 | Paused, not in recovery mode | Anyone can call `Vault.enableRecoveryMode(pool)`. It goes first, as its own transaction; then use the recovery exit |
 | V2 | `pool.inRecoveryMode()` is true | `Vault.exitPool` with `userData = abi.encode(255, bptAmountIn)`. `queryExit` never works for kind 255, so compute each output as `balance × bptAmountIn / virtualSupply`, where virtual supply is `totalSupply` less any BPT the pool holds, and simulate the full call from the owner |
-| V2 | Unpaused, with `inRecoveryMode()` either false or reverting because the pool predates it | The pool type's normal proportional exit, quoted with `queryExit` |
-| V2 | Paused, not in recovery mode | No exit until governance enables recovery mode. Say so; no other exit kind works |
+| V2 | Unpaused, with `inRecoveryMode()` either false or reverting because the pool lacks it | The proportional exit for that pool type in the guide, with that type's own `userData`. Quote it with `queryExit`, except on FX pools (`pool.viewWithdraw`; match its amounts to tokens through `derivatives(0)` and `derivatives(1)`, not the Vault's order) and Element pools (ask for about 99% of your share of the Vault balances, then simulate the full call from the owner). Linear and phantom-stable pools exit only in recovery mode; the earliest ones lack it and have no exit |
+| V2 | Paused, `inRecoveryMode()` is false | No exit until governance enables recovery mode. Say so; no other exit kind works |
+| V2 | Paused, `inRecoveryMode()` reverts (Gyroscope E-CLPs) | The pause does not block the proportional exit: use kind 1, quote it with `queryExit`, and simulate the full call from the owner. If that reverts because a token's own transfers are paused, as GYD's are, set `toInternalBalance` to true, then withdraw each working token with `Vault.manageUserBalance`. Simulate that second step too; it was not tested here |
 
 On the paused V3 Vault, proportional and deposit calls revert with `VaultPaused()` (`0xda9f8b34`). That rules out those calls, not the withdrawal: check the recovery route before telling anyone their funds are stuck.
 

@@ -15,11 +15,13 @@ The five snapshot request bodies are:
 The history request bodies add epoch-millisecond `startTime` and `endTime`, both inclusive:
 
 ```json
-{"type":"userFillsByTime","user":"0x1111111111111111111111111111111111111111","startTime":1790812800000,"endTime":1790899200000,"aggregateByTime":false}
-{"type":"userFunding","user":"0x1111111111111111111111111111111111111111","startTime":1790812800000,"endTime":1790899200000}
+{"type":"userFillsByTime","user":"0x1111111111111111111111111111111111111111","startTime":1790812800000,"endTime":1790899199999,"aggregateByTime":false}
+{"type":"userFunding","user":"0x1111111111111111111111111111111111111111","startTime":1790812800000,"endTime":1790899199999}
 ```
 
 Use the actual input values. The example address and dates are synthetic inputs.
+
+`userFunding` can return old funding as one row per coin per UTC day instead of one per hour. Such a row has an integer `nSamples` (1 to 24, the number of payments; hourly rows have `null`), `usdc` is their sum, and `time` is 00:00:00.000 UTC at the start of the day it covers. Active accounts were seen to change roughly 7 to 10 days after the day ended; idle accounts keep hourly rows for months, so check `nSamples`, not age. In a daily row `szi` is an average, not a position. The API filters on `time` only: a window that starts after 00:00 UTC omits that whole day, and one that ends part-way through a day still returns that whole day. Use windows from 00:00:00.000 to 23:59:59.999 UTC. The helper leaves out a daily row that includes payments after the window end, states the amount, and marks coverage partial. Hyperliquid does not document this; it was observed on mainnet on 2026-12-25.
 
 ## Pagination and completeness
 
@@ -33,7 +35,7 @@ The helper never increments the boundary by one millisecond to escape a saturate
 
 `dex: ""` selects validator-operated perpetuals. Snapshot positions and outcome accounting cover that DEX only. Fills/funding can include other markets: spot names begin with `@` or contain `/`, outcome coins begin with `#`, and HIP-3 names contain `:`. These are captured and counted as excluded activity, not mixed into default-perp accounting. Other DEX exposure, subaccounts, vaults, staking and lending are not enumerated.
 
-Account abstraction mode is read independently. Under unified/portfolio-margin modes, spot token balances are the authoritative trading-balance endpoint; perpetual margin summary must not be added to them. The helper reports observed balances by token, without a USD conversion or portfolio-equity estimate. A borrow shows as a negative `total` or `hold`, with `borrowed` when the API returns it. Outcome-token balances carry no token index, so `token` is `null`.
+Account abstraction mode is read independently. Under unified/portfolio-margin modes, spot token balances are the authoritative trading-balance endpoint; perpetual margin summary must not be added to them. The helper reports observed balances by token, without a USD conversion or portfolio-equity estimate. Read a borrow from `borrowed`, and confirm it with `borrowLendUserState`. `total` can be negative or positive while a borrow is open, and neither it nor `hold` is the debt. A negative `hold` also appears with no borrow. Outcome-token balances carry no token index, so `token` is `null`.
 
 Position state and open orders are current at their sequential read times. They are not historical state at the window end. Open-order flags describe those records only. They do not prove protection between reads or for a matching position size and trigger price.
 

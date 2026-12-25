@@ -1,6 +1,6 @@
 {
   "name": "galleon-defi-yield-skills",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "description": "Evaluate vaults and yield tokens, including liquidity and maturity.",
   "type": "module",
   "license": "MIT",

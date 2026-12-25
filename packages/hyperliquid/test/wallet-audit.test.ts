@@ -118,6 +118,34 @@ test("empty history has undefined liquidity percentages and explicit retention g
   expect(renderReport(r)).not.toContain("undefined%");
 });
 
+test("old daily funding totals that cross the window are left out and reported", () => {
+  const day = Date.UTC(2026, 9, 1), hour = 3600000, taken = "2026-12-24T00:00:00.000Z";
+  // Each row: time, usdc, nSamples (null on hourly rows).
+  const audit = (startTime: number, endTime: number, rows: [number, string, number | null][]) => {
+    const c = copy();
+    c.startedAt = c.finishedAt = taken; Object.assign(c.scope, { startTime, endTime });
+    for (const entry of c.evidence) {
+      entry.startedAt = entry.finishedAt = taken;
+      const request = JSON.parse(entry.requestText);
+      if (request.startTime !== undefined) Object.assign(request, { startTime, endTime });
+      entry.requestText = JSON.stringify(request); entry.requestSha256 = sha256(entry.requestText);
+    }
+    change(c, "userFillsByTime", (fills) => fills.splice(0));
+    change(c, "userFunding", (all) => { const row = all[0]; all.splice(0, all.length, ...rows.map(([time, usdc, nSamples]) => ({ ...row, time, delta: { ...row.delta, usdc, nSamples } }))); });
+    const { outcome, coverage } = analyzeCapture(c);
+    return { funding: outcome.fundingUsdc, status: coverage.status, gaps: coverage.gaps };
+  };
+  const whole = { funding: "-3", status: "bounded", gaps: [] };
+  expect(audit(day, day + 24 * hour - 1, [[day, "-3", 24]])).toEqual(whole);
+  expect(audit(day, day + 24 * hour - 1000, [[day, "-3", 24]])).toEqual(whole);
+  expect(audit(day, day + 24 * hour, [[day, "-3", 24], [day + 24 * hour, "5", 1]])).toEqual({ funding: "-3", status: "partial", gaps: [expect.stringContaining("1 daily total(s) include payments after the window end; 5 USDC left out")] });
+  expect(audit(day, day + 12 * hour, [[day, "-3", 1]])).toMatchObject({ funding: "0", status: "partial" });
+  // The API returns nothing for a day whose total is stamped before the window.
+  expect(audit(day + 6 * hour, day + 18 * hour, [])).toEqual({ funding: "0", status: "partial", gaps: [expect.stringContaining("funding for that day may be missing")] });
+  // An idle account keeps hourly rows, so a late start loses nothing.
+  expect(audit(day + 6 * hour, day + 18 * hour, [[day + 7 * hour, "-3", null]])).toEqual(whole);
+});
+
 test("funding-only markets remain in accounting without a misleading fee-concentration table", () => {
   const c = copy(); change(c, "userFillsByTime", (rows) => rows.splice(0));
   const r = analyzeCapture(c);

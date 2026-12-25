@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.4 - 2026-12-25
+
+- The Uniswap link helper takes `--tick-lower` and `--tick-upper`, the ticks the range helper prints. The Uniswap app ignores price bounds, so links built with `--min-price` and `--max-price` opened with the app's own default range. Those two flags now stop with an error.
+- A new pool's `--initial-price` reaches the app. It used to be replaced with the app's own price.
+- Balancer V2: FX and Element pools do not support `queryExit`, FX quotes can list the tokens in a different order from the Vault, and composable stable pools use a different exit kind.
+- Balancer V2: some paused Gyroscope pools still allow a proportional exit. The skill used to say they had none.
+- VFAT: only the `quote_*` tools return calldata. `prepare_*` returns a reference to a stored plan.
+- Aerodrome and Velodrome: the staked-liquidity helpers exist only on early Optimism gauges, not on newer ones.
+
 ## 0.8.3 - 2026-12-20
 
 - The Uniswap link helper now opens the protocol version you asked for. Uniswap ignores the old parameter and opened v4 for a v3 or v2 position.

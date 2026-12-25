@@ -10,7 +10,7 @@ Collect the raw record before calculating performance.
 - `orderStatus` and `historicalOrders` for each order
 - detailed open orders across the review window where retained
 - `userFillsByTime`, paginated and deduplicated by trade ID; `userTwapSliceFills` for TWAPs
-- `userFunding` for the holding window
+- `userFunding` for the holding window; older rows can be daily totals (`nSamples` not null), which cannot be split to match a trade opened or closed during the day
 - position and balance state before, during, and after
 - non-funding ledger changes that affect account value, matched to sends and transfers by nonce and hash
 - account mode, DEX, market identity, and effective fee schedule

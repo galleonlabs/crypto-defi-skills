@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 - 2026-12-25
+
+- Wallet audit: old funding can come back as one total per day. A total that includes payments after the window end is now left out and named as a gap; it used to add up to a day of funding with no warning. A window that starts part-way through such a day is reported too. Use windows from 00:00:00.000 to 23:59:59.999 UTC.
+- Read a borrow from `borrowed`. A negative `hold` also appears on accounts with no debt.
+- Name two reads that prove an action worked: `userToMultiSigSigners` after a multi-sig conversion and `eth_usingBigBlocks` after `evmUserModify`.
+- Add `userAuthState`, which shows an extra signing key, to the monitoring reads.
+
 ## 0.5.1 - 2026-12-20
 
 - Wallet audit: finish the report for accounts that hold outcome tokens, borrow under portfolio margin or had a losing outcome settle at zero. Each of these stopped it before. Outcome-market orders are labelled `outcome`.

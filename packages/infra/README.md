@@ -26,7 +26,7 @@ Expected result: the workflow's required evidence, explicit gaps and a concrete 
 ## Install
 
 ```bash
-npm install -g galleon-defi-infra-skills@0.4.10
+npm install -g galleon-defi-infra-skills@0.4.11
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-defi-infra
 ```
 

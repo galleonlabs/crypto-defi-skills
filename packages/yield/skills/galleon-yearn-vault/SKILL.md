@@ -4,7 +4,7 @@ description: "Use when reviewing a Yearn V2 or V3 vault, strategy allocation, sh
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.7"
+  version: "0.4.8"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -27,7 +27,7 @@ For the selected implementation read asset, decimals, owner share balance, total
 
 ## Worked decision
 
-Synthetic 1,000 shares convert to 1,050 USDC accounting value. The owner-specific current withdrawal limit with a 0-bps loss bound is 800 USDC; a requested 1,000-USDC exit is not fully supported. A simulated `redeem` with `max_loss = 100` returns 990; `previewRedeem` takes no loss argument and would still show 1,050. Present both as different terms, retain the user's 0-bps bound and request no loss-tolerance expansion automatically. Shares and accounting assets must not be added as separate holdings.
+Synthetic 1,000 shares convert to 1,050 USDC accounting value. The owner-specific current withdrawal limit with a 0-bps loss bound is 800 USDC; a requested 1,000-USDC exit is not fully supported. A simulated `redeem` with `max_loss = 100` returns 1,040; `previewRedeem` takes no loss argument and would still show 1,050. Present both as different terms, retain the user's 0-bps bound and request no loss-tolerance expansion automatically. Shares and accounting assets must not be added as separate holdings.
 
 If Kong lags or a strategy changes liquidity, refresh direct contract state and invalidate the earlier executable quote. If a custom queue omits liquid strategies, explain the mismatch and simulate a documented compatible queue rather than claiming the vault has no assets. If simulation reverts, return the failed bound or strategy.
 

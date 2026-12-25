@@ -2,6 +2,7 @@
 
 const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 const CHAIN = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const MAX_TICK = 887_272;
 const DECIMAL = /^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/;
 
 function parseArgs(args) {
@@ -64,20 +65,15 @@ function decimalFlag(flags, key, required = false) {
   return value;
 }
 
-function decimalParts(value) {
-  const [integer, fraction = ""] = value.split(".");
-  return [integer.replace(/^0+(?=[0-9])/, ""), fraction.replace(/0+$/, "")];
-}
-
-function compareDecimals(left, right) {
-  const [leftInteger, leftFraction] = decimalParts(left);
-  const [rightInteger, rightFraction] = decimalParts(right);
-  if (leftInteger.length !== rightInteger.length) return leftInteger.length < rightInteger.length ? -1 : 1;
-  if (leftInteger !== rightInteger) return leftInteger < rightInteger ? -1 : 1;
-  const width = Math.max(leftFraction.length, rightFraction.length);
-  const paddedLeft = leftFraction.padEnd(width, "0");
-  const paddedRight = rightFraction.padEnd(width, "0");
-  return paddedLeft === paddedRight ? 0 : paddedLeft < paddedRight ? -1 : 1;
+function tickFlag(flags, key, tickSpacing) {
+  const value = stringFlag(flags, key);
+  if (value === undefined) return undefined;
+  const tick = Number(value);
+  if (!/^-?[0-9]+$/.test(value) || Math.abs(tick) > MAX_TICK) {
+    throw new Error(`--${key} must be a whole tick between -${MAX_TICK} and ${MAX_TICK}`);
+  }
+  if (tick % tickSpacing !== 0) throw new Error(`--${key} must be a multiple of --tick-spacing`);
+  return tick;
 }
 
 function validateCurrency(value, key) {
@@ -95,16 +91,19 @@ function help() {
 
 Usage:
   node scripts/uniswap-link.mjs --version v2 --chain <slug> --currency-a <address|NATIVE> --currency-b <address|NATIVE> [--json]
-  node scripts/uniswap-link.mjs --version <v3|v4> --chain <slug> --currency-a <address|NATIVE> --currency-b <address|NATIVE> --fee <uint24> --tick-spacing <n> (--full-range | --min-price <n> --max-price <n>) [options]
+  node scripts/uniswap-link.mjs --version <v3|v4> --chain <slug> --currency-a <address|NATIVE> --currency-b <address|NATIVE> --fee <uint24> --tick-spacing <n> (--full-range | --tick-lower <n> --tick-upper <n>) [options]
 
 Options:
   --amount <decimal>          Prefill one human-readable deposit amount
   --exact-field <TOKEN0|TOKEN1>
-  --initial-price <decimal>  Initial price for a new pool
-  --price-inverted
+                             Pool order, not the order of --currency-a and --currency-b
+  --initial-price <decimal>  New pool only: token1 per token0, or token0 per token1 with --price-inverted
+  --price-inverted           Show prices as token0 per token1
   --dynamic                  v4 dynamic fee
   --hook <address>           v4 hook
   --json
+
+Ticks are the pool's own, token1 per token0, as range.mjs prints them. Never negate them; --price-inverted does that.
 
 Verify the current interface schema, chain support, token order, fee, tick spacing, hook, and final wallet display before use.
 `);
@@ -119,6 +118,8 @@ function build(flags) {
     "fee",
     "tick-spacing",
     "full-range",
+    "tick-lower",
+    "tick-upper",
     "min-price",
     "max-price",
     "initial-price",
@@ -152,6 +153,8 @@ function build(flags) {
       "fee",
       "tick-spacing",
       "full-range",
+      "tick-lower",
+      "tick-upper",
       "min-price",
       "max-price",
       "initial-price",
@@ -174,16 +177,20 @@ function build(flags) {
   }
 
   const fullRange = booleanFlag(flags, "full-range");
-  const minPrice = decimalFlag(flags, "min-price");
-  const maxPrice = decimalFlag(flags, "max-price");
-  if (fullRange && (minPrice !== undefined || maxPrice !== undefined)) {
-    throw new Error("--full-range cannot be combined with price bounds");
+  // The Uniswap app silently ignores price bounds and opens its own default range.
+  if (flags.has("min-price") || flags.has("max-price")) {
+    throw new Error("the Uniswap app ignores price bounds; pass --tick-lower and --tick-upper from range.mjs");
   }
-  if (!fullRange && (minPrice === undefined || maxPrice === undefined)) {
-    throw new Error("custom ranges require --min-price and --max-price");
+  const tickLower = tickFlag(flags, "tick-lower", tickSpacing);
+  const tickUpper = tickFlag(flags, "tick-upper", tickSpacing);
+  if (fullRange && (tickLower !== undefined || tickUpper !== undefined)) {
+    throw new Error("--full-range cannot be combined with tick bounds");
   }
-  if (minPrice !== undefined && maxPrice !== undefined && compareDecimals(minPrice, maxPrice) >= 0) {
-    throw new Error("--min-price must be below --max-price");
+  if (!fullRange && (tickLower === undefined || tickUpper === undefined)) {
+    throw new Error("custom ranges require --tick-lower and --tick-upper");
+  }
+  if (tickLower !== undefined && tickUpper !== undefined && tickLower >= tickUpper) {
+    throw new Error("--tick-lower must be below --tick-upper");
   }
 
   const initialPrice = decimalFlag(flags, "initial-price") ?? "";
@@ -193,14 +200,21 @@ function build(flags) {
   if (version === "v3" && (isDynamic || hook !== undefined)) throw new Error("dynamic fees and hooks require v4");
   if (hook !== undefined && !ADDRESS.test(hook)) throw new Error("--hook must be a 20-byte address");
 
+  // With an inverted price the app negates both ticks and swaps them.
+  const range = tickLower === undefined || tickUpper === undefined
+    ? {}
+    : priceInverted
+      ? { minTick: 0 - tickUpper, maxTick: 0 - tickLower }
+      : { minTick: tickLower, maxTick: tickUpper };
   parts.push(
     `fee=${queryJson({ feeAmount, tickSpacing, isDynamic })}`,
     `priceRangeState=${queryJson({
       priceInverted,
       fullRange,
-      minPrice: minPrice ?? "",
-      maxPrice: maxPrice ?? "",
+      ...range,
       initialPrice,
+      // Without this flag the app replaces the initial price with its own.
+      ...(initialPrice === "" ? {} : { isInitialPriceDirty: true }),
       inputMode: "price",
     })}`,
   );

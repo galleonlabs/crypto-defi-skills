@@ -6,7 +6,7 @@ Primary-source review: **2026-09-05**. Access/eligibility, minimums, fees, suppo
 | --- | --- | --- |
 | Ondo Stocks | Authenticated REST, gRPC and issuer smart contracts | Onboarded API access, approved counterparties/wallets, product-specific jurisdiction rules |
 | Ondo OUSG | Qualified-access product documentation and issuer redemption interface | Eligibility, instant liquidity and non-instant business-day settlement differ |
-| Ondo USDY | Issuer onboarding, product terms and supported token deployments; onchain `USDY_InstantManager` on Ethereum, BSC and Tempo for addresses in OndoIDRegistry | Non-US offering restrictions and additional eligibility conditions; not OUSG or Stocks. USDY has 18 decimals, 6 on Tempo |
+| Ondo USDY | Issuer onboarding, product terms and supported token deployments; onchain `USDY_InstantManager` on Ethereum, BSC and Tempo for addresses in OndoIDRegistry | Non-US offering restrictions and additional eligibility conditions; not OUSG or Stocks. USDY has 18 decimals on Ethereum, BSC, Arbitrum, Mantle, Plume and Sei; 6 on Tempo, Solana and Sui; 7 on Stellar |
 | OpenEden TBILL | Permissioned TBILL Vault and issuer onboarding | KYC/KYB/KYT and wallet whitelisting; economic interest in a fund with offchain custody |
 
 ## Ondo Stocks
