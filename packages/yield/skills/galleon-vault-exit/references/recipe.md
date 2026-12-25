@@ -32,7 +32,7 @@ cast call "$VAULT" 'maxWithdraw(address)(uint256)' "$OWNER" --from "$CALLER" --r
 cast call "$VAULT" 'maxRedeem(address)(uint256)' "$OWNER" --from "$CALLER" --rpc-url "$RPC_URL" --block "$BLOCK"
 ```
 
-Some implementations do not compute these limits: Morpho Vault V2 and Maple's syrup tokens always return 0, while Symbiotic Core V2 and Ethena sUSDe return the full balance even when an exit would revert. For those, simulate the exact exit from the holder instead (on Maple, `requestRedeem(shares, owner)`). Otherwise choose the smaller supported portion in the requested unit. Then use exactly one corresponding preview with raw `ASSETS` or `SHARES` for that portion:
+Some implementations do not compute these limits: Morpho Vault V2 always returns 0 and Maple's syrup tokens nearly always do, while Symbiotic Core V2 and Ethena sUSDe return the full balance even when an exit would revert. For those, simulate the exact exit from the holder instead (on Maple, `requestRedeem(shares, owner)`). Otherwise choose the smaller supported portion in the requested unit. Then use exactly one corresponding preview with raw `ASSETS` or `SHARES` for that portion:
 
 ```sh
 cast call "$VAULT" 'previewWithdraw(uint256)(uint256)' "$ASSETS" --from "$CALLER" --rpc-url "$RPC_URL" --block "$BLOCK"

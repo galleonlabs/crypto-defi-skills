@@ -28,7 +28,7 @@ Collect `asset()`, share and asset decimals, `balanceOf(owner)`, `maxWithdraw(ow
 `max*` is a limit only when the implementation computes one, and a 0 can mean only that the exit starts with another call. For the vaults below, record the limit as unread (`null` in the helper, never 0), read the protocol's own liquidity or gate functions, and let a holder-side simulation of the exact amount decide.
 
 - **Morpho Vault V2** returns 0 for every account. If an exit reverts for lack of cash, also simulate one `multicall` of `forceDeallocate(adapter, data, assets, owner)` for the shortfall, then `withdraw`: it can pull cash from the vault's other markets for up to 2% of the amount forced. Leave shares to pay that: withdrawing the full balance reverts. Use one `forceDeallocate` per market if one lacks the cash. `data` is the ABI-encoded market parameters for a Blue market adapter and empty for a vault adapter.
-- **Maple** syrupUSDC, syrupUSDT and syrupUSDG on Ethereum return 0 for every account, previews included. Value the shares with `convertToExitAssets(shares)` and simulate `requestRedeem(shares, owner)`. It joins a queue that pays the owner's wallet, usually within minutes but sometimes after up to 30 days.
+- **Maple** syrupUSDC, syrupUSDT and syrupUSDG on Ethereum return 0, previews included, unless Maple has set the account to manual redemption. Value the shares with `convertToExitAssets(shares)` and simulate `requestRedeem(shares, owner)`. It joins a queue that pays the owner's wallet, usually within minutes but sometimes after up to 30 days.
 - **Symbiotic Core V2** returns the holder's full balance even when nothing can be withdrawn.
 - **Ethena sUSDe** returns the full balance while a nonzero cooldown makes `withdraw` and `redeem` revert.
 
