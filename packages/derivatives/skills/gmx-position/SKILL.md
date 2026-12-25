@@ -18,7 +18,7 @@ Collect chain, public account, market, side, collateral token, intended size and
 
 Read prices, market configuration, available trading capacity, current positions and orders. Confirm data age and JIT-aware capacity for the requested side/size. Measure collateral and margin with protocol math, retaining raw USD/token units. Include position fees, borrowing, signed funding, price impact, execution/keeper gas and any relay charges separately. A displayed leverage limit does not guarantee current capacity.
 
-Most commodity, stock and index markets, such as GOLD, WTIOIL and SPY, use stricter off-hours settings from their US market close until just after it reopens, and the API returns only the settings in force now. Fees rise, and GOLD, SILVER, WTIOIL and BRENTOIL positions are liquidated at 0.8% remaining collateral instead of 0.5% (2026-12-25), so the liquidation price moves with no price change. For a position held past the close, also give the liquidation price at GMX's [off-hours figures](https://docs.gmx.io/docs/trading/tradfi-markets/).
+Most commodity, stock and index markets, such as GOLD, WTIOIL and SPY, use stricter off-hours settings from their US market close until just after it reopens, and the API returns only the settings in force now. Fees rise, and GOLD, SILVER, WTIOIL and BRENTOIL positions are liquidated once the collateral left falls below 0.8% of position size instead of 0.5% (2026-12-25), so the liquidation price moves with no price change. For a position held past the close, also give the liquidation price at GMX's [off-hours figures](https://docs.gmx.io/docs/trading/tradfi-markets/).
 
 ## Bound the unsigned plan
 

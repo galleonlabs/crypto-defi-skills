@@ -20,7 +20,7 @@ Position identity includes side and both custody identities; do not combine diff
 
 ## Read costs and contingent actions
 
-Evaluate entry/mark, size, collateral, borrow accumulator and request state. Unpaid borrow fee = (`fundingRateState.cumulativeInterestRate` − the position's `cumulativeInterestSnapshot`) ÷ 1e9 × `sizeUsd`. Read that rate from the `collateralCustody` account: on a short, `custody` is a different account and gives a wildly wrong fee; do not label them interchangeable with signed cross-venue funding. On JLP markets liquidation takes all remaining collateral. `collateralUsd` does not yet show unpaid borrow fees, so subtract them in your own liquidation estimate; the CLI's `liquidationPriceUsd` already includes them.
+Evaluate entry/mark, size, collateral, borrow accumulator and request state. Unpaid borrow fee = (`fundingRateState.cumulativeInterestRate` − the position's `cumulativeInterestSnapshot`) ÷ 1e9 × `sizeUsd`. Read that rate from the `collateralCustody` account: on a short, `custody` is a different account and gives a wildly wrong fee. Do not treat borrow fees as interchangeable with signed cross-venue funding. On JLP markets liquidation takes all remaining collateral. `collateralUsd` does not yet show unpaid borrow fees, so subtract them in your own liquidation estimate; the CLI's `liquidationPriceUsd` already includes them.
 
 Read active trigger requests separately from current position exposure. For increases and decreases, inspect side-dependent priceSlippage direction, swap minimum, entirePosition flag and intended size delta. A newly created PositionRequest is an instruction waiting for execution, not a completed close. Its ATA can temporarily hold deposit/withdraw assets.
 
