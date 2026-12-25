@@ -7,7 +7,7 @@
 - Name two reads that prove an action worked: `userToMultiSigSigners` after a multi-sig conversion and `eth_usingBigBlocks` after `evmUserModify`.
 - Add `userAuthState`, which shows an extra signing key, to the monitoring reads.
 - A stop past the liquidation price comes too late, and a tight stop limit can rest unfilled. Say how to check both.
-- Sends stay on Hyperliquid, and the old Arbitrum bridge loses deposits under 5 USDC. Give the rules before funds move.
+- `usdSend`, `spotSend` and `sendAsset` stay on Hyperliquid, and the old Arbitrum bridge loses deposits under 5 USDC. Give the rules before funds move.
 - Approving an agent with an existing name replaces that agent.
 
 ## 0.5.1 - 2026-12-20
