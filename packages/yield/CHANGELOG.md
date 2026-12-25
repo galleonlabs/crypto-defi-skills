@@ -7,6 +7,7 @@
 - Euler Earn keeps a realized loss in the share price. Say how to read what is missing.
 - Pendle: PT redeems for less than one unit while the exchange rate is below the recorded index. Selling YT before a discrete payout can forfeit accrued yield, and waiting after expiry forfeits yield.
 - Yearn V3: plain `redeem` accepts any loss. Use the overload with a loss limit.
+- Euler Earn: read share decimals from the vault.
 
 ## 0.4.7 - 2026-12-20
 

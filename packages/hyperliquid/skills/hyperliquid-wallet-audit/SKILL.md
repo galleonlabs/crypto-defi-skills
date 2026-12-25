@@ -37,11 +37,11 @@ Replace the synthetic address and window with the user's requested public inputs
 ## Workflow
 
 1. Resolve account address, network, time window and output directory from the request or existing context. Ask only for a missing input that changes correctness. Read [data scope and API limits](references/data-contract.md) when choosing the window or interpreting coverage.
-2. Capture sequential public `userRole`, `userAbstraction`, `clearinghouseState`, `spotClearinghouseState`, `frontendOpenOrders`, `userFillsByTime` and `userFunding` reads. The helper accepts only the two official network endpoints and the named read types. Page limits, timeout and response-byte limits bound the work.
+2. Capture sequential public `userRole`, `userAbstraction`, `clearinghouseState`, `spotClearinghouseState`, `frontendOpenOrders`, `userFillsByTime`, `userTwapSliceFillsByTime` and `userFunding` reads. `userFillsByTime` leaves out trades made by TWAP orders, so both fill reads count. The helper accepts only the two official network endpoints and the named read types. Page limits, timeout and response-byte limits bound the work.
 3. Verify the request/response SHA256 manifest and deduplicate identical activity. Malformed numbers, unsafe identities, conflicting duplicates, wrong account/network and out-of-window records fail closed. An HTTP or network failure is retained as an explicit missing read. Do not treat it as zero activity or retry indefinitely.
 4. Analyze default-perp closed PnL, signed fees/rebates and funding, maker/taker notional shares and per-market fee concentration. Fees retain their token denomination. `builderFee` is already included in `fee`; do not add it again. Non-USDC fees without valuation keep net USDC unavailable.
 5. Separate current default-perp positions and spot balances from historical activity. Under unified or portfolio-margin accounts, spot balances are the trading-balance source. Do not add them to perpetual `accountValue`. Other DEX positions are outside this helper's exposure scope.
-6. Return the observed outcome, largest supported cost or exposure finding, coverage status and files. State that API exhaustion does not prove a complete window. Report initial inventory from the first observed fill as an observation, not the window's opening position.
+6. Return the observed outcome, largest supported cost or exposure finding, coverage status and files. State that API exhaustion does not prove a complete window. If a gap says older fills may have been deleted, say so before the net figure, and give no result for the days before the oldest fill. Report initial inventory from the first observed fill as an observation, not the window's opening position.
 
 ## Output and offline reproduction
 

@@ -4,6 +4,7 @@
 
 - Symbiotic V2: a direct `redeem` or `withdraw` pays at once up to `withdrawable()`, but reverts while queued requests are unfilled.
 - EigenLayer: some operators can have slashed stake paid to an address the service chose. Say how to check.
+- EigenLayer: `getWithdrawableShares` leaves out shares already queued for withdrawal.
 
 ## 0.4.2 - 2026-12-20
 

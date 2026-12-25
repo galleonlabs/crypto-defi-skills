@@ -8,6 +8,8 @@
 - Morpho V1.1 vaults keep a realized loss in the share price. Say how to read what is missing.
 - Fixed-rate loans on Kamino and Morpho Midnight are liquidated after their end date even when healthy.
 - Euler: read a falling liquidation limit and its target, and never send tokens to a derived sub-account address.
+- Kamino: divide the `Sf` amounts by 2^60.
+- Save: say how to install the SDK when it fails to load.
 
 ## 0.4.9 - 2026-12-20
 

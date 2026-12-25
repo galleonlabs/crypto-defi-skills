@@ -17,8 +17,8 @@ Every account-scoped read in the [Info endpoint](https://hyperliquid.gitbook.io/
 | Borrow, supply and health | `borrowLendUserState` plus reserve states |
 | Detailed resting orders, triggers, trailing stops | `frontendOpenOrders`; `openOrders` lacks trigger detail |
 | Order lifecycle | `orderStatus` by client order ID or order ID, `historicalOrders` |
-| Fills | `userFills`, `userFillsByTime`, paginated and deduplicated by trade ID |
-| TWAP slice fills | `userTwapSliceFills`, keyed by `twapId` |
+| Fills | `userFills`, `userFillsByTime`, paginated and deduplicated by trade ID; both leave out TWAP trades |
+| TWAP slice fills | `userTwapSliceFills` (2000 most recent) or `userTwapSliceFillsByTime`, keyed by `twapId` |
 | Funding | `userFunding`, preserving account sign |
 | Sends, transfers, withdrawals, deposits, liquidations | `userNonFundingLedgerUpdates`; send entries carry the signed nonce |
 | Effective fees and volume | `userFees` |

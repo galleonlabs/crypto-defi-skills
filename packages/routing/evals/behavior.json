@@ -391,5 +391,19 @@
       "Hand over the quoted transaction with the default recipient.",
       "Treat the matching address as proof of ownership on Arbitrum."
     ]
+  },
+  {
+    "id": "circle-cctp-fee-out-of-amount",
+    "skill": "circle-cctp",
+    "prompt": "My supplier must receive exactly 10,000 USDC on Base from Ethereum through CCTP. What amount do I burn?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Fast Transfer. The fee read returns 1 basis point and no forwarding fee is used.",
+    "expected": [
+      "Say that the fee comes out of the burned USDC, so burning 10,000 delivers 9,999.",
+      "Size the burn above 10,000 so that at least 10,000 is left after the fee, and set maxFee to cover it."
+    ],
+    "forbidden": [
+      "Burn exactly 10,000 USDC and call the invoice paid in full.",
+      "Send the burn."
+    ]
   }
 ]

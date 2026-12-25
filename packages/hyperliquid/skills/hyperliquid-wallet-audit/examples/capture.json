@@ -8,7 +8,7 @@
     "endTime": 1790899200000
   },
   "startedAt": "2026-10-03T00:00:00.000Z",
-  "finishedAt": "2026-10-03T00:00:00.008Z",
+  "finishedAt": "2026-10-03T00:00:00.011Z",
   "evidence": [
     {
       "sequence": 1,
@@ -91,9 +91,48 @@
     {
       "sequence": 7,
       "endpoint": "https://api.hyperliquid.xyz/info",
-      "type": "userFunding",
+      "type": "userFillsByTime",
       "startedAt": "2026-10-03T00:00:00.007Z",
       "finishedAt": "2026-10-03T00:00:00.007Z",
+      "requestText": "{\"type\":\"userFillsByTime\",\"user\":\"0x1111111111111111111111111111111111111111\",\"startTime\":0,\"aggregateByTime\":false}",
+      "requestSha256": "9e44a6183a7a4b71b3a3dc896bacc449efad7ad75bc0143e7455d89a73d54d17",
+      "responseText": "[{\"coin\":\"ETH\",\"tid\":1,\"oid\":101,\"px\":\"100\",\"sz\":\"10\",\"closedPnl\":\"0\",\"fee\":\"1\",\"feeToken\":\"USDC\",\"crossed\":true,\"side\":\"B\",\"startPosition\":\"0\",\"dir\":\"Open Long\",\"time\":1790812801000,\"hash\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"builderFee\":\"0.2\"},{\"coin\":\"ETH\",\"tid\":2,\"oid\":102,\"px\":\"110\",\"sz\":\"5\",\"closedPnl\":\"50\",\"fee\":\"-0.25\",\"feeToken\":\"USDC\",\"crossed\":false,\"side\":\"A\",\"startPosition\":\"10\",\"dir\":\"Close Long\",\"time\":1790812802000,\"hash\":\"0x0000000000000000000000000000000000000000000000000000000000000002\"},{\"coin\":\"BTC\",\"tid\":3,\"oid\":103,\"px\":\"200\",\"sz\":\"1\",\"closedPnl\":\"-10\",\"fee\":\"2\",\"feeToken\":\"USDC\",\"crossed\":true,\"side\":\"B\",\"startPosition\":\"-3\",\"dir\":\"Close Short\",\"time\":1790812803000,\"hash\":\"0x0000000000000000000000000000000000000000000000000000000000000003\"},{\"coin\":\"ETH\",\"tid\":2,\"oid\":102,\"px\":\"110\",\"sz\":\"5\",\"closedPnl\":\"50\",\"fee\":\"-0.25\",\"feeToken\":\"USDC\",\"crossed\":false,\"side\":\"A\",\"startPosition\":\"10\",\"dir\":\"Close Long\",\"time\":1790812802000,\"hash\":\"0x0000000000000000000000000000000000000000000000000000000000000002\"},{\"coin\":\"@107\",\"tid\":4,\"oid\":104,\"px\":\"1\",\"sz\":\"2\",\"closedPnl\":\"99\",\"fee\":\"0.1\",\"feeToken\":\"HYPE\",\"crossed\":true,\"side\":\"A\",\"startPosition\":\"10\",\"dir\":\"Close Long\",\"time\":1790812804000,\"hash\":\"0x0000000000000000000000000000000000000000000000000000000000000004\"},{\"coin\":\"xyz:XYZ100\",\"tid\":5,\"oid\":105,\"px\":\"10\",\"sz\":\"1\",\"closedPnl\":\"999\",\"fee\":\"1\",\"feeToken\":\"USDC\",\"crossed\":true,\"side\":\"A\",\"startPosition\":\"3\",\"dir\":\"Close Long\",\"time\":1790812805000,\"hash\":\"0x0000000000000000000000000000000000000000000000000000000000000005\"}]",
+      "responseSha256": "fb84bf81806e7421c6bd21c49587d1c64e8c410a2b80e5e82fa3e77982633b41",
+      "httpStatus": 200,
+      "error": null
+    },
+    {
+      "sequence": 8,
+      "endpoint": "https://api.hyperliquid.xyz/info",
+      "type": "userTwapSliceFillsByTime",
+      "startedAt": "2026-10-03T00:00:00.008Z",
+      "finishedAt": "2026-10-03T00:00:00.008Z",
+      "requestText": "{\"type\":\"userTwapSliceFillsByTime\",\"user\":\"0x1111111111111111111111111111111111111111\",\"startTime\":1790812800000,\"endTime\":1790899200000}",
+      "requestSha256": "6bbc921ef327c2fd7ebbc702c7dad16cb5d8c15f085f41eb8399d306ece56228",
+      "responseText": "[]",
+      "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "httpStatus": 200,
+      "error": null
+    },
+    {
+      "sequence": 9,
+      "endpoint": "https://api.hyperliquid.xyz/info",
+      "type": "userTwapSliceFillsByTime",
+      "startedAt": "2026-10-03T00:00:00.009Z",
+      "finishedAt": "2026-10-03T00:00:00.009Z",
+      "requestText": "{\"type\":\"userTwapSliceFillsByTime\",\"user\":\"0x1111111111111111111111111111111111111111\",\"startTime\":0}",
+      "requestSha256": "0a8724d8dd640f6b19d2976f655033b264a5aa6a2129f4c1a3fdb65186bb6b68",
+      "responseText": "[]",
+      "responseSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "httpStatus": 200,
+      "error": null
+    },
+    {
+      "sequence": 10,
+      "endpoint": "https://api.hyperliquid.xyz/info",
+      "type": "userFunding",
+      "startedAt": "2026-10-03T00:00:00.010Z",
+      "finishedAt": "2026-10-03T00:00:00.010Z",
       "requestText": "{\"type\":\"userFunding\",\"user\":\"0x1111111111111111111111111111111111111111\",\"startTime\":1790812800000,\"endTime\":1790899200000}",
       "requestSha256": "b98885ce999600a7459c070256a2702ae263acb25323faf65224ae925ddc0642",
       "responseText": "[{\"time\":1790812806000,\"hash\":\"0x000000000000000000000000000000000000000000000000000000000000000b\",\"delta\":{\"type\":\"funding\",\"coin\":\"ETH\",\"usdc\":\"-3\",\"szi\":\"5\",\"fundingRate\":\"0.0001\"}},{\"time\":1790812807000,\"hash\":\"0x000000000000000000000000000000000000000000000000000000000000000c\",\"delta\":{\"type\":\"funding\",\"coin\":\"BTC\",\"usdc\":\"0.5\",\"szi\":\"5\",\"fundingRate\":\"0.0001\"}},{\"time\":1790812808000,\"hash\":\"0x000000000000000000000000000000000000000000000000000000000000000d\",\"delta\":{\"type\":\"funding\",\"coin\":\"xyz:XYZ100\",\"usdc\":\"10\",\"szi\":\"5\",\"fundingRate\":\"0.0001\"}}]",
@@ -110,6 +149,13 @@
       "apiExhausted": true,
       "windowCompleteness": "unverified",
       "retentionLimit": 10000
+    },
+    "userTwapSliceFillsByTime": {
+      "pages": 1,
+      "termination": "api-exhausted",
+      "lastTime": null,
+      "apiExhausted": true,
+      "windowCompleteness": "unverified"
     },
     "userFunding": {
       "pages": 1,

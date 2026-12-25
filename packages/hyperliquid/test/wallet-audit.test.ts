@@ -26,7 +26,7 @@ function mockFetch(fillsPages: any[][], fundingError = false): any {
     expect(init.method).toBe("POST"); expect(init.redirect).toBe("error");
     const request = JSON.parse(init.body);
     expect(request.user).toBe(fixture.scope.address);
-    const data = request.type === "userFillsByTime" ? fillsPages[fillIndex++] : response(request.type);
+    const data = request.type !== "userFillsByTime" ? response(request.type) : request.endTime === undefined ? [] : fillsPages[fillIndex++];
     return new Response(JSON.stringify(data), { status: request.type === "userFunding" && fundingError ? 429 : 200 });
   };
 }
@@ -118,6 +118,43 @@ test("empty history has undefined liquidity percentages and explicit retention g
   expect(renderReport(r)).not.toContain("undefined%");
 });
 
+const TWAP = "userTwapSliceFillsByTime";
+test("TWAP trades count in PnL, fees and volume, and a capture without them has no net", async () => {
+  const slice = (tid: number, edit = {}) => ({ fill: { ...response("userFillsByTime")[0], coin: "ETH", px: "100", sz: "2", closedPnl: "-60", fee: "0.5", builderFee: undefined, feeToken: "USDC", crossed: true, tid, hash: `0x${"0".repeat(64)}`, twapId: null, ...edit }, twapId: 7 });
+  const c = copy(); change(c, TWAP, (rows) => { rows.push(slice(9001), slice(9002), slice(9002), slice(9003, { coin: "xyz:GOLD" })); });
+  const r = analyzeCapture(c);
+  // 34.75 - 2 * (60 + 0.5); notional 1750 + 2 * 200.
+  expect(r.outcome).toMatchObject({ observedNetUsdc: "-86.25", closedPnlUsdc: "-80", notionalUsdc: "2150", fillCount: 5 });
+  expect(r.coverage).toMatchObject({ status: "bounded", gaps: [], excluded: { fillCount: 3 }, history: { [TWAP]: { uniqueRecords: 3, duplicatesRemoved: 1 } } });
+
+  // A capture made before the helper read TWAP trades.
+  const old = copy(); old.evidence = old.evidence.filter((e: any) => e.type !== TWAP).map((e: any, i: number) => ({ ...e, sequence: i + 1 })); delete old.history[TWAP];
+  const before = analyzeCapture(old);
+  expect(before.outcome).toMatchObject({ observedNetUsdc: null, closedPnlUsdc: "40" });
+  expect(before.coverage.gaps).toEqual([expect.stringContaining("TWAP trades are missing")]);
+
+  const failing = mockFetch([[]]);
+  const failed = analyzeCapture(await captureWallet(fixture.scope, { fetchImpl: (url: string, init: any) => JSON.parse(init.body).type === TWAP ? new Response("[]", { status: 429 }) : failing(url, init), now: clock() }));
+  expect(failed.outcome.observedNetUsdc).toBeNull(); expect(failed.coverage.gaps).toContain(`${TWAP}: read-error`);
+
+  const malformed = copy(); change(malformed, TWAP, (rows) => { rows.push(slice(9001).fill); });
+  expect(() => analyzeCapture(malformed)).toThrow();
+});
+
+test("a full read of the oldest fills that starts inside the window reports possible deletions", () => {
+  const audit = (type: string, count: number, time: number) => {
+    const c = copy(); const e = c.evidence.find((e: any) => e.type === type && JSON.parse(e.requestText).startTime === 0);
+    e.responseText = JSON.stringify(Array.from({ length: count }, () => type === TWAP ? { fill: { time } } : { time })); e.responseSha256 = sha256(e.responseText);
+    const r = analyzeCapture(c); expect(r.outcome.observedNetUsdc).toBe("34.75"); return r.coverage.gaps;
+  };
+  const { startTime } = fixture.scope;
+  for (const type of ["userFillsByTime", TWAP]) {
+    expect(audit(type, 2000, startTime + 1)).toEqual([expect.stringContaining(`${type}: the oldest fill still held is from ${new Date(startTime + 1).toISOString()}`)]);
+    expect(audit(type, 2000, startTime)).toEqual([]);
+    expect(audit(type, 1999, startTime + 1)).toEqual([]);
+  }
+});
+
 test("old daily funding totals that cross the window are left out and reported", () => {
   const day = Date.UTC(2026, 9, 1), hour = 3600000, taken = "2026-12-24T00:00:00.000Z";
   // Each row: time, usdc, nSamples (null on hourly rows).
@@ -127,7 +164,7 @@ test("old daily funding totals that cross the window are left out and reported",
     for (const entry of c.evidence) {
       entry.startedAt = entry.finishedAt = taken;
       const request = JSON.parse(entry.requestText);
-      if (request.startTime !== undefined) Object.assign(request, { startTime, endTime });
+      if (request.endTime !== undefined) Object.assign(request, { startTime, endTime });
       entry.requestText = JSON.stringify(request); entry.requestSha256 = sha256(entry.requestText);
     }
     change(c, "userFillsByTime", (fills) => fills.splice(0));

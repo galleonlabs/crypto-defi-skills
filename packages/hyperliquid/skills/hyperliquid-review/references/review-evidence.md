@@ -9,7 +9,7 @@ Collect the raw record before calculating performance.
 - request send time, client order IDs, exchange order IDs, `twapId`, signed nonce, and response class
 - `orderStatus` and `historicalOrders` for each order
 - detailed open orders across the review window where retained
-- `userFillsByTime`, paginated and deduplicated by trade ID; `userTwapSliceFills` for TWAPs
+- `userFillsByTime`, paginated and deduplicated by trade ID. It leaves out every TWAP trade: read those with `userTwapSliceFillsByTime` and add them to PnL, fees and volume
 - `userFunding` for the holding window; older rows can be daily totals (`nSamples` not null), which cannot be split to match a trade opened or closed during the day
 - position and balance state before, during, and after
 - non-funding ledger changes that affect account value, matched to sends and transfers by nonce and hash

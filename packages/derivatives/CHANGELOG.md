@@ -8,6 +8,7 @@
 - Drift: old positions were settled on 1 April 2026 and are no longer reported as exposure. Name the two claims and their deadlines.
 - Jupiter: Beta markets are separate from the JLP accounts, so read both before calling a wallet flat. JLP liquidation takes all remaining collateral.
 - Derive: options settle to an average or a future's settlement price, not the last price.
+- GMX: give the unit and sign of funding and borrowing rates, which differ between its APIs.
 
 ## 0.2.7 - 2026-12-20
 

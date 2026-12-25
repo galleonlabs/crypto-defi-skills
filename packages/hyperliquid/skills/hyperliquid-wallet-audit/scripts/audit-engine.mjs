@@ -10,12 +10,20 @@ const TOTAL_RESPONSE_LIMIT = 67108864;
 const SNAPSHOTS = ["userRole", "userAbstraction", "clearinghouseState", "spotClearinghouseState", "frontendOpenOrders"];
 const HOUR_MS = 3600000;
 const DAY_MS = 24 * HOUR_MS;
-const TYPES = [...SNAPSHOTS, "userFillsByTime", "userFunding"];
+// userFillsByTime leaves out trades made by TWAP orders; only the TWAP read returns them.
+const TWAP = "userTwapSliceFillsByTime";
+const HISTORY = ["userFillsByTime", TWAP, "userFunding"];
+const TYPES = [...SNAPSHOTS, ...HISTORY];
+const isFills = (type) => type === "userFillsByTime" || type === TWAP;
+// One read of the oldest fills still held, kept apart from the window's own pages.
+const isOldestRead = (request) => isFills(request.type) && request.startTime === 0 && request.endTime === undefined;
+const windowEntries = (capture, type) => capture.evidence.filter((entry) => entry.type === type && !isOldestRead(JSON.parse(entry.requestText)));
 function object(value, label) { if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${label} must be an object`); return value; }
 function array(value, label) { if (!Array.isArray(value)) throw new Error(`${label} must be an array`); return value; }
 function text(value, label) { if (typeof value !== "string" || !value.trim()) throw new Error(`${label} must be a nonempty string`); return value.trim(); }
 function integer(value, label) { if (!Number.isSafeInteger(value) || value < 0) throw new Error(`${label} must be a nonnegative safe integer`); return value; }
 function identifier(value, label) { if (typeof value === "string" && /^\d+$/.test(value)) return value; return String(integer(value, label)); }
+function historyRows(type, value) { return array(value, type).map((row) => type === TWAP ? object(row?.fill, "TWAP fill") : row); }
 function hash(value) { if (typeof value !== "string" || !/^0x[\da-f]{64}$/i.test(value)) throw new Error("invalid history hash"); return value.toLowerCase(); }
 function nonnegative(value, label) { const v = decimal(value, label); if (v < 0n) throw new Error(`${label} must be nonnegative`); return v; }
 function positive(value, label) { const v = nonnegative(value, label); if (v === 0n) throw new Error(`${label} must be positive`); return v; }
@@ -67,15 +75,16 @@ export async function captureWallet(scope, { maxPages = 10, timeoutMs = 15000, f
     finally { entry.finishedAt = now().toISOString(); }
   }
   for (const type of SNAPSHOTS) await read({ type, user: scope.address, ...(type === "clearinghouseState" || type === "frontendOpenOrders" ? { dex: "" } : {}) });
-  for (const type of ["userFillsByTime", "userFunding"]) {
+  for (const type of HISTORY) {
     let cursor = scope.startTime; let reason = "page-budget"; let pages = 0; let lastTime = null;
     for (; pages < maxPages;) {
       const data = await read({ type, user: scope.address, startTime: cursor, endTime: scope.endTime, ...(type === "userFillsByTime" ? { aggregateByTime: false } : {}) });
       pages += 1;
       if (data === undefined) { reason = "read-error"; break; }
-      if (!Array.isArray(data) || data.some((v) => !Number.isSafeInteger(v?.time) || v.time < cursor || v.time > scope.endTime)) { reason = "invalid-page"; break; }
+      const times = Array.isArray(data) ? data.map((v) => type === TWAP ? v?.fill?.time : v?.time) : null;
+      if (!times || times.some((v) => !Number.isSafeInteger(v) || v < cursor || v > scope.endTime)) { reason = "invalid-page"; break; }
       if (data.length > 2000 || (type === "userFunding" && data.length > 500)) { reason = "unexpected-page-limit"; break; }
-      lastTime = data.length ? Math.max(...data.map((v) => v.time)) : lastTime;
+      lastTime = data.length ? Math.max(...times) : lastTime;
       // The documented general limit is 500 elements/distinct blocks, fills have a 2000-row cap.
       // Continue conservatively at >=500 rows, inclusively, without skipping tied timestamps.
       if (data.length < 500) { reason = "api-exhausted"; break; }
@@ -83,6 +92,7 @@ export async function captureWallet(scope, { maxPages = 10, timeoutMs = 15000, f
       cursor = lastTime;
     }
     capture.history[type] = { pages, termination: reason, lastTime, apiExhausted: reason === "api-exhausted", windowCompleteness: "unverified", ...(type === "userFillsByTime" ? { retentionLimit: 10000 } : {}) };
+    if (isFills(type)) await read({ type, user: scope.address, startTime: 0, ...(type === TWAP ? {} : { aggregateByTime: false }) });
   }
   capture.finishedAt = now().toISOString();
   return capture;
@@ -98,7 +108,7 @@ function evidenceData(capture) {
   if (capture.bounds.responseByteLimit !== RESPONSE_LIMIT || capture.bounds.totalResponseByteLimit !== TOTAL_RESPONSE_LIMIT) throw new Error("invalid response-byte bounds");
   let prior = date(capture.startedAt, "capture.startedAt");
   if (capture.scope.endTime > prior) throw new Error("capture begins before the requested history window ends");
-  if (array(capture.evidence, "evidence").length > SNAPSHOTS.length + 2 * capture.bounds.maxPages) throw new Error("evidence exceeds bounded read count");
+  if (array(capture.evidence, "evidence").length > SNAPSHOTS.length + 2 + HISTORY.length * capture.bounds.maxPages) throw new Error("evidence exceeds bounded read count");
   let totalBytes = 0;
   const data = new Map();
   const counts = new Map();
@@ -111,9 +121,10 @@ function evidenceData(capture) {
     if (start < prior || finish < start) throw new Error("reads must be sequential with monotonic timestamps"); prior = finish;
     if (typeof entry.requestText !== "string" || Buffer.byteLength(entry.requestText) > 16384 || entry.requestSha256 !== sha256(entry.requestText)) throw new Error("request SHA256 mismatch or request-byte bound exceeded");
     const request = object(JSON.parse(entry.requestText), "request");
-    const permitted = ["type", "user", ...(entry.type === "clearinghouseState" || entry.type === "frontendOpenOrders" ? ["dex"] : []), ...(entry.type === "userFillsByTime" || entry.type === "userFunding" ? ["startTime", "endTime"] : []), ...(entry.type === "userFillsByTime" ? ["aggregateByTime"] : [])];
+    const permitted = ["type", "user", ...(entry.type === "clearinghouseState" || entry.type === "frontendOpenOrders" ? ["dex"] : []), ...(HISTORY.includes(entry.type) ? ["startTime", "endTime"] : []), ...(entry.type === "userFillsByTime" ? ["aggregateByTime"] : [])];
     if (Object.keys(request).some((key) => !permitted.includes(key)) || request.user?.toLowerCase() !== capture.scope.address.toLowerCase() || request.type !== entry.type || (request.dex !== undefined && request.dex !== "")) throw new Error("request does not match bounded read scope");
-    if (entry.type === "userFillsByTime" || entry.type === "userFunding") {
+    const oldest = isOldestRead(request);
+    if (HISTORY.includes(entry.type) && !oldest) {
       integer(request.startTime, "request.startTime");
       if (request.startTime < capture.scope.startTime || request.startTime > capture.scope.endTime || request.endTime !== capture.scope.endTime || (entry.type === "userFillsByTime" && request.aggregateByTime !== false)) throw new Error("history request does not match window or unaggregated fill scope");
     }
@@ -127,8 +138,11 @@ function evidenceData(capture) {
     if (typeof entry.responseText !== "string") throw new Error("successful read lacks response evidence");
     const value = JSON.parse(entry.responseText);
     if (SNAPSHOTS.includes(entry.type) && data.has(entry.type)) throw new Error("duplicate snapshot read");
-    if (entry.type === "userFillsByTime" || entry.type === "userFunding") {
-      const rows = array(value, entry.type);
+    if (oldest) {
+      if (data.has(`${entry.type}:oldest`)) throw new Error("duplicate oldest-fill read");
+      data.set(`${entry.type}:oldest`, historyRows(entry.type, value).map((row) => integer(row?.time, "history.time")));
+    } else if (HISTORY.includes(entry.type)) {
+      const rows = historyRows(entry.type, value);
       if (rows.length > (entry.type === "userFunding" ? 500 : 2000)) throw new Error("history exceeds documented response limit");
       for (const row of rows) { integer(row?.time, "history.time"); if (row.time < request.startTime || row.time > request.endTime) throw new Error("out-of-window history record"); }
       data.set(entry.type, [...(data.get(entry.type) ?? []), ...rows]);
@@ -152,8 +166,9 @@ function outputMetrics(m) {
 }
 export function analyzeCapture(capture) {
   const data = evidenceData(capture); const gaps = []; const scope = capture.scope;
-  const fills = unique(data.get("userFillsByTime") ?? [], fillKey, "fill");
-  const funding = unique(data.get("userFunding") ?? [], fundingKey, "funding");
+  const records = { userFillsByTime: unique(data.get("userFillsByTime") ?? [], fillKey, "fill"), [TWAP]: unique(data.get(TWAP) ?? [], fillKey, "TWAP fill") };
+  const fills = unique([...records.userFillsByTime.rows, ...records[TWAP].rows], fillKey, "fill");
+  const funding = records.userFunding = unique(data.get("userFunding") ?? [], fundingKey, "funding");
   const total = metrics(); const byCoin = new Map(); const excluded = { fillCount: 0, fundingCount: 0, coins: new Set() };
   const market = (coin) => { if (!byCoin.has(coin)) byCoin.set(coin, metrics()); return byCoin.get(coin); };
   for (const row of fills.rows) {
@@ -182,8 +197,16 @@ export function analyzeCapture(capture) {
   const openingDayEnd = scope.startTime - scope.startTime % DAY_MS + DAY_MS;
   if (data.has("userFunding") && scope.startTime % DAY_MS && Date.parse(capture.startedAt) - openingDayEnd >= 6 * DAY_MS && !funding.rows.some((row) => row.delta.nSamples == null && row.time < openingDayEnd)) gaps.push("userFunding: the window opens after 00:00 UTC on a day that may be stored as one daily total, which the API then omits; funding for that day may be missing. Start the window at 00:00 UTC");
   const history = {};
-  for (const type of ["userFillsByTime", "userFunding"]) {
-    const supplied = object(capture.history?.[type], `history.${type}`); const entries = capture.evidence.filter((entry) => entry.type === type);
+  for (const type of HISTORY) {
+    const entries = windowEntries(capture, type);
+    if (type === TWAP && !entries.length && capture.history?.[type] === undefined) { gaps.push(`${type}: not in this capture, so TWAP trades are missing from PnL, fees and volume. Capture again with this version`); continue; }
+    if (isFills(type)) {
+      // Fewer than 2000 rows is everything still held, well under the documented 10000, so nothing was deleted.
+      const held = data.get(`${type}:oldest`);
+      if (!held) gaps.push(`${type}: could not check whether older fills were deleted`);
+      else if (held.length >= 2000 && Math.min(...held) > scope.startTime) gaps.push(`${type}: the oldest fill still held is from ${new Date(Math.min(...held)).toISOString()}, after the window start; earlier fills may have been deleted, so PnL, fees and net may be missing trades`);
+    }
+    const supplied = object(capture.history?.[type], `history.${type}`);
     integer(supplied.pages, "history.pages");
     if (supplied.pages !== entries.length || supplied.apiExhausted !== (supplied.termination === "api-exhausted") || !["api-exhausted", "page-budget", "read-error", "invalid-page", "unexpected-page-limit", "timestamp-stall"].includes(supplied.termination)) throw new Error("invalid history coverage metadata");
     if (entries.length < 1 || entries.length > capture.bounds.maxPages) throw new Error("history violates page bound");
@@ -194,7 +217,7 @@ export function analyzeCapture(capture) {
       if (request.startTime !== cursor) throw new Error("history pagination skips an inclusive timestamp boundary");
       if (entry.error) actualTermination = "read-error";
       else {
-        const rows = array(JSON.parse(entry.responseText), "history page");
+        const rows = historyRows(type, JSON.parse(entry.responseText));
         const latest = rows.length ? Math.max(...rows.map((v) => v.time)) : null;
         actualTermination = rows.length < 500 ? "api-exhausted" : latest <= cursor ? "timestamp-stall" : "page-budget";
         if (latest !== null) cursor = latest;
@@ -205,7 +228,7 @@ export function analyzeCapture(capture) {
     const last = entries.at(-1);
     if (supplied.apiExhausted && (!last || last.error || array(JSON.parse(last.responseText), "last page").length >= 500)) throw new Error("unsupported API-exhausted claim");
     if (!supplied.apiExhausted) gaps.push(`${type}: ${supplied.termination}`);
-    history[type] = { ...supplied, windowCompleteness: "unverified", uniqueRecords: type === "userFillsByTime" ? fills.rows.length : funding.rows.length, duplicatesRemoved: type === "userFillsByTime" ? fills.duplicates : funding.duplicates, firstRecordTime: (type === "userFillsByTime" ? fills.rows : funding.rows)[0]?.time ?? null, lastRecordTime: (type === "userFillsByTime" ? fills.rows : funding.rows).at(-1)?.time ?? null };
+    history[type] = { ...supplied, windowCompleteness: "unverified", uniqueRecords: records[type].rows.length, duplicatesRemoved: records[type].duplicates, firstRecordTime: records[type].rows[0]?.time ?? null, lastRecordTime: records[type].rows.at(-1)?.time ?? null };
   }
   for (const type of SNAPSHOTS) if (!data.has(type)) gaps.push(`${type}: unavailable`);
   let positions = null; let balances = null; let orders = null; let gross = 0n; let signed = 0n;
@@ -245,7 +268,7 @@ export function analyzeCapture(capture) {
   const rebatesUsdc = total.rebatesUsdc;
   const costConcentration = coins.filter((c) => c.fillCount > 0).map((c) => { const paid = byCoin.get(c.coin).positiveUsdcFees; return { coin: c.coin, positiveFeesUsdc: amount(paid), positiveFeeSharePercent: percent(paid, positiveUsdcFees), notionalSharePercent: percent(decimal(c.notionalUsdc), total.notional) }; }).sort((a, b) => Number(b.positiveFeeSharePercent ?? 0) - Number(a.positiveFeeSharePercent ?? 0) || a.coin.localeCompare(b.coin));
   const output = outputMetrics(total);
-  if (!data.has("userFillsByTime") || !data.has("userFunding")) output.observedNetUsdc = null;
+  if (HISTORY.some((type) => !data.has(type))) output.observedNetUsdc = null;
   return {
     schema: REPORT_SCHEMA, source: capture.source,
     scope: { ...scope, dex: "", accountedMarkets: "validator-operated perpetuals only", snapshotMeaning: "state at sequential capture time, not historical state at window end" },

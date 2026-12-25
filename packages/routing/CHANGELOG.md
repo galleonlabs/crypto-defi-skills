@@ -9,6 +9,7 @@
 - LI.FI and Relay fill in the sender as the recipient. Check that a contract wallet such as a Safe exists on the destination chain first.
 - CoW, 0x, 1inch and Uniswap: check the quoted price itself. Slippage limits are measured from the quote, so they do not catch a bad one.
 - Relay: funds returned by an exchange are not refunded automatically. LCX: a refund can wait in a vault until it is claimed.
+- CCTP: fees come out of the burned USDC, so the recipient gets less than the amount sent.
 
 ## 0.6.3 - 2026-12-20
 

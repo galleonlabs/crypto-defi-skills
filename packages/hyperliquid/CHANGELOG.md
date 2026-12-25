@@ -9,6 +9,9 @@
 - A stop past the liquidation price comes too late, and a tight stop limit can rest unfilled. Say how to check both.
 - `usdSend`, `spotSend` and `sendAsset` stay on Hyperliquid, and the old Arbitrum bridge loses deposits under 5 USDC. Give the rules before funds move.
 - Approving an agent with an existing name replaces that agent.
+- Wallet audit: count trades made by TWAP orders. They were left out with no warning, because Hyperliquid returns them from a separate read. For three days on one public account the net was -128 USDC and is now -64,297. A new capture cannot be analyzed by an older version, and an older capture now gives no net.
+- Wallet audit: say when older fills may have been deleted.
+- Review and monitor: say that the ordinary fill reads leave TWAP trades out.
 
 ## 0.5.1 - 2026-12-20
 
