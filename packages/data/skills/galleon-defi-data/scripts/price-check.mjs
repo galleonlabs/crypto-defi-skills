@@ -47,7 +47,7 @@ export async function checkPrice(options = {}, dependencies = {}) {
   if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(id)) return { ok: false, error: 'invalid_id' };
   if (!Number.isSafeInteger(maxAge) || maxAge < 1 || maxAge > 86400) return { ok: false, error: 'invalid_max_age' };
   const source = provider === 'coingecko' ? 'https://api.coingecko.com/api/v3/simple/price' : 'https://coins.llama.fi/prices/current/';
-  const url = provider === 'coingecko' ? `${source}?ids=${encodeURIComponent(id)}&vs_currencies=usd&include_last_updated_at=true` : `${source}coingecko:${encodeURIComponent(id)}`;
+  const url = provider === 'coingecko' ? `${source}?ids=${encodeURIComponent(id)}&vs_currencies=usd&include_last_updated_at=true&precision=full` : `${source}coingecko:${encodeURIComponent(id)}`;
   const controller = new AbortController(), request = dependencies.fetch ?? fetch, clock = dependencies.now ?? Date.now;
   let timer;
   const deadline = new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new DataError('timeout')); }, dependencies.timeoutMs ?? 10000); });

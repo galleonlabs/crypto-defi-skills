@@ -15,7 +15,7 @@ metadata:
 
 Identify cluster, wallet, lending program, specific market, reserve and obligation. Save retains Solend-named SDK and program interfaces. Do not treat the old integration guide's one-market wording as a current deployment inventory. Discover live markets and verify program ownership and mint identities before applying an example.
 
-Use the maintained `solendprotocol/public` repository for `@solendprotocol/solend-sdk`; the older standalone SDK repository is read-only. Pin a reviewed release and follow its matching types. A symbol lookup is only a candidate: validate reserve address, liquidity mint, decimals and oracle accounts before computing amounts.
+Use the maintained `solendprotocol/public` repository for `@solendprotocol/solend-sdk`; the older standalone SDK repository is read-only. Pin a reviewed release and follow its matching types. A symbol lookup is only a candidate: validate reserve address, liquidity mint, decimals and oracle accounts before computing amounts. If 0.14.27 fails to load with `ERR_PACKAGE_PATH_NOT_EXPORTED`, install an older helper beside it: `npm install @solendprotocol/solend-sdk@0.14.27 rpc-websockets@7.11.0`.
 
 ## Collect the lending state
 

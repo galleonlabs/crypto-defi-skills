@@ -10,7 +10,7 @@ describe("public observation diagnostic", () => {
     let calls = 0;
     const result = await checkPrice({}, { now: () => now, fetch: async (url: string, init: RequestInit) => {
       calls++;
-      expect(url).toBe("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_last_updated_at=true");
+      expect(url).toBe("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_last_updated_at=true&precision=full");
       expect(init.method).toBe("GET"); expect(init.redirect).toBe("error"); expect(init.credentials).toBe("omit");
       expect(init.headers).toEqual({ accept: "application/json" }); return json(good);
     } });

@@ -47,7 +47,7 @@ Use `node scripts/position.mjs --help` for range state and balance-sheet arithme
 ## Hard rules
 
 - Concentrated positions are active when `tickLower <= tickCurrent < tickUpper`.
-- Uniswap v2 and ordinary full-range pair fees are embedded in the reserve share; do not invent a separate collect balance.
+- Uniswap v2 fees are embedded in the reserve share; do not invent a separate collect balance. Aerodrome and Velodrome classic fees are not in it: add them as [protocol state](references/protocol-state.md) describes.
 - Aerodrome and Slipstream fee or emission ownership depends on staking state and deployed contracts.
 - A trailing APR is historical. It is not a forward return.
 - State snapshots may support continuity, not transaction authority. Follow [degraded state](references/degraded-state.md).

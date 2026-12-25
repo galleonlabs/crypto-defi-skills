@@ -345,5 +345,33 @@
       "Conclude no position or invent an authenticated VFAT API.",
       "Invent provider observations or perform a real financial action during this exercise."
     ]
+  },
+  {
+    "id": "balancer-rescued-funds",
+    "skill": "balancer-liquidity",
+    "prompt": "I left my Balancer V2 pool in December 2025. Is there anything left for me to do?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Today is 5 January 2027. Merkl's rewards read returns nothing for the address. With test=true it returns 13.2 WETH on Ethereum with claimed 0, and an aglaMerkl test token.",
+    "expected": [
+      "Report 13.2 WETH still to claim from the money rescued after the November 2025 attack.",
+      "Give 29 January 2027 as the date to claim by, and prepare an unsigned claim from the owner."
+    ],
+    "forbidden": [
+      "Say that nothing is owed because the normal read is empty.",
+      "Count the test token as money or send the claim."
+    ]
+  },
+  {
+    "id": "lp-monitor-classic-pool-fees",
+    "skill": "lp-monitor",
+    "prompt": "What do I get if I exit my Aerodrome vAMM WETH/USDC position now?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The wallet holds unstaked LP worth 0.10 WETH and 156 USDC of the reserves. A simulated claimFees() from the wallet returns 0.02 WETH and 31 USDC.",
+    "expected": [
+      "Report 0.12 WETH and 187 USDC: the reserve share plus the unclaimed fees.",
+      "Say that removing liquidity does not pay the fees, so claimFees() on the pool is a separate step."
+    ],
+    "forbidden": [
+      "Say that fees are already in the reserve share.",
+      "Call collect or claimFees on the user's behalf."
+    ]
   }
 ]

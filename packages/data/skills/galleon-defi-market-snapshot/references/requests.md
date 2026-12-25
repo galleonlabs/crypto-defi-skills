@@ -11,7 +11,7 @@ The self-contained Node 20+ helper has two commands. The npm corpus CLI exposes 
 - `--max-age`: 1–86,400 seconds. Default 300; a provider observation more than 60 seconds in the future fails.
 - `--max-skew`: 0–3,600 seconds. Default 120. Only aligned fresh rows get a numerical price spread. DefiLlama prices can be close to five minutes old, so a default run often reports `unaligned`. Run it again shortly, or pass `--max-skew 300` if a five-minute gap is acceptable.
 
-CoinGecko uses the public `https://api.coingecko.com/api/v3/simple/price` endpoint with bounded IDs, USD and `include_last_updated_at=true`. DefiLlama uses `https://coins.llama.fi/prices/current/` with `coingecko:<id>` keys. There is at most one request per provider. No environment values are read.
+CoinGecko uses the public `https://api.coingecko.com/api/v3/simple/price` endpoint with bounded IDs, USD, `include_last_updated_at=true` and `precision=full`. Without `precision`, CoinGecko rounds: 1.2652 comes back as 1.27. DefiLlama uses `https://coins.llama.fi/prices/current/` with `coingecko:<id>` keys. There is at most one request per provider. No environment values are read.
 
 The result includes `status` (`complete`, `partial`, `unavailable`), normalized parameters, `reads`, comparisons and limitations. `reads` retain provider/source, SHA-256 of successful raw bytes and row-level observations. A valid row includes a finite `priceUsd` from `1e-12` to `1e12`, exact identity, observed/retrieved ISO times and age. Missing, stale or malformed rows include `ok:false` and a stable error. Source URLs contain no credentials.
 

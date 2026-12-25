@@ -5,6 +5,8 @@
 - AIXBT: `trend` measures public attention, not a 0-100 forecast. Topic lists filtered by project, and a topic's linked projects, need no key.
 - GoldRush: the general Streaming API docs are offline until January 2027.
 - Say why a default market snapshot often reports `unaligned`, and that the yield screen runs on Node.js as well as Bun.
+- Ask CoinGecko for full precision. It rounded prices above $1 to cents, so sUSDe came back as 1.27 instead of 1.2652.
+- Yield screen: show each pool's symbol and note, because a pool that takes one asset can still run a strategy. Name the chains as the feed does.
 
 ## 0.8.3 - 2026-12-20
 

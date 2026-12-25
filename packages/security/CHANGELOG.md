@@ -4,6 +4,7 @@
 
 - Safe API Kit 6 reads pending proposals and executed history through separate clients and service URLs.
 - Say that the evidence helpers run on Node.js 22.18 or later as well as Bun.
+- Safe: read pending transactions from the Queue Service. From 19 January 2027 the old service can miss them.
 
 ## 0.2.11 - 2026-12-20
 

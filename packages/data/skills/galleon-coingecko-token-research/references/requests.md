@@ -7,7 +7,7 @@ Request sequence for an EVM token:
 ```text
 GET /asset_platforms
 GET /coins/{platform}/contract/{address}
-GET /simple/token_price/{platform}?contract_addresses={address}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true
+GET /simple/token_price/{platform}?contract_addresses={address}&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true&precision=full
 ```
 
 Use a cached platform map if available. The contract route resolves provider identity; the price route returns an address-keyed object. Without a key, send one address per request; CoinGecko rejects more with HTTP 400 (error 10012). With a Demo or Pro key, request at most ten for an ordinary comparison. Use a 15-second timeout, no redirects, and no automatic retries. The endpoint's provider limit is not a reason to fetch unrelated assets.
@@ -16,7 +16,7 @@ A keyless public connectivity example, if the provider currently permits public 
 
 ```sh
 curl --fail --silent --show-error --max-time 15 --max-redirs 0 \
- 'https://api.coingecko.com/api/v3/simple/token_price/ethereum?contract_addresses=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&vs_currencies=usd&include_last_updated_at=true'
+ 'https://api.coingecko.com/api/v3/simple/token_price/ethereum?contract_addresses=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&vs_currencies=usd&include_last_updated_at=true&precision=full'
 ```
 
 This is Ethereum USDC, chain 1, and does not identify an arbitrary user token. Public access can be rejected or throttled; do not claim Demo authentication was tested by this request. For key-bearing requests use a maintained SDK or existing protected HTTP tool.

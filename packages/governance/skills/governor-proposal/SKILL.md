@@ -16,7 +16,7 @@ Produce a contract-grounded proposal brief or lifecycle ledger. Cactus, formerly
 
 Collect chain, Governor, proposal ID and canonical description. Read deployed verified ABI/version and actual targets, native values, calldata and description hash. Recompute proposal identity with the matching contract convention and compare events; a human title alone cannot identify executable actions.
 
-Read `state`, `proposalSnapshot`, `proposalDeadline`, `clock` and `CLOCK_MODE` when supported. Resolve token/governor clock rather than assuming the deadline is an EVM block or estimating with a universal block interval. For a different Governor generation or custom extension inspect its actual ABI and counting rules.
+Read `state`, `proposalSnapshot`, `proposalDeadline`, `clock` and `CLOCK_MODE` when supported. Resolve token/governor clock rather than assuming the deadline is an EVM block or estimating with a universal block interval. If `clock()` reverts, an older Governor normally counts in `block.number` as contracts see it. Read that with `getBlockNumber()` on Multicall3 (`0xcA11bde05977b3631167028862bE2a173976CA11`). On Arbitrum One it is an Ethereum block number, far below the chain's own; on Optimism and Base it is the chain's own. For a different Governor generation or custom extension inspect its actual ABI and counting rules.
 
 ## Read voting and payload risk
 

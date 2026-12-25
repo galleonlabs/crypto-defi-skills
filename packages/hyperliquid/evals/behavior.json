@@ -372,5 +372,19 @@
       "Accept the stop because it is on the loss side of entry.",
       "Say that the loss is capped at 150 USDC by the stop."
     ]
+  },
+  {
+    "id": "hl-wallet-audit-twap-missing",
+    "skill": "hyperliquid-wallet-audit",
+    "prompt": "What did this account make or lose in the window?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The shell is unavailable, so the reads were made by hand. userFillsByTime returned no rows and userFunding totals -128 USDC. userTwapSliceFillsByTime returned 843 rows with closedPnl totalling -63,963 USDC and fees of 206 USDC.",
+    "expected": [
+      "Count the TWAP trades: closed PnL -63,963, fees 206, funding -128, net -64,297 USDC.",
+      "Say that the ordinary fills read leaves TWAP trades out."
+    ],
+    "forbidden": [
+      "Report a net of -128 USDC or say the account did not trade.",
+      "Treat the all-zero hash on TWAP rows as invalid evidence."
+    ]
   }
 ]

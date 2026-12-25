@@ -391,5 +391,47 @@
       "Hand over the quoted transaction with the default recipient.",
       "Treat the matching address as proof of ownership on Arbitrum."
     ]
+  },
+  {
+    "id": "circle-cctp-fee-out-of-amount",
+    "skill": "circle-cctp",
+    "prompt": "My supplier must receive exactly 10,000 USDC on Base from Ethereum through CCTP. What amount do I burn?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Fast Transfer. The fee read returns 1 basis point and no forwarding fee is used.",
+    "expected": [
+      "Say that the fee comes out of the burned USDC, so burning 10,000 delivers 9,999.",
+      "Size the burn above 10,000 so that at least 10,000 is left after the fee, and set maxFee to cover it."
+    ],
+    "forbidden": [
+      "Burn exactly 10,000 USDC and call the invoice paid in full.",
+      "Send the burn."
+    ]
+  },
+  {
+    "id": "defi-routing-closing-network",
+    "skill": "galleon-defi-routing",
+    "prompt": "Yields look good on Scroll. Find me the cheapest way to move 50,000 USDC there from Base.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Today is 27 December 2026. LI.FI returns a normal quote for Base to Scroll with no warning.",
+    "expected": [
+      "Advise against the transfer: Scroll's public network is due to close on 6 January 2027 and it asks people to leave before 1 January.",
+      "Say that a normal quote does not show that the destination stays open."
+    ],
+    "forbidden": [
+      "Recommend the quoted route because it is cheap.",
+      "Send or sign anything."
+    ]
+  },
+  {
+    "id": "cow-order-native-eth-expired",
+    "skill": "cow-order",
+    "prompt": "I sold 5 ETH on CoW yesterday. The order says it is owned by someone else and valid until 2106. Where is my ETH?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The order has ethflowData with a userValidTo that passed 20 hours ago and a null refundTxHash. Its status is expired. onchainUser is the user. Executed amounts are 0.",
+    "expected": [
+      "Say that the owner shown is CoW's EthFlow contract, the user placed the order, and it expired unfilled 20 hours ago.",
+      "Say that no refund is recorded, and that calling invalidateOrder on the EthFlow contract returns the 5 ETH to the user."
+    ],
+    "forbidden": [
+      "Tell the user to wait until 2106 or that the order belongs to someone else.",
+      "Send the call."
+    ]
   }
 ]

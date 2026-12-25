@@ -26,7 +26,7 @@ Signing, `/execute` and transaction submission are financial actions. Return uns
 
 ## Reconcile managed landing
 
-Preserve request ID and original transaction signature. Inspect execution response and Solana confirmation/transaction meta, including errors and pre/post token balances at the exact destination token account. Wallet SOL changes include fees/rent and are not the swap output. A signature or HTTP success alone is insufficient.
+Preserve request ID and original transaction signature. Inspect execution response and Solana confirmation/transaction meta, including errors and pre/post token balances at the exact destination token account. Wallet SOL changes include fees/rent and are not the swap output, unless the output is SOL. That normally arrives as native SOL and shows in no token account: add the recipient's SOL and wrapped-SOL changes, then add back any fee or rent they paid. A signature or HTTP success alone is insufficient.
 
 On blockhash expiry or timeout, query the original signature before rebuilding; an order may have landed despite a lost response. Report a partial observation or missing archival data rather than inventing a fill. Use bounded backoff for keyless rate limits.
 

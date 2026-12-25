@@ -6,7 +6,8 @@ import { screen } from "../skills/galleon-defillama-yield-screen/scripts/screen.
 const token = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const pool = (n: number, base: unknown, total: unknown = 20) => ({ pool: `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`, project: "aave-v3", chain: "Base", underlyingTokens: [token], tvlUsd: 2e6, apyBase: base, apyReward: null, apy: total });
 test("base screen preserves null rewards and excludes unknown base rather than ranking total", () => {
- const r = screen({status:"success",data:[pool(1,4),pool(2,5,5),pool(3,null)]}, "Base", token, 1e6, "base");
+ const r = screen({status:"success",data:[pool(1,4),{...pool(2,5,5),symbol:"KPK-USDC-YIELD",poolMeta:"vault"},pool(3,null)]}, "Base", token, 1e6, "base");
+ expect(r.rows).toMatchObject([{symbol:"KPK-USDC-YIELD",poolMeta:"vault"},{poolMeta:null}]);
  expect(r.rows.map(x=>x.apyBase)).toEqual([5,4]); expect(r.excluded.missing_rank_metric).toBe(1); expect(r.rows[0]!.apyReward).toBeNull();
 });
 test("total objective produces different ranking without inventing base", () => {
