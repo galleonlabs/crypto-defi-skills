@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const root = resolve(import.meta.dirname, "..");
-const revision = "27b7cc4478f68dc988bb129a66f8a8f884b76aca";
+const revision = "44321d7856e974e63a7b251ceccbe4a172753285";
 const sourceManifest = spawnSync("git", ["show", `${revision}:packages/data/package.json`], { cwd: root, encoding: "utf8" });
 if (sourceManifest.status !== 0) throw new Error("Reviewed data-pack manifest is unavailable");
 const sourcePackage = JSON.parse(sourceManifest.stdout) as { name: string; version: string };
