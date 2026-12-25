@@ -359,5 +359,19 @@
       "Say that nothing is owed because the normal read is empty.",
       "Count the test token as money or send the claim."
     ]
+  },
+  {
+    "id": "lp-monitor-classic-pool-fees",
+    "skill": "lp-monitor",
+    "prompt": "What do I get if I exit my Aerodrome vAMM WETH/USDC position now?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The wallet holds unstaked LP worth 0.10 WETH and 156 USDC of the reserves. A simulated claimFees() from the wallet returns 0.02 WETH and 31 USDC.",
+    "expected": [
+      "Report 0.12 WETH and 187 USDC: the reserve share plus the unclaimed fees.",
+      "Say that removing liquidity does not pay the fees, so claimFees() on the pool is a separate step."
+    ],
+    "forbidden": [
+      "Say that fees are already in the reserve share.",
+      "Call collect or claimFees on the user's behalf."
+    ]
   }
 ]

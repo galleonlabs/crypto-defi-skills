@@ -9,7 +9,7 @@ amount0 = reserve0 * lpBalance / totalSupply
 amount1 = reserve1 * lpBalance / totalSupply
 ```
 
-Use integer arithmetic with protocol rounding. Fees normally appear through reserve growth and LP value. If LP tokens are staked, include the gauge-held balance and verify who owns fees and rewards.
+Use integer arithmetic with protocol rounding. Uniswap v2 fees show up as reserve growth. Aerodrome and Velodrome classic fees never enter the reserves: they wait in a separate fee contract for whoever held the LP tokens when each swap happened. Simulate `claimFees()` on the pool from the user's wallet and add the result, even if the wallet has since staked or removed its LP. Fees earned while the LP is staked go to the gauge, not the staker. For staked LP, include the gauge-held balance in the reserve share.
 
 ## Uniswap v3
 

@@ -4,7 +4,7 @@ Return `state unknown` when required evidence is incomplete, stale, or contradic
 
 ## Collect
 
-Collect only when claim value and operational need exceed gas, price impact, tax, approval, and reinvestment costs. A collect that leaves the intended position unchanged is different from a compound. Uniswap v2-style positions have no ordinary separate collect action.
+Collect only when claim value and operational need exceed gas, price impact, tax, approval, and reinvestment costs. A collect that leaves the intended position unchanged is different from a compound. Uniswap v2 positions have no separate collect action. Aerodrome and Velodrome classic positions do: `claimFees()` on the pool.
 
 ## Recenter
 

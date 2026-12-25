@@ -24,7 +24,7 @@ async function run(client) {
   return await client.simple.price.get({
     ids: 'bitcoin',
     vs_currencies: 'usd',
-    include_last_updated_at: true
+    include_last_updated_at: true, precision: 'full'
   });
 }
 ```

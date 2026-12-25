@@ -126,7 +126,7 @@ test('venue comparison binds one USD product to a timestamped trade and preserve
       urls.push(url);
       return url === ticker ? json(body) : json({ ethereum: observation(100) });
     }));
-    expect(urls).toEqual(['https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_last_updated_at=true', ticker]);
+    expect(urls).toEqual(['https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_last_updated_at=true&precision=full', ticker]);
     expect(report.reads[0].observations[0].ok).toBe(true);
     if (error) {
       expect(report.reads[1].observations[0].error).toBe(error);

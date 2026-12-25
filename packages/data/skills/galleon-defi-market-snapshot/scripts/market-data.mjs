@@ -91,7 +91,7 @@ export async function marketSnapshot(options = {}, dependencies = {}) {
   const requests = [];
   if (provider === 'both' || provider === 'coingecko' || venueCompare) {
     const source = 'https://api.coingecko.com/api/v3/simple/price';
-    requests.push({ name: 'coingecko', source, url: source + '?ids=' + ids.join(',') + '&vs_currencies=usd&include_last_updated_at=true' });
+    requests.push({ name: 'coingecko', source, url: source + '?ids=' + ids.join(',') + '&vs_currencies=usd&include_last_updated_at=true&precision=full' });
   }
   if (provider === 'both' || provider === 'defillama') {
     const source = 'https://coins.llama.fi/prices/current/';
