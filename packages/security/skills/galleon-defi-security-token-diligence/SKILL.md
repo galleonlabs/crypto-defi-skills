@@ -2,7 +2,7 @@
 name: galleon-defi-security-token-diligence
 description: Investigate an exact EVM token's controls, launch allocations, liquidity custody, sellability and treasury flows, or compare it with a prior review. Use when assessing token risks or reviewing earlier diligence; transaction-payload review remains a separate workflow.
 license: MIT
-compatibility: Portable instructions. Optional evidence helpers require Bun 1.3.14 or later; collection needs an existing EVM RPC endpoint. No signer or paid service is bundled.
+compatibility: Portable instructions. Optional evidence helpers need Node.js 22.18 or later, or Bun 1.3.14 or later; collection needs an existing EVM RPC endpoint. No signer or paid service is bundled.
 metadata:
   author: Galleon Labs
   version: "0.2.12"

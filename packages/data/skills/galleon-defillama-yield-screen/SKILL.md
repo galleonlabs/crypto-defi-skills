@@ -2,7 +2,7 @@
 name: galleon-defillama-yield-screen
 description: Screen DefiLlama yield pools by exact asset exposure, chain, TVL and base versus reward APY, then investigate shortlisted pool history. Use when finding stablecoin yield, comparing lending returns, or rejecting misleading incentive-heavy APY rankings.
 license: MIT
-compatibility: Portable instructions; optional offline helper uses Bun. Live recipes require an existing official provider or public HTTPS access.
+compatibility: Portable instructions; the optional offline helper needs Node.js 22.18 or later, or Bun. Live recipes require an existing official provider or public HTTPS access.
 metadata:
   author: Galleon Labs
   version: "0.8.4"

@@ -4,6 +4,7 @@
 
 - AIXBT: `trend` measures public attention, not a 0-100 forecast. Topic lists filtered by project, and a topic's linked projects, need no key.
 - GoldRush: the general Streaming API docs are offline until January 2027.
+- Say why a default market snapshot often reports `unaligned`, and that the yield screen runs on Node.js as well as Bun.
 
 ## 0.8.3 - 2026-12-20
 

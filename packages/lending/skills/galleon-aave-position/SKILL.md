@@ -2,7 +2,7 @@
 name: galleon-aave-position
 description: "Use when checking an Aave V3 health factor, sizing a borrow, or planning a repay and collateral withdrawal; use for eMode constraints, including isolated categories, not Aave V4."
 license: MIT
-compatibility: "Read-only EVM RPC or official provider tools; Bun is optional for offline examples. No signer required."
+compatibility: "Read-only EVM RPC or official provider tools; offline examples need Node.js 22.18 or later, or Bun. No signer required."
 metadata:
   version: "0.4.10"
   author: "Andrew Wilkinson and Galleon Labs"

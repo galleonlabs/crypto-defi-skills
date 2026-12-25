@@ -18,7 +18,7 @@ At synthetic block 100, eligible collateral is 10,000 common-base units, applica
 
 Missing read example: the indexer shows HF 1.03 but has no block. Return `risk-unverified`; read the pool at a known fresh block and reprice each reserve. Do not claim liquidation has happened or borrow more to repair it.
 
-The bundled [stress calculator](../scripts/stress.ts) accepts already-normalized common-base integers and outputs fixed-point HF and a conservative debt budget. It does not fetch prices, interpret eMode, or validate borrowing permission. From the installed skill directory, run `bun scripts/stress.ts scripts/scenario.example.json`; verify its arithmetic with `bun test scripts/stress.test.ts`. Inputs are nonnegative integer strings, with common-base precision chosen consistently.
+The bundled [stress calculator](../scripts/stress.ts) accepts already-normalized common-base integers and outputs fixed-point HF and a conservative debt budget. It does not fetch prices, interpret eMode, or validate borrowing permission. From the installed skill directory, run `node scripts/stress.ts scripts/scenario.example.json` with Node.js 22.18 or later. Bun works too, and is required if the skill sits inside `node_modules`. Verify its arithmetic with `bun test scripts/stress.test.ts`, which needs Bun. Inputs are nonnegative integer strings, with common-base precision chosen consistently.
 
 ## Primary sources checked 2026-09-27
 

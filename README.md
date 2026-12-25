@@ -20,7 +20,7 @@ Install one workflow into your existing agent:
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position
 ```
 
-The installer needs Node.js 22.20 or later and asks which agent to use. An agent running it without a terminal should add `--agent codex -y`, or its own client name.
+The installer needs Node.js 22.20 or later and asks which agent to use. An agent running it without a terminal should add `--agent <client> -y`, where the client is `claude-code`, `codex`, `cursor`, `gemini-cli`, `grok`, `hermes-agent` or `openclaw`.
 
 [Product homepage](https://andrewwilkinson.io/tools/crypto-defi-skills/) · [Find your task](#choose-a-protocol-task) · [Install and run your first prompt](docs/GETTING-STARTED.md) · [Agent index](docs/AGENT-INDEX.md)
 

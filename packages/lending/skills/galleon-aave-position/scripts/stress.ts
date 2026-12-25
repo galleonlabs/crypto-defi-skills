@@ -1,4 +1,6 @@
 // MIT, copyright Galleon Labs. Offline scenario arithmetic, not protocol simulation.
+import { readFile } from "node:fs/promises";
+
 export interface Scenario {
   collateralBase: string;
   debtBase: string;
@@ -43,7 +45,7 @@ export function stress(input: Scenario) {
     note: "Offline common-base scenario only; excludes interest, per-reserve mode changes, liquidity and protocol permission. Null HF means zero debt.",
   };
 }
-const usage = "Usage: bun scripts/stress.ts <scenario.json>\nOffline common-base Aave stress arithmetic; no network or wallet calls.\n";
+const usage = "Usage: node scripts/stress.ts <scenario.json>\nOffline common-base Aave stress arithmetic; no network or wallet calls.\n";
 if (import.meta.main) {
   const args = process.argv.slice(2);
   if (args.length === 1 && (args[0] === "--help" || args[0] === "-h")) {
@@ -53,7 +55,7 @@ if (import.meta.main) {
     process.exitCode = 1;
   } else {
     try {
-      process.stdout.write(`${JSON.stringify(stress(await Bun.file(args[0]!).json()), null, 2)}\n`);
+      process.stdout.write(`${JSON.stringify(stress(JSON.parse(await readFile(args[0]!, "utf8"))), null, 2)}\n`);
     } catch (error) {
       const message = error instanceof SyntaxError || (error instanceof Error && error.message.startsWith("JSON Parse error"))
         ? "invalid JSON input"
