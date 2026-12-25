@@ -3,6 +3,7 @@ import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { readSkillFile } from "./skill-file.ts";
 import { validateCorpus } from "./validation.ts";
 
 const roots: string[] = [];
@@ -110,6 +111,8 @@ describe("local show command", () => {
     expect(result.code).toBe(1);
     expect(JSON.parse(result.stdout).ok).toBe(false);
     expect(result.stdout).not.toContain("OUTSIDE_FIXTURE_CONTENT");
+    await writeFile(resolve(root, "SKILL.md"), "OUTSIDE_FIXTURE_CONTENT");
+    await expect(readSkillFile(root, "..")).rejects.toThrow("exact skill name");
   });
 
   test("does not print a symlink substituted for an allowed SKILL.md", async () => {

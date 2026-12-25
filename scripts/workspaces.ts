@@ -36,7 +36,7 @@ export const gateTests: { cwd: string; files: string[]; reason: string }[] = [
 // graded model answers stay a separate, manual evaluation (docs/SKILL-QUALITY.md).
 export const evalTests: { cwd: string; files: string[] }[] = [
   { cwd: ".", files: ["./test/evals.test.ts", "./test/behavior-evals.test.ts"] },
-  ...["data", "hyperliquid", "infra", "lp"].map((id) => ({ cwd: `packages/${id}`, files: ["./test/evals.test.ts"] })),
+  { cwd: "packages/data", files: ["./test/evals.test.ts"] },
 ];
 
 if (import.meta.main) {

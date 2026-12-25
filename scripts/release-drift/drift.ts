@@ -91,7 +91,8 @@ export function assertPackageVersionTags(tags: readonly string[]): void {
 export function changedPaths(cwd: string, tag: string, ...paths: string[]): string[] {
   const verify = git(cwd, ["rev-parse", "--verify", `refs/tags/${tag}`]);
   if (verify.status !== 0) throw new Error(verify.stderr || `missing git tag ${tag}`);
-  const diff = git(cwd, ["diff", "--name-only", tag, "HEAD", "--", ...paths]);
+  // Without --no-renames a published file moved into test/ shows only its new, unpublished path.
+  const diff = git(cwd, ["diff", "--name-only", "--no-renames", tag, "HEAD", "--", ...paths]);
   if (diff.status !== 0) throw new Error(diff.stderr || `git diff ${tag} HEAD -- ${paths.join(" ")} failed`);
   return diff.stdout === "" ? [] : diff.stdout.split("\n");
 }

@@ -5,9 +5,9 @@ import {resolve} from "node:path";
 
 const repo = resolve(import.meta.dirname, "../../..");
 const selections = [
-  ["data", "galleon-defi-data"],
+  ["data", "galleon-coingecko-token-research"],
   ["hyperliquid", "hyperliquid-analyze"],
-  ["infra", "galleon-defi-infra"],
+  ["infra", "galleon-coinbase-agentkit-readiness"],
 ] as const;
 
 for (const [pack, name] of selections) {
