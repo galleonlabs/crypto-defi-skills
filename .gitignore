@@ -2,6 +2,7 @@ node_modules/
 dist/
 artifacts/
 *.tgz
+*.tsbuildinfo
 .env*
 !.env.example
 .DS_Store

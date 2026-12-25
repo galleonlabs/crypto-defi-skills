@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { checkAttribution } from "./check-attribution.ts";
 import { checkDiscoveryKeywords } from "./content-pack/keywords.ts";
+import { capture, inParallel } from "./parallel.ts";
 
 export const root = resolve(import.meta.dirname, "..");
 export async function packages() {
@@ -58,28 +59,39 @@ if (import.meta.main) {
     process.exit(0);
   }
   await checkAttribution({ root });
-  if (command === "check") {
-    run("bun", ["scripts/release-drift.ts"]);
-    run("bun", ["scripts/check-readme-releases.ts"]);
-  }
-  for (const pack of await packages()) {
-    process.stdout.write(`${command}: ${pack.manifest.name}\n`);
-    const cwd = resolve(root, pack.directory);
-    // Each pack's own `check` (its prepack release gate) still runs its full tests.
-    if (command === "check") {
-      run("bun", ["run", "style"], cwd);
-      run("bunx", ["tsc", "--noEmit"], cwd);
-      run("bun", ["run", "validate"], cwd);
-      // Packs with their own CLI validate without this rule, so apply it to every pack here.
-      const issues = await checkDiscoveryKeywords(cwd);
-      if (issues.length > 0) throw new Error(`${pack.manifest.name}: ${issues.map((issue) => issue.message).join("; ")}`);
-      run("bun", ["run", "build"], cwd);
+  if (command === "pack") {
+    for (const pack of await packages()) {
+      process.stdout.write(`${command}: ${pack.manifest.name}\n`);
+      run("npm", ["pack", "--dry-run", "--ignore-scripts"], resolve(root, pack.directory));
     }
-    else run("npm", ["pack", "--dry-run", "--ignore-scripts"], cwd);
+    process.exit(0);
   }
-  if (command === "check") {
-    run("bun", ["scripts/check-style.ts"]);
-    run("bunx", ["tsc", "--noEmit"]);
-    for (const entry of gateTests) run("bun", ["test", ...entry.files], resolve(root, entry.cwd));
-  }
+  const all = await packages();
+  // Each step only reads the checkout or writes its own pack's dist, so they run side by side.
+  const step = async (cwd: string, name: string, ...args: string[]) => {
+    const { stdout, stderr } = await capture(name, args, cwd);
+    return stdout + stderr;
+  };
+  await inParallel([
+    { name: "release drift", run: () => step(root, "bun", "scripts/release-drift.ts") },
+    { name: "README releases", run: () => step(root, "bun", "scripts/check-readme-releases.ts") },
+    // Covers every pack: the same checker walks the whole repository from here.
+    { name: "style", run: () => step(root, "bun", "scripts/check-style.ts") },
+    // One compiler run checks the root and every pack, each under its own tsconfig.
+    { name: "types", run: () => step(root, "bunx", "tsc", "-b", "--noEmit", "--force", "tsconfig.json", ...all.map((pack) => `${pack.directory}/tsconfig.json`)) },
+    // Each pack's own `check` (its prepack release gate) still runs its full tests.
+    ...all.map((pack) => ({
+      name: pack.manifest.name,
+      run: async () => {
+        const cwd = resolve(root, pack.directory);
+        await step(cwd, "bun", "run", "validate");
+        // Packs with their own CLI validate without this rule, so apply it to every pack here.
+        const issues = await checkDiscoveryKeywords(cwd);
+        if (issues.length > 0) throw new Error(issues.map((issue) => issue.message).join("; "));
+        await step(cwd, "bun", "run", "build");
+        return "";
+      },
+    })),
+    ...gateTests.map((entry) => ({ name: `${entry.cwd} tests: ${entry.reason}`, run: () => step(resolve(root, entry.cwd), "bun", "test", ...entry.files) })),
+  ]);
 }
