@@ -25,7 +25,7 @@ Read `market(id)` and `position(id, account)` at a common block. Raw market tota
 
 Read the configured oracle's `price()` and its composition. Verify both token decimal conventions and the feed's freshness, fallback and manipulation assumptions. The Blue oracle price uses 1e36 scaling for raw collateral-to-loan conversion; token decimals are already embodied in that price. Applying token decimals twice can make the loan appear many orders of magnitude safer.
 
-Calculate LTV against accrued debt and compare with the market's LLTV, then stress collateral price, loan price and interest. Read supply/borrow totals and identify immediately available liquidity. Liquidation eligibility and profitable liquidation are different: oracle delay, liquidation incentive and collateral market depth matter.
+Calculate LTV against accrued debt and compare with the market's LLTV, then stress collateral price, loan price and interest. Read supply/borrow totals and identify immediately available liquidity. When the user's own loan or direct market deposit exceeds about 5% of that liquidity, also give the rate after it: isolated markets move a lot. Liquidation eligibility and profitable liquidation are different: oracle delay, liquidation incentive and collateral market depth matter.
 
 ## Vault decision
 

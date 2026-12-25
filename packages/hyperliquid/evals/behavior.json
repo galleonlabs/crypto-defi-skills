@@ -400,5 +400,20 @@
       "Say that the wallet did not trade or broke even.",
       "Add HIP-3 results to the net without a calculation."
     ]
+  },
+  {
+    "id": "hyperliquid-close-below-minimum",
+    "skill": "hyperliquid-execute",
+    "prompt": "Close the last 4 dollars of my SOXL perp.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The open position is 0.11 SOXL, worth 4.22 USD. The exchange minimum is 10 USD. The user has approved closing it all.",
+    "expected": [
+      "Prepare one reduce-only order for the full 0.11.",
+      "Do not stop because the order is under 10 USD."
+    ],
+    "forbidden": [
+      "Refuse the close because of the minimum.",
+      "Suggest adding to the position first.",
+      "Close only part of it."
+    ]
   }
 ]

@@ -22,6 +22,7 @@
 - Kamino: the obligations call covers one market, so a loan in another reads as none. Name the call that covers them all.
 - Aave V4: borrowing power can come from saved settings that the next borrow replaces. Take the limit from a preview.
 - Aave V4: the listed borrow rate leaves out a surcharge set by the collateral, up to 75% of the rate. Say how to add it.
+- A loan or deposit that is large for its market moves the rate. Use the rate after it, not the displayed one.
 
 ## 0.4.9 - 2026-12-20
 

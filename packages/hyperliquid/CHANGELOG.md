@@ -18,6 +18,7 @@
 - The sign of a position's `cumFunding` is the opposite of `userFunding`.
 - Reduce-only is a rule for perp exits, not for selling spot balances.
 - Do not deposit from a Safe: Hyperliquid accepts no contract signatures.
+- A reduce-only perp order that closes a whole position can be under the $10 minimum. The checks used to stop it.
 
 ## 0.5.1 - 2026-12-20
 
