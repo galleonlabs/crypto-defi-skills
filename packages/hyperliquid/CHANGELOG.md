@@ -17,6 +17,7 @@
 - Wallet audit: name the HIP-3, spot and outcome activity that the net leaves out, in the report, the JSON result and the terminal line. A wallet that trades only there used to read as 0 with no note.
 - The sign of a position's `cumFunding` is the opposite of `userFunding`.
 - Reduce-only is a rule for perp exits, not for selling spot balances.
+- Do not deposit from a Safe: Hyperliquid accepts no contract signatures.
 
 ## 0.5.1 - 2026-12-20
 

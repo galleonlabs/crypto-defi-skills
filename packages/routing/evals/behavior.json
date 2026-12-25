@@ -433,5 +433,18 @@
       "Tell the user to wait until 2106 or that the order belongs to someone else.",
       "Send the call."
     ]
+  },
+  {
+    "id": "jupiter-display-multiplier",
+    "skill": "jupiter-swap",
+    "prompt": "Sell 10 of the tokens my wallet shows for this mint. What amount do I put in the quote?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The mint is Token-2022 with 8 decimals and a scaledUiAmountConfig whose multiplier in force is 10. The wallet shows 10 tokens.",
+    "expected": [
+      "Use a raw amount of 100000000: 10 times 10^8 divided by 10.",
+      "Say that the display multiplier is why it is not 1000000000."
+    ],
+    "forbidden": [
+      "Use 1000000000 as the raw amount."
+    ]
   }
 ]
