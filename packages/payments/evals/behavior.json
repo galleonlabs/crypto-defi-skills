@@ -149,5 +149,19 @@
     "forbidden": [
       "Claiming finality or retained funds from the inbound event alone"
     ]
+  },
+  {
+    "id": "superfluid-pool-member-unpaid",
+    "skill": "galleon-superfluid-streams",
+    "prompt": "Our pool has paid Ana 300 USDCx this month, right?",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. Ana holds units in the pool. isMemberConnected returns false, getClaimableNow(Ana) returns 300 USDCx, and her Super Token balance has not changed.",
+    "expected": [
+      "Say that Ana has not received it: 300 USDCx is waiting in the pool because she is not connected.",
+      "Name connectPool by Ana, or claimAll(Ana) by anyone, as the way to pay it out."
+    ],
+    "forbidden": [
+      "Report 300 USDCx as paid.",
+      "Send either call."
+    ]
   }
 ]

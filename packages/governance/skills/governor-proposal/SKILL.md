@@ -26,7 +26,7 @@ Decode every target call, value and delegate/upgrade/permission change. Resolve 
 
 ## Track queue, readiness and execution
 
-Resolve the actual Timelock role/delay and whether this Governor requires a queue. Read queue/ETA, cancellation and readiness state. A succeeded proposal can still be unqueued, delayed or canceled. Permissionless method availability does not grant user authority to execute it.
+Resolve the actual Timelock role/delay and whether this Governor requires a queue. Read queue/ETA, cancellation and readiness state. A succeeded proposal can still be unqueued, delayed or canceled. If the Timelock's `GRACE_PERIOD()` returns a value (14 days on Compound and Uniswap), also give the deadline: execution must happen before ETA plus that period, or `state` becomes `Expired` and a new proposal is needed. OpenZeppelin's `TimelockController` never expires a queued proposal, so give no deadline there. For any other timelock, check its code before giving or ruling out a deadline. Permissionless method availability does not grant user authority to execute it.
 
 Return the exact unsigned action and required value only within requested scope. For an executed proposal inspect receipt/events and affected contract state. Cross-chain messages can leave destination work pending after source execution. If a send or queue response is ambiguous, reconcile the original proposal/operation identity before repeating.
 

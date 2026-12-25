@@ -5,6 +5,7 @@
 - Superfluid: a vesting schedule that misses its claim date, or three days after its cliff or start when there is none, pays the recipient nothing. A stream that runs out of balance costs the sender the deposit.
 - Sablier: an early claim in a variable-claim campaign gives up the unvested part for good.
 - Superfluid: the deposit has a fixed minimum on some tokens, 69 DAIx on Ethereum. Read it before starting a small stream.
+- Superfluid: a pool member who has not connected sees no payment until someone claims it. Say how to check and claim.
 
 ## 0.3.4 - 2026-12-20
 

@@ -15,6 +15,7 @@
 - CoW: read the real owner and deadline of a native ETH sale, and how to recover the ETH if it expires unsold.
 - CCTP: amounts on Stellar have seven decimals, and a new Solana recipient needs a USDC token account first.
 - LI.FI: some fees are paid on top of the quoted amount, usually in native currency. Count them when comparing routes.
+- Relay: say where a deposit waits, and who can withdraw it, when no refund arrives.
 
 ## 0.6.3 - 2026-12-20
 

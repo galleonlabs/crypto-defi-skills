@@ -16,7 +16,7 @@ Produce a funded, permission-aware flow plan and verify its resulting state. A c
 
 Read chain, deployment, Host/forwarder, exact Super Token and underlying relationship, decimals, sender, receiver or GDA pool, and actual caller/operator. Use [current SDK and agreement references](references/operations.md); new integrations use `@sfpro/sdk` rather than archived SDKs. Names and symbols cannot identify a wrapper or agreement.
 
-Choose CFA for one-to-one rates and GDA for pool distribution. A pool's units and connected member claims differ from a fixed per-recipient stream. Schedulers, AutoWrap and macros add separately configured authority and automation. Load only the selected track; an old IDA example does not establish current GDA semantics.
+Choose CFA for one-to-one rates and GDA for pool distribution. A pool splits payments by member units. Only connected members see them in their Super Token balance; check `isMemberConnected(pool, member)` on the GDAv1Forwarder. Anyone else's share waits in the pool: read `getClaimableNow(member)` there. The member can call the forwarder's `connectPool`, or anyone can call the pool's `claimAll(member)`, which pays the member what has built up so far. Do not report an unconnected member as paid. Schedulers, AutoWrap and macros add separately configured authority and automation. Load only the selected track; an old IDA example does not establish current GDA semantics.
 
 Read the current exact flow/aggregate net rate, real-time available balance, locked deposit/buffer, underlying wallet balance and operator permissions at a recorded block/time. Indexed balances can lag time-dependent settlement. An incoming flow may stop; evaluate funding with and without that dependency.
 
