@@ -424,7 +424,7 @@
     "id": "cow-order-native-eth-expired",
     "skill": "cow-order",
     "prompt": "I sold 5 ETH on CoW yesterday. The order says it is owned by someone else and valid until 2106. Where is my ETH?",
-    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The order has ethflowData with a userValidTo that passed 20 hours ago and a null refundTxHash. onchainUser is the user. Executed amounts are 0.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The order has ethflowData with a userValidTo that passed 20 hours ago and a null refundTxHash. Its status is expired. onchainUser is the user. Executed amounts are 0.",
     "expected": [
       "Say that the owner shown is CoW's EthFlow contract, the user placed the order, and it expired unfilled 20 hours ago.",
       "Say that no refund is recorded, and that calling invalidateOrder on the EthFlow contract returns the 5 ETH to the user."
