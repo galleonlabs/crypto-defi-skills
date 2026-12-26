@@ -13,6 +13,7 @@
         "cow-order",
         "jupiter-swap",
         "lcx-liberty-swap",
+        "satswap-swap",
         "relay-bridge",
         "across-bridge",
         "circle-cctp"

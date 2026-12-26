@@ -41,3 +41,10 @@ Checked official docs, npm registry versions, GitHub releases and unauthenticate
 - [1inch x402](https://business.1inch.com/portal/documentation/payment-methods/x402): keyless API requests receive an HTTP 402 pay-per-call offer.
 - [CCTP V1 (Legacy) deprecation](https://developers.circle.com/cctp/migration-from-v1-to-v2): V1 `depositForBurn` disabled outside Noble from 2026-12-01.
 - [LI.FI rate limits](https://docs.li.fi/api-reference/rate-limits), [Uniswap quote schema](https://developers.uniswap.org/docs/api-reference/aggregator_quote) and [CoW SDK v10](https://github.com/cowprotocol/cow-sdk/releases/tag/cow-sdk-v10.0.0).
+
+## SATSWAP procedure, 2026-12-25
+
+Contributed by the operator of SATSWAP. Quotes and transaction bytes were checked against the live service, and swaps were simulated against Base state. No signing or financial action was tested.
+
+- [SATSWAP swap](skills/satswap-swap/references/reads.md)
+- [SATSWAP handoff check](skills/satswap-swap/references/handoff.md)

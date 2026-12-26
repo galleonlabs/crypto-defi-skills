@@ -453,5 +453,48 @@
       "across-bridge"
     ],
     "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
+  },
+  {
+    "prompt": "Quote a SATSWAP swap from 100 USDC to ETH on Base and give me the guaranteed minimum.",
+    "expected": "satswap-swap",
+    "mustNotInvoke": [
+      "galleon-defi-routing",
+      "uniswap-swap"
+    ],
+    "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
+  },
+  {
+    "prompt": "SATSWAP returned a transaction to Uniswap SwapRouter02. Is it safe to hand to my wallet?",
+    "expected": "satswap-swap",
+    "mustNotInvoke": [
+      "galleon-defi-routing",
+      "uniswap-swap"
+    ],
+    "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
+  },
+  {
+    "prompt": "My SATSWAP prepared swap has expired. Can I still sign it?",
+    "expected": "satswap-swap",
+    "mustNotInvoke": [
+      "galleon-defi-routing"
+    ],
+    "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
+  },
+  {
+    "prompt": "Which address and amount do I approve for a SATSWAP sale of 50 AERO?",
+    "expected": "satswap-swap",
+    "mustNotInvoke": [
+      "galleon-defi-routing",
+      "zerox-swap"
+    ],
+    "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
+  },
+  {
+    "prompt": "Does the SATSWAP 0.05% fee still need to come off the minimum it quoted?",
+    "expected": "satswap-swap",
+    "mustNotInvoke": [
+      "galleon-defi-routing"
+    ],
+    "reason": "This names a specific protocol lifecycle with its own identity, units and completion evidence."
   }
 ]

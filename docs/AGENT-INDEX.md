@@ -1,6 +1,6 @@
 # Agent index
 
-Route the user’s task to one primary skill, then load its conditional resources as needed. This index covers **17 packs, 83 active skills and 2 retired LP compatibility notices**. Installing the whole collection is optional.
+Route the user’s task to one primary skill, then load its conditional resources as needed. This index covers **17 packs, 84 active skills and 2 retired LP compatibility notices**. Installing the whole collection is optional.
 
 [Human getting-started guide](GETTING-STARTED.md) · [Exact release table](../README.md#independent-packs) · [Repository contributor instructions](../AGENTS.md)
 
@@ -127,6 +127,7 @@ Prefer the named protocol procedure when it matches the task and deployment. Use
 | [`cow-order`](../packages/routing/skills/cow-order/SKILL.md) | Review a CoW order and settlement evidence | Auction/order identity, signed terms, fees, fill state and actual received assets with cancellation/expiry limits |
 | [`jupiter-swap`](../packages/routing/skills/jupiter-swap/SKILL.md) | Review a Jupiter Swap v2 route | Quote route, fees, executable-versus-quote-only status and Solana transaction validity and settlement checks |
 | [`lcx-liberty-swap`](../packages/routing/skills/lcx-liberty-swap/SKILL.md) | Review an LCX Liberty DEX quote and unsigned build | Key check, after-gas floor, spender and router target, quote expiry, simulation state and cross-chain delivery tracking |
+| [`satswap-swap`](../packages/routing/skills/satswap-swap/SKILL.md) | Review a SATSWAP quote and unsigned Base swap | Keyless quote, after-fee floor, exact approval, bundled byte-for-byte transaction check and expiry |
 | [`relay-bridge`](../packages/routing/skills/relay-bridge/SKILL.md) | Reconcile a Relay cross-chain route | Quote/step identity, outstanding dependencies, destination delivery and unresolved or refundable state |
 | [`across-bridge`](../packages/routing/skills/across-bridge/SKILL.md) | Review an Across route and destination fill | Quote fees/limits, order ID, terminal status and actual destination token/recipient/amount or refund |
 | [`circle-cctp`](../packages/routing/skills/circle-cctp/SKILL.md) | Track a CCTP message through attestation and mint | Burn/message identity, attestation/finality state, destination nonce consumption and actual USDC mint evidence |
