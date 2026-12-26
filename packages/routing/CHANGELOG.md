@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 - 2026-12-25
+
+- Add the standalone `satswap-swap` procedure for SATSWAP quotes and unsigned Base swaps. It needs no key, compares guaranteed minimum output, and ships a check that rebuilds the whole transaction from the accepted request and refuses any difference.
+
 ## 0.6.4 - 2026-12-25
 
 - Across: after a failed destination action the token goes to `onFailure.recipient` or the transfer is refunded. Check that the last step delivers every asset, because tokens left in the handler can be taken by anyone.
