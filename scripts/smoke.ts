@@ -4,6 +4,17 @@ import { resolve } from "node:path";
 import { capture, inParallel } from "./parallel.ts";
 import { packages, root } from "./workspaces.ts";
 
+// The getting-started example runs on Node in a skill folder and on Bun under node_modules.
+async function checkLendingExample(runtime: "node" | "bun", pack: string, cwd: string) {
+  const scripts = resolve(pack, "skills/galleon-aave-position/scripts");
+  const result = await capture(runtime, [resolve(scripts, "stress.ts"), resolve(scripts, "scenario.example.json")], cwd);
+  const stress = JSON.parse(result.stdout);
+  if (stress.currentHealthFactorWad !== "2000000000000000000" || stress.proposedHealthFactorWad !== "1600000000000000000" ||
+      stress.stressedHealthFactorWad !== "1219047619047619047" || stress.passesStressFloor !== false) {
+    throw new Error(`Aave stress example changed on ${runtime}`);
+  }
+}
+
 const temporary = await mkdtemp(resolve(tmpdir(), "crypto-defi-pack-smoke-"));
 try {
   const all = await packages();
@@ -15,9 +26,7 @@ try {
     name: "documented helpers on Node",
     run: async () => {
       const helper = async (path: string, ...args: string[]) => JSON.parse((await capture("node", [`packages/${path}`, ...args], root)).stdout);
-      const aave = "lending/skills/galleon-aave-position/scripts";
-      const stress = await helper(`${aave}/stress.ts`, `packages/${aave}/scenario.example.json`);
-      if (stress.stressedHealthFactorWad !== "1219047619047619047") throw new Error("Aave stress example changed");
+      await checkLendingExample("node", resolve(root, "packages/lending"), root);
       const pools = resolve(temporary, "pools.json");
       await writeFile(pools, JSON.stringify({ status: "success", data: [] }));
       const screen = await helper("data/skills/galleon-defillama-yield-screen/scripts/screen.ts", pools, "Base", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "1000000", "base");
@@ -40,7 +49,9 @@ try {
       const consumer = await mkdtemp(resolve(temporary, `${pack.id}-`));
       await writeFile(resolve(consumer, "package.json"), JSON.stringify({ name: `smoke-${pack.id}`, private: true }));
       await capture("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--package-lock=false", resolve(temporary, packed.filename)], consumer);
-      const cli = resolve(consumer, "node_modules", pack.manifest.name, "dist/cli.js");
+      const installed = resolve(consumer, "node_modules", pack.manifest.name);
+      if (pack.id === "lending") await checkLendingExample("bun", installed, consumer);
+      const cli = resolve(installed, "dist/cli.js");
       const node = async (...args: string[]) => (await capture("node", args, consumer)).stdout;
       if ((await node(cli, "--version")).trim() !== pack.manifest.version) throw new Error("Installed CLI version mismatch");
       const validated = JSON.parse(await node(cli, "validate", "--json"));
