@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only protocol APIs or RPC through existing configured tools. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.2.8"
+  version: "0.2.9"
 ---
 
 # Jupiter perps
@@ -14,7 +14,7 @@ Return a Jupiter Perps account/position assessment using the deployed program's 
 
 ## Resolve position identity
 
-Collect cluster, owner, side, custody and collateral-custody accounts, Position address and any request signature. Resolve the official program and verified current account layout. Read the Position, relevant Custody and PositionRequest accounts at a recorded slot through configured Solana RPC or an existing supported official tool. These accounts and the CLI cover only the JLP markets. Jupiter's Beta markets, which since 9 December 2026 also list SOL, ETH and BTC, run on GUM with USDC collateral. Before calling a wallet flat, also read `positions` and `openOrders` in every subaccount from `GET https://api.gum.ag/app/v1/perps/accounts/{address}`; `exists: true` alone means nothing.
+Collect cluster, owner, side, custody and collateral-custody accounts, Position address and any request signature. Resolve the official program and verified current account layout. Read the Position, relevant Custody and PositionRequest accounts at a recorded slot through configured Solana RPC or an existing supported official tool. These accounts and the CLI cover only the JLP markets. Jupiter's Beta markets, which since 9 December 2026 also list SOL, ETH and BTC, run on GUM, Jupiter's own order book ([Jupiter](https://docs.jup.ag/user-docs/trade/perps/beta-markets), [GUM API](https://docs.gum.ag/llms.txt)), with USDC collateral. Before calling a wallet flat, also read `positions` and `openOrders` in every subaccount from its public, keyless API, `GET https://api.gum.ag/app/v1/perps/accounts/{address}`. Send only the address the user asked about; `exists: true` alone means nothing.
 
 Position identity includes side and both custody identities; do not combine different collateral assets because they share a token symbol. `sizeUsd` and `collateralUsd` are distinct raw USD-scaled amounts; token collateralDelta uses its mint decimals. A zero `sizeUsd` is a closed position, but historical realized proceeds require transaction/history evidence because a closed account's displayed PnL can reset.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.5 - 2026-12-28
+
+- Curve: approve only the planned amount before `deposit` or `stake`. The skill described that as an option and let the SDK's unlimited approval go out first.
+- Balancer: say who runs the Gnosis claim page and why Merkl hides rescue claims.
+- Aero: say where the link to the Slipstream contracts comes from.
+
 ## 0.8.4 - 2026-12-25
 
 - The Uniswap link helper takes `--tick-lower` and `--tick-upper`, the ticks the range helper prints. The Uniswap app ignores price bounds, so links built with `--min-price` and `--max-price` opened with the app's own default range. Those two flags now stop with an error.

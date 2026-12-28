@@ -16,6 +16,7 @@ Create quote-request.json from verified chain/token inputs (addresses are delibe
   "tokenOut": "<verified WETH address>",
   "swapper": "<wallet address>",
   "slippageTolerance": 0.5,
+  "permitAmount": "EXACT",
   "protocols": ["V3"]
 }
 ```
@@ -28,7 +29,7 @@ Do not enable shell tracing. Persist response with restricted permissions if nee
 
 ## Approval check and construction
 
-`POST /check_approval` body includes `walletAddress`, `token`, `amount`, `chainId`; use the same router version and approval mode. Inspect returned approval/revocation transactions independently. `isTokenApprovalApplicable` on the quote describes route mechanics, not the wallet's current allowance. The quote's `permitAmount` defaults to `FULL` (unlimited Permit2 allowance); send `EXACT` when the user wants a finite permit.
+`POST /check_approval` body includes `walletAddress`, `token`, `amount`, `chainId`; use the same router version and approval mode. Inspect returned approval/revocation transactions independently. `isTokenApprovalApplicable` on the quote describes route mechanics, not the wallet's current allowance. The quote request sets `permitAmount` to `EXACT`, which limits the Permit2 allowance to this swap. Left out, it defaults to `FULL`, an unlimited one; send that only if the user asks for a standing allowance.
 
 For CLASSIC, `POST /swap` accepts the `quote` object from the response and, when required, `permitData` and `signature` matching that quote. Read the current request schema for permitted options; never invent a recipient override inside encoded data. `WRAP`, `UNWRAP` and `BRIDGE` quotes also build through `/swap`; UniswapX routes use `/order` and `CHAINED` uses the `/plan` endpoints. For any other routing stop this construction recipe and use that route's documented endpoint. Calling a construction endpoint supplies no wallet execution authority.
 

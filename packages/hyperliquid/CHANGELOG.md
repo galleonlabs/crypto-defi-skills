@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 - 2026-12-28
+
+- The market snapshot says when a market does not exist, and gives the exact name when only the capitals differ. Asking for one used to end in `HTTP 500`.
+
 ## 0.5.2 - 2026-12-25
 
 - Wallet audit: old funding can come back as one total per day. A total that includes payments after the window end is now left out and named as a gap; it used to add up to a day of funding with no warning. A window that starts part-way through such a day is reported too. Use windows from 00:00:00.000 to 23:59:59.999 UTC.
