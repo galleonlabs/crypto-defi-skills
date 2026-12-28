@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.5 - 2026-12-28
+
+- Uniswap: the example quote asks for an `EXACT` Permit2 allowance. It left the setting out, and Uniswap's default is unlimited.
+- 1inch and LI.FI: name the key by its environment variable and never read out, print or write its value.
+
 ## 0.6.4 - 2026-12-25
 
 - Across: after a failed destination action the token goes to `onFailure.recipient` or the transfer is refunded. Check that the last step delivers every asset, because tokens left in the handler can be taken by anyone.

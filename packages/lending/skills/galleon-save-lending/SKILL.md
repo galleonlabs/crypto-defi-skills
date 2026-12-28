@@ -4,7 +4,7 @@ description: "Use when reviewing a Save (formerly Solend) lending market, reserv
 license: MIT
 compatibility: "Official read APIs, SDKs or chain RPC; provider access stays in the user's environment. No signer required for research."
 metadata:
-  version: "0.4.10"
+  version: "0.4.11"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---
@@ -15,7 +15,7 @@ metadata:
 
 Identify cluster, wallet, lending program, specific market, reserve and obligation. Save retains Solend-named SDK and program interfaces. Do not treat the old integration guide's one-market wording as a current deployment inventory. Discover live markets and verify program ownership and mint identities before applying an example.
 
-Use the maintained `solendprotocol/public` repository for `@solendprotocol/solend-sdk`; the older standalone SDK repository is read-only. Pin a reviewed release and follow its matching types. A symbol lookup is only a candidate: validate reserve address, liquidity mint, decimals and oracle accounts before computing amounts. If 0.14.27 fails to load with `ERR_PACKAGE_PATH_NOT_EXPORTED`, install an older helper beside it: `npm install @solendprotocol/solend-sdk@0.14.27 rpc-websockets@7.11.0`.
+Use the maintained `solendprotocol/public` repository for `@solendprotocol/solend-sdk`; the older standalone SDK repository is read-only. Pin a reviewed release and follow its matching types. A symbol lookup is only a candidate: validate reserve address, liquidity mint, decimals and oracle accounts before computing amounts. SDK 0.14.27 loads a file, `dist/lib/client`, that current releases of its `rpc-websockets` dependency no longer expose, so it can fail with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Release 7.11.0 of that dependency still has the file: `npm install --ignore-scripts @solendprotocol/solend-sdk@0.14.27 rpc-websockets@7.11.0`. Do this in a separate project for reads, not in one that holds keys.
 
 ## Collect the lending state
 

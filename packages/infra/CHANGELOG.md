@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.12 - 2026-12-28
+
+- Alchemy CLI: keep the key in `ALCHEMY_API_KEY`. The `--api-key` flag leaves it in shell history and the process list.
+
 ## 0.4.11 - 2026-12-25
 
 - Wallet MCP: a request ID can belong to a write that was already sent, because only approval mode waits for the user. Say how to read the mode. Coinbase's approval page still describes one mode.

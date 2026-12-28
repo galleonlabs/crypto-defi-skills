@@ -63,11 +63,11 @@ Install only the packs you need. Each has its own npm version, CLI, plugin manif
 
 | Pack | npm release | Coverage |
 | --- | --- | --- |
-| [Lending](packages/lending) | [`galleon-defi-lending-skills@0.4.10`](https://www.npmjs.com/package/galleon-defi-lending-skills/v/0.4.10) | Aave, Morpho, Compound, Euler, Spark and Solana lending |
-| [LP](packages/lp) | [`galleon-lp-skills@0.8.4`](https://www.npmjs.com/package/galleon-lp-skills/v/0.8.4) | Uniswap, Aerodrome, Curve, Revert and VFAT liquidity workflows, plus Balancer withdrawals |
-| [Routing](packages/routing) | [`galleon-defi-routing-skills@0.6.4`](https://www.npmjs.com/package/galleon-defi-routing-skills/v/0.6.4) | 0x, 1inch, CoW, Jupiter, LCX Liberty DEX, LI.FI, Relay, Uniswap, Across and CCTP |
-| [Hyperliquid](packages/hyperliquid) | [`galleon-hyperliquid-skills@0.5.2`](https://www.npmjs.com/package/galleon-hyperliquid-skills/v/0.5.2) | Public wallet cost audits, spot, perps, HIP-3, account modes and review |
-| [Derivatives](packages/derivatives) | [`galleon-defi-derivatives-skills@0.2.8`](https://www.npmjs.com/package/galleon-defi-derivatives-skills/v/0.2.8) | GMX, Derive, Jupiter Perps and Pendle Boros trading lifecycles; exit from Velocity (formerly Drift), which is closing |
+| [Lending](packages/lending) | [`galleon-defi-lending-skills@0.4.11`](https://www.npmjs.com/package/galleon-defi-lending-skills/v/0.4.11) | Aave, Morpho, Compound, Euler, Spark and Solana lending |
+| [LP](packages/lp) | [`galleon-lp-skills@0.8.5`](https://www.npmjs.com/package/galleon-lp-skills/v/0.8.5) | Uniswap, Aerodrome, Curve, Revert and VFAT liquidity workflows, plus Balancer withdrawals |
+| [Routing](packages/routing) | [`galleon-defi-routing-skills@0.6.5`](https://www.npmjs.com/package/galleon-defi-routing-skills/v/0.6.5) | 0x, 1inch, CoW, Jupiter, LCX Liberty DEX, LI.FI, Relay, Uniswap, Across and CCTP |
+| [Hyperliquid](packages/hyperliquid) | [`galleon-hyperliquid-skills@0.5.3`](https://www.npmjs.com/package/galleon-hyperliquid-skills/v/0.5.3) | Public wallet cost audits, spot, perps, HIP-3, account modes and review |
+| [Derivatives](packages/derivatives) | [`galleon-defi-derivatives-skills@0.2.9`](https://www.npmjs.com/package/galleon-defi-derivatives-skills/v/0.2.9) | GMX, Derive, Jupiter Perps and Pendle Boros trading lifecycles; exit from Velocity (formerly Drift), which is closing |
 | [Yield](packages/yield) | [`galleon-defi-yield-skills@0.4.8`](https://www.npmjs.com/package/galleon-defi-yield-skills/v/0.4.8) | Yearn, Spark/Sky savings, EulerEarn, sUSDe, vault exits and Pendle PT/YT |
 | [Staking](packages/staking) | [`galleon-defi-staking-skills@0.4.3`](https://www.npmjs.com/package/galleon-defi-staking-skills/v/0.4.3) | Lido, Rocket Pool, EigenLayer and Symbiotic staking and exits |
 | [Data](packages/data) | [`galleon-defi-data-skills@0.8.4`](https://www.npmjs.com/package/galleon-defi-data-skills/v/0.8.4) | CoinGecko, DeFiLlama, Coinbase Exchange, AIXBT and source-aware cross-protocol evidence |
@@ -79,7 +79,7 @@ Install only the packs you need. Each has its own npm version, CLI, plugin manif
 | [Portfolio](packages/portfolio) | [`galleon-defi-portfolio-skills@0.2.6`](https://www.npmjs.com/package/galleon-defi-portfolio-skills/v/0.2.6) | Positions, liabilities, net exposure, cash flows and performance |
 | [Strategy](packages/strategy) | [`galleon-defi-strategy-skills@0.2.5`](https://www.npmjs.com/package/galleon-defi-strategy-skills/v/0.2.5) | Frozen-rule templates, held-out validation, higher-cost tests and reproducible benchmarks |
 | [Agent](packages/agent) | [`galleon-defi-agent-skills@0.1.9`](https://www.npmjs.com/package/galleon-defi-agent-skills/v/0.1.9) | Official unsigned builders, playbooks and stateful simulation evidence |
-| [Infra](packages/infra) | [`galleon-defi-infra-skills@0.4.11`](https://www.npmjs.com/package/galleon-defi-infra-skills/v/0.4.11) | RPC, wallet access, Alchemy, Coinbase and Hermes tool configuration |
+| [Infra](packages/infra) | [`galleon-defi-infra-skills@0.4.12`](https://www.npmjs.com/package/galleon-defi-infra-skills/v/0.4.12) | RPC, wallet access, Alchemy, Coinbase and Hermes tool configuration |
 
 ## Install only what you need
 
@@ -93,7 +93,7 @@ npx skills add https://github.com/galleonlabs/crypto-defi-skills/tree/main/packa
 Source commands follow `main`. For reproducible use, select a reviewed source revision or use an exact npm release. Published packages include a local corpus CLI and an ESM `SKILL_CATALOG` export:
 
 ```bash
-npx --package galleon-defi-lending-skills@0.4.10 defi-lending-skills catalog --json
+npx --package galleon-defi-lending-skills@0.4.11 defi-lending-skills catalog --json
 ```
 
 Node 20+ runs the published corpus CLIs. The CLI reads the bundled skills; the installer places them in your agent's discovery directory. Provider tools and optional helpers have their own runtime and access requirements.

@@ -4,7 +4,7 @@ description: "Use when checking an Aave V3 health factor, sizing a borrow, or pl
 license: MIT
 compatibility: "Read-only EVM RPC or official provider tools; offline examples need Node.js 22.18 or later, or Bun. No signer required."
 metadata:
-  version: "0.4.10"
+  version: "0.4.11"
   author: "Andrew Wilkinson and Galleon Labs"
   source: "https://github.com/galleonlabs/crypto-defi-skills"
 ---

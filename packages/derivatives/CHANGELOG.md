@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9 - 2026-12-28
+
+- Jupiter Perps: say that GUM is Jupiter's own order book and that its address read is public and needs no key. Send only the address the user asked about.
+
 ## 0.2.8 - 2026-12-25
 
 - GMX: `relay_unknown` is a possible order status that the SDK types leave out, and a reverted relay leaves a signature that can still be used until its deadline. Say what to check before replacing an order.

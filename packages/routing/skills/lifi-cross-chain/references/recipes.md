@@ -1,6 +1,6 @@
 # LI.FI API recipes
 
-Checked 2026-09-27; rate limits rechecked 2026-12-13. Base URL `https://li.quest/v1`. A public quote can be requested without a wallet signature or key. Keyless quote endpoints are tightly limited on a two-hour rolling window (75 `/quote` requests on 2026-12-13); a key raises limits that apply per key across the API, hosted MCP and CLI. Read the `ratelimit-*` response headers and use an existing `x-lifi-api-key` secret if required without exposing it.
+Checked 2026-09-27; rate limits rechecked 2026-12-13. Base URL `https://li.quest/v1`. A public quote can be requested without a wallet signature or key. Keyless quote endpoints are tightly limited on a two-hour rolling window (75 `/quote` requests on 2026-12-13); a key raises limits that apply per key across the API, hosted MCP and CLI. Read the `ratelimit-*` response headers and if a key is needed, send `-H "x-lifi-api-key: $LIFI_API_KEY"` from the user's environment. Refer to the variable; never read out, print or write its value.
 
 ## Read-only quote
 

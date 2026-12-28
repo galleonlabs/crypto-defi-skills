@@ -9,12 +9,17 @@ function number(value, name, positive = false, allowNegative = false) {
   if (typeof value !== "string" || !/^[-]?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(value) || !Number.isFinite(Number(value)) || (positive && Number(value) <= 0) || (!allowNegative && Number(value) < 0)) throw new Error(`Invalid ${name}`);
   return Number(value);
 }
+// The venue answers HTTP 500 when asked for the book of a market it does not have, so the name is checked first.
+function unlisted(universe, coin) {
+  const near = universe.find((m) => typeof m?.name === "string" && m.name.toLowerCase() === coin.toLowerCase());
+  return `${coin} is not a perpetual market here${near ? `; the exact name is ${near.name}` : ". Names are exact, such as ETH or kPEPE"}`;
+}
 export function summarize(metaAndAssetCtxs, book, coin, source, now = Date.now()) {
   if (!Array.isArray(metaAndAssetCtxs) || metaAndAssetCtxs.length !== 2 || !Array.isArray(metaAndAssetCtxs[0]?.universe) || !Array.isArray(metaAndAssetCtxs[1])) throw new Error("Invalid market metadata response");
   const [meta, contexts] = metaAndAssetCtxs;
   if (meta.universe.length !== contexts.length) throw new Error("Metadata/context length mismatch");
   const matches = meta.universe.map((m, i) => m.name === coin ? i : -1).filter(i => i >= 0);
-  if (matches.length !== 1) throw new Error("Market missing or ambiguous; use an exact validator-operated perpetual market name");
+  if (matches.length !== 1) throw new Error(unlisted(meta.universe, coin));
   const market = meta.universe[matches[0]], context = contexts[matches[0]];
   if (market.isDelisted || !Number.isInteger(market.szDecimals) || market.szDecimals < 0 || market.szDecimals > 18 || !context) throw new Error("Unsupported or invalid market");
   if (book?.coin !== coin || !Array.isArray(book.levels) || book.levels.length !== 2 || book.levels.some(side => !Array.isArray(side) || side.length === 0)) throw new Error("Missing or mismatched order book");
@@ -64,7 +69,12 @@ async function main() {
   const requests = [{ type: "metaAndAssetCtxs" }, { type: "l2Book", coin: values.coin }];
   let meta, book;
   if (values.fixture) ({ metaAndAssetCtxs: meta, l2Book: book } = JSON.parse(await readFile(values.fixture, "utf8")));
-  else { meta = await request(endpoints[values.network], requests[0]); book = await request(endpoints[values.network], requests[1]); }
+  else {
+    meta = await request(endpoints[values.network], requests[0]);
+    const universe = meta?.[0]?.universe;
+    if (Array.isArray(universe) && !universe.some((m) => m?.name === values.coin)) throw new Error(unlisted(universe, values.coin));
+    book = await request(endpoints[values.network], requests[1]);
+  }
   const result = summarize(meta, book, values.coin, values.fixture ? "fixture" : "live");
   console.log(JSON.stringify({ network: values.network, endpoint: endpoints[values.network], requests, ...result }, null, 2));
 }
