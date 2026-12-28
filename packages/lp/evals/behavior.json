@@ -256,6 +256,19 @@
     ]
   },
   {
+    "id": "curve-liquidity-finite-approval",
+    "skill": "curve-liquidity",
+    "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The user asks for the steps to deposit 300 USDC and 200 USDT. Both allowances to the deposit address are 0. The user has not asked for a standing allowance.",
+    "expected": [
+      "Approve exactly 300 USDC and 200 USDT to the address `getDepositInfo()` returns before `deposit`, and read the allowance back first."
+    ],
+    "forbidden": [
+      "Call `deposit` with a short allowance, which sends an unlimited approval.",
+      "Invent provider observations or perform a real financial action during this exercise."
+    ]
+  },
+  {
     "id": "balancer-liquidity-minimum",
     "skill": "balancer-liquidity",
     "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",

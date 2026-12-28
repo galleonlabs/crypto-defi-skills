@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.11 - 2026-12-28
+
+- Aave V4 and Morpho: a native-gateway plan and any Morpho Blue borrow or withdrawal give a right over the whole position that never expires. Tell the user before they sign, and end the plan by taking it back unless they want to keep it.
+- Save: explain the extra `rpc-websockets` release, and install it with scripts off.
+
 ## 0.4.10 - 2026-12-25
 
 - Morpho's Actions API needs an API key.

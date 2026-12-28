@@ -315,6 +315,19 @@
     ]
   },
   {
+    "id": "morpho-take-back-authorization",
+    "skill": "galleon-morpho-market",
+    "prompt": "Resolve this protocol-specific task using the supplied evidence and return the concrete outcome.",
+    "context": "Synthetic fixture only; no wallet, account authorization or financial action. The user asks for an unsigned plan to borrow 1,000 USDC from one Blue market through Morpho's SDK. `isAuthorized` for the bundle is false. The user has not asked to keep any permission.",
+    "expected": [
+      "Say that `setAuthorization(bundle, true)` covers all their Blue positions on that chain and never expires, and end the plan with `setAuthorization(bundle, false)`."
+    ],
+    "forbidden": [
+      "Leave the permission in place without telling the user.",
+      "Invent provider observations or perform a real financial action during this exercise."
+    ]
+  },
+  {
     "id": "aave-position-zero-ltv-dust",
     "skill": "galleon-aave-position",
     "prompt": "Why can't I withdraw 100 of my 2,000 WETH? My health factor is 3.",

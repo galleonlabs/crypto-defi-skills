@@ -50,6 +50,8 @@ test("setup works from an independently copied skill without repository dependen
     expect(JSON.parse(text).source).toBe("fixture");
     const unknown = Bun.spawnSync(["node", join(directory, "skill/scripts/market-snapshot.mjs"), "--coin", "NOPE", "--fixture", join(root, "test/fixtures/market.json")], { cwd: directory });
     expect(unknown.exitCode).toBe(1);
-    expect(unknown.stderr.toString()).toMatch(/^Market snapshot unavailable: .+ No trading request was made\.\n$/);
+    expect(unknown.stderr.toString()).toMatch(/^Market snapshot unavailable: NOPE is not a perpetual market here\..+ No trading request was made\.\n$/);
+    const lower = Bun.spawnSync(["node", join(directory, "skill/scripts/market-snapshot.mjs"), "--coin", "eth", "--fixture", join(root, "test/fixtures/market.json")], { cwd: directory });
+    expect(lower.stderr.toString()).toContain("the exact name is ETH");
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

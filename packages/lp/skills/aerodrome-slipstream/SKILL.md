@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Read-only EVM RPC and official protocol APIs or UI. No signer included."
 metadata:
   author: "Galleon Labs"
-  version: "0.8.4"
+  version: "0.8.5"
 ---
 
 # Aerodrome Slipstream
@@ -14,7 +14,7 @@ Return the NFT's range, custodian, emissions eligibility, claim estimate, and ex
 
 ## Aero upgrade
 
-Aero launched at 2026-10-22 00:00 UTC ([launch hub](https://aero.xyz/aero-upgrade/)). All Aerodrome and Velodrome gauges are deactivated and their pools receive no emissions. The pools stay live, and unstaked liquidity keeps earning trading fees. Staked positions, ALMs and vaults do not move automatically, and AERO must be upgraded through the official portal. Do not quote emissions for an Aerodrome gauge or prepare a new stake into one; treat a staked NFT as an exit candidate. Aero Slipstream is a separate deployment ([docs](https://app.aero.xyz/docs/features/slipstream/), [contracts](https://github.com/Dromos-Labs/metadex-slipstream-public)) with its own NFT IDs, pools and gauges. This skill's legacy calls do not apply to it; resolve Aero contracts from official Aero sources and verify them on-chain before any action.
+Aero launched at 2026-10-22 00:00 UTC ([launch hub](https://aero.xyz/aero-upgrade/)). All Aerodrome and Velodrome gauges are deactivated and their pools receive no emissions. The pools stay live, and unstaked liquidity keeps earning trading fees. Staked positions, ALMs and vaults do not move automatically, and AERO must be upgraded through the official portal. Do not quote emissions for an Aerodrome gauge or prepare a new stake into one; treat a staked NFT as an exit candidate. Aero Slipstream is a separate deployment ([docs](https://app.aero.xyz/docs/features/slipstream/), [contracts](https://github.com/Dromos-Labs/metadex-slipstream-public) from Dromos Labs, the GitHub account Aero's own site names) with its own NFT IDs, pools and gauges. This skill's legacy calls do not apply to it; resolve Aero contracts from official Aero sources and verify them on-chain before any action.
 
 ## Identify the real position
 
