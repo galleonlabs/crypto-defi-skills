@@ -39,6 +39,13 @@ node "$skill/scripts/stress.ts" "$skill/scripts/scenario.example.json"
 
 For a source checkout, set `skill=packages/lending/skills/galleon-aave-position` instead.
 
+If you installed the lending pack with npm, run this example with Bun. [Node skips TypeScript support inside `node_modules`](https://nodejs.org/api/typescript.html#type-stripping-in-dependencies). The pack's compiled CLI still runs on Node.
+
+```bash
+skill=node_modules/galleon-defi-lending-skills/skills/galleon-aave-position
+bun "$skill/scripts/stress.ts" "$skill/scripts/scenario.example.json"
+```
+
 The current health factor is **2.0**, the proposed debt lowers it to **1.6**, and the supplied collateral/debt shocks lower it to about **1.219**, below the scenario's **1.3** floor. The helper returns `passesStressFloor: false`; WAD values in its JSON use 18 decimal places. Change the scenario file to inspect another assumption.
 
 This is local common-base arithmetic. It makes no network call and does not simulate an Aave transaction, read reserve limits or establish a live position's health. The protocol skill supplies those additional reads.
